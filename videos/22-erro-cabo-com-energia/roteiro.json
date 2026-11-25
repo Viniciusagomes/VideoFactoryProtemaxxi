@@ -1,0 +1,211 @@
+{
+  "slug": "22-erro-cabo-com-energia",
+  "titulo": "Erro de instalador #12: cabo de rede junto com energia",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #12",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar que passar o cabo da câmera no mesmo eletroduto da rede elétrica causa interferência; eletroduto separado e cruzamento em ângulo reto.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #12: imagem com chuvisco que ninguém descobre",
+    "legenda": "A imagem fica com chuvisco ou travando e ninguém descobre o motivo? ⚡\nA Luana mostra o erro: cabo da câmera passando no mesmo eletroduto da energia. O certo é eletroduto separado e, se precisar cruzar, em ângulo reto.\nJá passou cabo junto com energia? Confessa aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #dicadeinstalador #interferencia #eletroduto #protemaxxi",
+    "titulo_youtube": "Imagem com chuvisco na câmera? Olha por onde passa o cabo #Shorts",
+    "tiktok": "Chuvisco na imagem? O cabo tá junto da energia ⚡ #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "estoque": {
+      "cenario": "estoque-expedicao",
+      "camera": [
+        955,
+        540,
+        1.0
+      ],
+      "atores": {
+        "luana-estoquista": {
+          "x": 780,
+          "pe": 1060,
+          "altura": 600
+        },
+        "marcao-instalador": {
+          "x": 1140,
+          "pe": 1060,
+          "altura": 600
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "estoque",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1140,
+        640,
+        1.3
+      ],
+      "acao": "tremor",
+      "texto": "[frustrado] Luana, troquei a câmera, troquei o conector... e a imagem continua com chuvisco!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "IMAGEM COM",
+            "CHUVISCO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        780,
+        640,
+        1.3
+      ],
+      "texto": "[desconfiada] Por onde você passou esse cabo, Marcão?"
+    },
+    {
+      "id": "f03",
+      "cena": "estoque",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1140,
+        640,
+        1.3
+      ],
+      "texto": "[sem graça] No mesmo cano da energia. Já tava aberto, né?",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO COMUM",
+          "de": 0.8
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        955,
+        540,
+        1.0
+      ],
+      "texto": "[didática] Aí tá o problema. O fio de energia gera interferência no cabo da câmera: chuvisco, imagem travando, queda.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "SINAIS DE INTERFERÊNCIA",
+          "itens": [
+            [
+              "x",
+              "Chuvisco ou listras"
+            ],
+            [
+              "x",
+              "Imagem travando"
+            ],
+            [
+              "x",
+              "Câmera caindo"
+            ]
+          ],
+          "cor": "vermelho",
+          "ritmo": 0.7
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "texto": "[didática] O certo é eletroduto separado, um pra energia e outro pros dados.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "PASSAGEM CERTA",
+          "itens": [
+            [
+              "1",
+              "Eletroduto separado",
+              "f05"
+            ],
+            [
+              "2",
+              "Distância da rede elétrica",
+              "f06"
+            ],
+            [
+              "3",
+              "Cruzar só em ângulo reto",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "texto": "[firme] E se precisar cruzar com a energia, cruza em ângulo reto, nunca correndo junto."
+    },
+    {
+      "id": "f07",
+      "cena": "estoque",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1140,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "texto": "[aliviado, animado] Passei por outro caminho... e a imagem ficou limpinha!",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Imagem estável",
+          "sub": "Sem interferência",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        740,
+        600,
+        1.15
+      ],
+      "texto": "[rindo, provocando] Confessa: você já passou cabo junto com energia? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já passou cabo junto com energia?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "DADOS E ENERGIA:",
+      "CADA UM NO SEU CANO."
+    ],
+    "sub": "Eletroduto separado • cruzamento em ângulo reto",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

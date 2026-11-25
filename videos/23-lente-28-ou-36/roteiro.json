@@ -1,0 +1,195 @@
+{
+  "slug": "23-lente-28-ou-36",
+  "titulo": "Lente 2.8 ou 3.6 mm: qual usar onde?",
+  "publico": "instalador",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Explicar a diferença entre lente 2.8 mm (ângulo aberto, ambientes próximos) e 3.6 mm (ângulo mais fechado, mais detalhe à distância).",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Lente 2.8 ou 3.6 mm: qual usar onde?",
+    "legenda": "Na hora de pedir a câmera bate a dúvida: lente 2.8 ou 3.6? 🎯\nO Rodrigo explica: a 2.8 abre mais e é boa pra garagem e sala; a 3.6 fecha um pouco e mostra mais detalhe de longe, como corredor e portão.\nQual lente você mais usa? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #lente #cameradeseguranca #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Lente 2.8 ou 3.6 mm? Qual usar em cada lugar #Shorts",
+    "tiktok": "2.8 ou 3.6? Qual lente usar onde 🎯 Qual você mais usa? #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "loja_m": {
+      "cenario": "loja-interior",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "atores": {
+        "rodrigo-vendedor": {
+          "x": 790,
+          "pe": 1010,
+          "altura": 600
+        },
+        "marcao-instalador": {
+          "x": 1075,
+          "pe": 1010,
+          "altura": 600
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "loja_m",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "legenda": "Rodrigo, me vê seis câmeras. Mas e a lente: 2.8 ou 3.6?",
+      "texto": "[em dúvida] Rodrigo, me vê seis câmeras. Mas e a lente: dois ponto oito ou três ponto seis?",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "LENTE 2.8",
+            "OU 3.6?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "loja_m",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "texto": "[simpático] Depende de onde vai cada uma, Marcão. A diferença é o ângulo."
+    },
+    {
+      "id": "f03",
+      "cena": "loja_m",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "legenda": "A 2.8 abre mais, perto de 100 graus. Pega o ambiente inteiro, mas de perto.",
+      "texto": "[explicando] A dois ponto oito abre mais, perto de cem graus. Pega o ambiente inteiro, mas de perto.",
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f05",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "2.8 mm",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Ângulo bem aberto"
+              ],
+              [
+                "ok",
+                "Garagem, sala, loja"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "3.6 mm",
+            "cor": "azul_escuro",
+            "itens": [
+              [
+                "ok",
+                "Ângulo mais fechado"
+              ],
+              [
+                "ok",
+                "Corredor, portão"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "loja_m",
+      "personagem": "rodrigo-vendedor",
+      "legenda": "A 3.6 fecha um pouco, uns 80 graus, e mostra mais detalhe de longe.",
+      "texto": "[explicando] A três ponto seis fecha um pouco, uns oitenta graus, e mostra mais detalhe de longe."
+    },
+    {
+      "id": "f05",
+      "cena": "loja_m",
+      "personagem": "rodrigo-vendedor",
+      "legenda": "Então: garagem, sala e loja, 2.8. Corredor comprido e portão lá no fundo, 3.6.",
+      "texto": "[didático] Então: garagem, sala e loja, dois ponto oito. Corredor comprido e portão lá no fundo, três ponto seis.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Dica do Rodrigo",
+          "sub": "Ambiente largo: 2.8 • Distância: 3.6",
+          "icone": "!",
+          "y": 330,
+          "de": 0.4
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "loja_m",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "legenda": "Então quatro de 2.8 pra dentro e duas de 3.6 pros portões!",
+      "texto": "[animado] Então quatro de dois ponto oito pra dentro e duas de três ponto seis pros portões!"
+    },
+    {
+      "id": "f07",
+      "cena": "loja_m",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "texto": "[rindo] Agora sim, cada câmera no lugar certo!"
+    },
+    {
+      "id": "f08",
+      "cena": "loja_m",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        750,
+        600,
+        1.15
+      ],
+      "texto": "[animado, convidando] E você, qual lente mais usa nas instalações? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Qual lente você mais usa?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "2.8 ABRE MAIS.",
+      "3.6 VÊ MAIS LONGE."
+    ],
+    "sub": "Ambiente largo: 2.8 • corredor e portão: 3.6",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

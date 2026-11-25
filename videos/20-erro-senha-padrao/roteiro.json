@@ -1,0 +1,189 @@
+{
+  "slug": "20-erro-senha-padrao",
+  "titulo": "Erro de instalador #10: senha de fábrica",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #10",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar que deixar a senha de fábrica expõe o cliente; trocar por senha forte, criar usuário próprio do cliente e atualizar o firmware.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #10: deixar a senha de fábrica",
+    "legenda": "Entregou o sistema com a senha de fábrica? É a primeira que qualquer um testa 🔓\nO Caio mostra 3 passos antes de ir embora: senha forte, usuário próprio pro cliente e firmware atualizado.\nVocê troca a senha em toda instalação? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #seguranca #senha #ciberseguranca #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Senha de fábrica no gravador? Erro grave de instalação #Shorts",
+    "tiktok": "Senha de fábrica no gravador é porta aberta 🔓 3 passos no vídeo. #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_m": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[apressado] Caio, terminei a instalação. Deixei a senha de fábrica mesmo, pro cliente não esquecer!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "DEIXOU A SENHA",
+            "DE FÁBRICA?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[assustado, sério] Marcão, não! A senha de fábrica é a primeira que qualquer um tenta.",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.2
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "texto": "[explicando] Gravador com senha padrão e acesso pela internet é porta aberta pra estranho ver as câmeras.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Acesso de origem desconhecida",
+          "sub": "Alguém entrou com a senha de fábrica",
+          "icone": "!",
+          "y": 330,
+          "de": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Antes de ir embora, três passos. Primeiro: troca por uma senha forte.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "ANTES DE IR EMBORA",
+          "itens": [
+            [
+              "1",
+              "Senha forte no gravador",
+              "f04"
+            ],
+            [
+              "2",
+              "Usuário próprio pro cliente",
+              "f05"
+            ],
+            [
+              "3",
+              "Firmware atualizado",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Segundo: cria um usuário só pro cliente, sem mexer na conta de administrador."
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Terceiro: atualiza o firmware, que corrige as falhas de segurança."
+    },
+    {
+      "id": "f07",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "acao": "pulo",
+      "texto": "[convencido] Tá certo. Troquei tudo e anotei pro cliente guardar num lugar seguro.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Senha alterada",
+          "sub": "Sistema protegido",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1140,
+        600,
+        1.15
+      ],
+      "texto": "[curioso, animado] E você, troca a senha em toda instalação? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Você troca a senha sempre?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "SENHA DE FÁBRICA",
+      "É PORTA ABERTA."
+    ],
+    "sub": "Senha forte • usuário do cliente • firmware atualizado",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

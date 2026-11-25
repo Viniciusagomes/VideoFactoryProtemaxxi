@@ -1,0 +1,245 @@
+{
+  "slug": "19-erro-fonte-fraca",
+  "titulo": "Erro de instalador #9: fonte fraca",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #9",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar que a fonte precisa aguentar o consumo das câmeras com o infravermelho ligado, com folga, e que cabo longo derruba a tensão.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #9: à noite as câmeras reiniciam sozinhas",
+    "legenda": "De dia tudo certo, mas à noite as câmeras ficam reiniciando? 🌙\nO Vinícius explica: com o infravermelho ligado, cada câmera puxa mais corrente, e uma fonte só não aguenta. Faz a conta, deixa folga e cuidado com cabo longo.\nQuantas câmeras você já viu numa fonte só? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #dicadeinstalador #fonte #segurancaeletronica #protemaxxi",
+    "titulo_youtube": "À noite as câmeras reiniciam sozinhas? Olha a fonte #Shorts",
+    "tiktok": "Câmera reiniciando à noite? A culpa é da fonte 🌙 Quantas você já viu numa fonte só? #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_vm": {
+      "cenario": "campo-instalador",
+      "camera": [
+        910,
+        560,
+        1.0
+      ],
+      "atores": {
+        "vinicius-apresentador": {
+          "x": 760,
+          "pe": 1010,
+          "altura": 560
+        },
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1060,
+        640,
+        1.3
+      ],
+      "texto": "[intrigado, coçando a cabeça] Vinícius, de dia tá tudo certo. Mas à noite as câmeras ficam reiniciando sozinhas!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "À NOITE AS CÂMERAS",
+            "REINICIAM SOZINHAS?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3,
+          "tam": 74
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        760,
+        640,
+        1.3
+      ],
+      "legenda": "Deixa eu adivinhar: 8 câmeras numa fonte só de 5A?",
+      "texto": "[desconfiado, descontraído] Deixa eu adivinhar: oito câmeras numa fonte só de cinco ampères?",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.6
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1060,
+        640,
+        1.3
+      ],
+      "texto": "[orgulhoso] Isso! Economizei uma fonte e ficou tudo bem organizadinho."
+    },
+    {
+      "id": "f04",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        910,
+        560,
+        1.0
+      ],
+      "texto": "[explicando] À noite o infravermelho liga, e cada câmera passa a puxar bem mais corrente.",
+      "cartoes": [
+        {
+          "tipo": "numero",
+          "valor": "8 × 0,8 A",
+          "sub": "Oito câmeras com infravermelho ligado",
+          "cor": "vermelho",
+          "y": 380,
+          "de": 0.4
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "legenda": "Oito câmeras dessas já passam de 6A. A fonte de 5A não aguenta e a câmera reinicia.",
+      "texto": "[didático] Oito câmeras dessas já passam de seis ampères. A fonte de cinco não aguenta e a câmera reinicia.",
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f07",
+          "ritmo": 0.6,
+          "esq": {
+            "titulo": "PRECISA",
+            "cor": "vermelho",
+            "itens": [
+              [
+                "!",
+                "6,4 A à noite"
+              ],
+              [
+                "!",
+                "Mais o cabo longo"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "A FONTE DÁ",
+            "cor": "azul_escuro",
+            "itens": [
+              [
+                "x",
+                "Só 5 A"
+              ],
+              [
+                "x",
+                "Sem folga nenhuma"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "legenda": "Por isso: soma o consumo de cada câmera com o infravermelho ligado e deixa uns 30% de folga.",
+      "texto": "[didático] Por isso: soma o consumo de cada câmera com o infravermelho ligado e deixa uns trinta por cento de folga.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "FONTE CERTA",
+          "itens": [
+            [
+              "1",
+              "Soma o consumo com IR ligado",
+              "f06"
+            ],
+            [
+              "2",
+              "Deixa 30% de folga",
+              "f06"
+            ],
+            [
+              "3",
+              "Cabo longo? Fonte perto ou pê-ó-é",
+              "f07"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f08"
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "legenda": "E cabo muito longo derruba a tensão. Nesse caso, fonte perto da câmera, ou parte pro PoE.",
+      "texto": "[firme] E cabo muito longo derruba a tensão. Nesse caso, fonte perto da câmera, ou parte pro pê-ó-é."
+    },
+    {
+      "id": "f08",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1060,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "texto": "[aliviado, animado] Troquei pela fonte certa... e a noite inteira sem cair nenhuma!",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Noite sem quedas",
+          "sub": "8 câmeras online até agora",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.6,
+          "escuro": true
+        }
+      ]
+    },
+    {
+      "id": "f09",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        720,
+        600,
+        1.15
+      ],
+      "texto": "[animado, provocando] E você, quantas câmeras já viu penduradas numa fonte só? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Quantas câmeras numa fonte só?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "FONTE CERTA:",
+      "IR LIGADO + FOLGA."
+    ],
+    "sub": "Soma o consumo à noite • 30% de folga • cabo longo derruba a tensão",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "slug": "24-alerta-toda-hora",
+  "titulo": "O celular apita toda hora",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar ao cliente como reduzir alertas falsos: área de detecção, sensibilidade e detecção de pessoa e veículo.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "A câmera apita toda hora por causa do gato?",
+    "legenda": "O celular do Seu Antônio apitava toda hora: gato, árvore, chuva... 🐈\nO Caio mostra como acabar com os alertas falsos: desenhar a área de detecção, ajustar a sensibilidade e usar detecção de pessoa e veículo.\nQual foi o alerta mais engraçado da sua câmera? Conta aqui nos comentários 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #alerta #casasegura #appdecameras #protemaxxi",
+    "titulo_youtube": "Câmera apitando toda hora por causa do gato? Resolve assim #Shorts",
+    "tiktok": "Câmera apita toda hora por causa do gato? 🐈 Resolve em 3 ajustes. #cftv #casasegura #protemaxxi"
+  },
+  "cenas": {
+    "casa_a": {
+      "cenario": "casa-antonio",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "seu-antonio-cliente": {
+          "x": 1200,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "acao": "tremor",
+      "texto": "[irritado, voz rouca] Esse celular não para de apitar! É gato, é árvore, é chuva... ladrão que é bom, nada!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "O CELULAR APITA",
+            "TODA HORA?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        },
+        {
+          "tipo": "notificacao",
+          "titulo": "Movimento detectado",
+          "sub": "Quintal • agora",
+          "icone": "sino",
+          "y": 520,
+          "de": 1.6
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[rindo, compreensivo] Seu Antônio, dá pra acalmar esse celular em três ajustes no aplicativo."
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "texto": "[didático] Primeiro: desenha a área de detecção. Só o portão e a porta, sem a árvore e a rua.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "MENOS ALERTA FALSO",
+          "itens": [
+            [
+              "1",
+              "Área de detecção só no que importa",
+              "f03"
+            ],
+            [
+              "2",
+              "Sensibilidade menor",
+              "f04"
+            ],
+            [
+              "3",
+              "Detecção de pessoa e veículo",
+              "f05"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f06"
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Segundo: baixa um pouco a sensibilidade, pra vento e chuva não contarem."
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[animado, explicando] E se a câmera tiver, liga a detecção de pessoa e veículo. Aí gato não dispara mais."
+    },
+    {
+      "id": "f06",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "camera": [
+        1060,
+        620,
+        1.15
+      ],
+      "acao": "pulo",
+      "texto": "[satisfeito, surpreso] Olha só! O gato passou e o celular ficou quietinho. Só avisou quando o carteiro chegou!",
+      "cartoes": [
+        {
+          "tipo": "celular",
+          "titulo": "Câmeras do Antônio",
+          "telas": 2,
+          "alerta": "Pessoa no portão",
+          "x": 320,
+          "y": 760,
+          "alerta_em": 1.6,
+          "de": 0.2
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1140,
+        600,
+        1.15
+      ],
+      "texto": "[curioso, animado] Qual foi o alerta mais engraçado da sua câmera? Conta aqui nos comentários!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Qual o alerta mais engraçado?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "MENOS ALERTA FALSO,",
+      "MAIS ATENÇÃO."
+    ],
+    "sub": "Área de detecção • sensibilidade • pessoa e veículo",
+    "cta": "Manda pra quem vive reclamando do celular apitando"
+  }
+}

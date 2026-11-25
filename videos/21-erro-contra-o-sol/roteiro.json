@@ -1,0 +1,205 @@
+{
+  "slug": "21-erro-contra-o-sol",
+  "titulo": "Erro de instalador #11: câmera contra o sol",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #11",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar que câmera apontada para o nascente ou poente estoura a imagem; planejar o ângulo, inclinar para baixo e usar câmera com WDR.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #11: às cinco da tarde o portão some",
+    "legenda": "Às cinco da tarde o portão vira um borrão branco? ☀️\nO Vinícius explica o erro de apontar a câmera pro sol e como resolver: ver onde o sol nasce e se põe, inclinar a câmera e usar WDR.\nJá pegou câmera contra o sol? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #dicadeinstalador #wdr #posicionamento #protemaxxi",
+    "titulo_youtube": "Às 17h o portão vira borrão branco? Câmera contra o sol #Shorts",
+    "tiktok": "Câmera contra o sol vira borrão ☀️ Como resolver no vídeo. #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_vma": {
+      "cenario": "campo-instalador",
+      "camera": [
+        910,
+        560,
+        1.0
+      ],
+      "atores": {
+        "vinicius-apresentador": {
+          "x": 700,
+          "pe": 1010,
+          "altura": 560
+        },
+        "marcao-instalador": {
+          "x": 980,
+          "pe": 1010,
+          "altura": 560
+        },
+        "seu-antonio-cliente": {
+          "x": 1300,
+          "pe": 1010,
+          "altura": 540
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_vma",
+      "personagem": "seu-antonio-cliente",
+      "camera": [
+        1300,
+        640,
+        1.3
+      ],
+      "acao": "tremor",
+      "texto": "[irritado, voz rouca] Marcão, todo dia às cinco da tarde o portão vira um borrão branco!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "ÀS 17H O PORTÃO",
+            "VIRA UM BORRÃO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "campo_vma",
+      "personagem": "marcao-instalador",
+      "camera": [
+        980,
+        640,
+        1.3
+      ],
+      "texto": "[confuso] Ué, de manhã tá perfeito!"
+    },
+    {
+      "id": "f03",
+      "cena": "campo_vma",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        700,
+        640,
+        1.3
+      ],
+      "texto": "[firme, descontraído] Porque a câmera tá olhando direto pro pôr do sol, Marcão. A luz estoura a imagem.",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.6
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "campo_vma",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        840,
+        560,
+        1.0
+      ],
+      "texto": "[didático] Antes de fixar, vê de onde o sol nasce e onde ele se põe. Evita apontar pra esses lados.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "CONTRA O SOL",
+          "itens": [
+            [
+              "1",
+              "Veja onde o sol nasce e se põe",
+              "f04"
+            ],
+            [
+              "2",
+              "Inclina a câmera pra baixo",
+              "f05"
+            ],
+            [
+              "3",
+              "Câmera com WDR",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "campo_vma",
+      "personagem": "vinicius-apresentador",
+      "texto": "[didático] Inclina a câmera um pouco pra baixo, pra tirar o céu do quadro."
+    },
+    {
+      "id": "f06",
+      "cena": "campo_vma",
+      "personagem": "vinicius-apresentador",
+      "legenda": "E onde não tem jeito, usa câmera com WDR, que equilibra o claro e o escuro.",
+      "texto": "[explicando] E onde não tem jeito, usa câmera com dáblio dê érre, que equilibra o claro e o escuro.",
+      "cartoes": [
+        {
+          "tipo": "numero",
+          "valor": "WDR",
+          "sub": "Equilibra o claro e o escuro na mesma imagem",
+          "cor": "azul_escuro",
+          "y": 380,
+          "de": 1.2
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "campo_vma",
+      "personagem": "seu-antonio-cliente",
+      "camera": [
+        1300,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "texto": "[satisfeito, rindo] Agora sim! Dá pra ver até a placa do carro no fim da tarde!",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "17h12 • Portão",
+          "sub": "Imagem nítida contra a luz",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "campo_vma",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        660,
+        600,
+        1.15
+      ],
+      "texto": "[animado, convidando] Já pegou câmera apontada pro sol? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já pegou câmera contra o sol?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CÂMERA CONTRA O SOL?",
+      "MUDA O ÂNGULO."
+    ],
+    "sub": "Veja o nascente e o poente • incline pra baixo • WDR",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}
