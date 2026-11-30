@@ -63,6 +63,15 @@ Precisa de Google Chrome, Python com `pillow`, `numpy` e `imageio-ffmpeg` (`pip 
 | `26-colorida-ou-infravermelho` | Câmera colorida à noite ou infravermelho? (cliente) | ~1 min |
 | `27-quantas-cameras` | Quantas câmeras a minha casa precisa? (cliente) | ~1 min |
 | `28-levaram-o-gravador` | Levaram o gravador junto (cliente) | ~1 min |
+| `29-erro-sem-testar-gravacao` | Erro de instalador #13: entregar sem testar a gravação (instalador) | ~1 min |
+| `30-erro-raio-sem-nobreak` | Erro de instalador #14: raio, aterramento e nobreak (instalador) | ~1 min |
+| `31-erro-teia-de-aranha` | Erro de instalador #15: a teia de aranha que vira fantasma (instalador) | ~1 min |
+| `32-hd-de-vigilancia` | HD de computador ou HD de vigilância? (instalador) | ~1 min |
+| `33-erro-data-e-hora` | Erro de instalador #16: data e hora erradas (instalador) | ~1 min |
+| `34-internet-caiu` | A internet caiu: a câmera continua gravando? (cliente) | ~1 min |
+| `35-cartao-ou-gravador` | Câmera com cartão de memória ou com gravador? (cliente) | ~1 min |
+| `36-camera-pet` | Câmera para ficar de olho no pet (cliente) | ~1 min |
+| `37-camera-com-sirene` | Câmera com sirene e luz que espanta (cliente) | ~1 min |
 
 Todo vídeo termina com uma **chamada para interação**: o personagem faz uma pergunta e pede para comentar (cartão `comenta` no roteiro), e o cartão final mostra "Comenta aqui embaixo!" e o site **cftvclube.com.br**.
 

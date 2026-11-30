@@ -1,0 +1,180 @@
+{
+  "slug": "32-hd-de-vigilancia",
+  "titulo": "HD de computador ou HD de vigilância?",
+  "publico": "instalador",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Explicar que o HD de vigilância é feito para gravar 24 horas por dia, e o HD de computador tende a falhar antes no gravador.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "HD de computador no gravador? Olha o que acontece",
+    "legenda": "Colocar HD de computador no gravador parece economia... até ele parar de gravar 💾\nA Luana explica: o HD de vigilância é feito pra gravar 24 horas por dia, várias câmeras ao mesmo tempo.\nQual HD você usa nos gravadores? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #hd #gravador #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "HD de computador ou HD de vigilância no gravador? #Shorts",
+    "tiktok": "HD de PC no gravador é economia que sai cara 💾 #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "estoque": {
+      "cenario": "estoque-expedicao",
+      "camera": [
+        955,
+        540,
+        1.0
+      ],
+      "atores": {
+        "luana-estoquista": {
+          "x": 780,
+          "pe": 1060,
+          "altura": 600
+        },
+        "marcao-instalador": {
+          "x": 1140,
+          "pe": 1060,
+          "altura": 600
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "estoque",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1140,
+        640,
+        1.3
+      ],
+      "texto": "[animado] Luana, achei um HD de computador baratinho. Vou colocar no gravador do cliente!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "HD DE COMPUTADOR",
+            "NO GRAVADOR?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        780,
+        640,
+        1.3
+      ],
+      "texto": "[séria] Calma, Marcão. Isso é economia que sai cara."
+    },
+    {
+      "id": "f03",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        955,
+        540,
+        1.0
+      ],
+      "legenda": "O HD de computador foi feito pra trabalhar algumas horas por dia. O gravador grava 24 horas, sem parar.",
+      "texto": "[explicando] O HD de computador foi feito pra trabalhar algumas horas por dia. O gravador grava vinte e quatro horas, sem parar.",
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f05",
+          "ritmo": 0.8,
+          "esq": {
+            "titulo": "COMPUTADOR",
+            "cor": "vermelho",
+            "itens": [
+              [
+                "x",
+                "Algumas horas por dia"
+              ],
+              [
+                "x",
+                "Desgasta rápido"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "VIGILÂNCIA",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Grava 24 horas"
+              ],
+              [
+                "ok",
+                "Várias câmeras juntas"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "texto": "[didática] O HD de vigilância aguenta gravar várias câmeras ao mesmo tempo, dia e noite."
+    },
+    {
+      "id": "f05",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "texto": "[firme] O de computador costuma falhar antes. E o cliente só descobre quando precisa do vídeo.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Falha no disco",
+          "sub": "Gravação interrompida",
+          "icone": "x",
+          "y": 330,
+          "de": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "estoque",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1140,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "texto": "[convencido] Tá bom, me vê o de vigilância então. Não quero ligação de cliente bravo!"
+    },
+    {
+      "id": "f07",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        740,
+        600,
+        1.15
+      ],
+      "texto": "[animada, provocando] E você, qual HD usa nos gravadores? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Qual HD você usa no gravador?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "GRAVADOR PEDE",
+      "HD DE VIGILÂNCIA."
+    ],
+    "sub": "Feito pra gravar 24 horas, várias câmeras juntas",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

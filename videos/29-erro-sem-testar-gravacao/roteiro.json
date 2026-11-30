@@ -1,0 +1,195 @@
+{
+  "slug": "29-erro-sem-testar-gravacao",
+  "titulo": "Erro de instalador #13: entregar sem testar a gravação",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #13",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar que antes de entregar é preciso conferir HD formatado, gravação ligada, testar a reprodução e deixar o app no celular do cliente.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #13: o cliente foi buscar o vídeo e não tinha nada",
+    "legenda": "Instalou tudo, imagem linda... e no dia que o cliente precisou, não tinha nada gravado 😬\nO Caio passa o checklist de entrega: HD reconhecido e formatado, gravação ligada, teste de reprodução e app no celular do cliente.\nVocê tem checklist de entrega? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #dicadeinstalador #gravacao #checklist #protemaxxi",
+    "titulo_youtube": "O cliente foi buscar o vídeo e não tinha nada gravado #Shorts",
+    "tiktok": "Imagem perfeita e nada gravado 😬 O checklist antes de entregar. #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_m": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "acao": "tremor",
+      "texto": "[desesperado] Caio, o cliente foi buscar o vídeo do roubo... e não tem nada gravado! A imagem tava perfeita!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "IMAGEM PERFEITA E",
+            "NADA GRAVADO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[sério] Marcão, você testou a gravação antes de entregar? Ou só olhou a imagem ao vivo?",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.4
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[sem graça] Só olhei ao vivo... tava bonita, né?"
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "texto": "[explicando] Imagem ao vivo não garante gravação. O HD pode não estar formatado, ou a gravação desligada.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Nenhuma gravação encontrada",
+          "sub": "HD não formatado",
+          "icone": "x",
+          "y": 330,
+          "de": 0.8
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Por isso, antes de entregar: confere se o HD foi reconhecido e formatado, e se a gravação tá ligada.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "CHECKLIST DE ENTREGA",
+          "itens": [
+            [
+              "1",
+              "HD reconhecido e formatado",
+              "f05"
+            ],
+            [
+              "2",
+              "Gravação ligada",
+              "f05"
+            ],
+            [
+              "3",
+              "Testa a reprodução",
+              "f06"
+            ],
+            [
+              "4",
+              "App no celular do cliente",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Depois volta um trecho na reprodução, e deixa o aplicativo funcionando no celular do cliente."
+    },
+    {
+      "id": "f07",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "acao": "pulo",
+      "texto": "[aliviado, animado] Agora eu só vou embora depois de ver a gravação rodando!",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Gravação OK",
+          "sub": "Reprodução testada",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1140,
+        600,
+        1.15
+      ],
+      "texto": "[curioso, animado] E você, tem checklist de entrega? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Você tem checklist de entrega?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "SÓ ENTREGA",
+      "DEPOIS DE TESTAR."
+    ],
+    "sub": "HD formatado • gravação ligada • reprodução testada • app no celular",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

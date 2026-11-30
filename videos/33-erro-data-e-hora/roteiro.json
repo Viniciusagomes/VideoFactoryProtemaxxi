@@ -1,0 +1,189 @@
+{
+  "slug": "33-erro-data-e-hora",
+  "titulo": "Erro de instalador #16: data e hora erradas",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #16",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar que o gravador com data e hora erradas atrapalha a busca e enfraquece a prova; configurar fuso e sincronização automática.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #16: a gravação diz que foi em 2019",
+    "legenda": "O cliente foi levar o vídeo pra polícia... e a gravação dizia que era 2019 📅\nO Caio mostra o erro de deixar data e hora de fábrica e como configurar o fuso e a sincronização automática pela internet.\nVocê confere a hora na instalação? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #gravador #configuracao #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "A gravação diz que foi em 2019? Data e hora do gravador #Shorts",
+    "tiktok": "Gravação com data de 2019? Configura a hora certa 📅 #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_m": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[confuso] Caio, o cliente foi levar o vídeo na delegacia... e a gravação diz que foi em 2019!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "A GRAVAÇÃO DIZ QUE",
+            "FOI EM 2019?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[rindo, sério] Clássico, Marcão. Ficou com a data e hora de fábrica.",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.2
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "texto": "[explicando] Com a hora errada, fica difícil achar o trecho certo, e o vídeo perde força como prova.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Gravação 01/01/2019 00h03",
+          "sub": "Data de fábrica",
+          "icone": "!",
+          "y": 330,
+          "de": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Na instalação: configura o fuso horário certo.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "HORA CERTA",
+          "itens": [
+            [
+              "1",
+              "Fuso horário certo",
+              "f04"
+            ],
+            [
+              "2",
+              "Sincronização automática",
+              "f05"
+            ],
+            [
+              "3",
+              "Confere na reprodução",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Liga a sincronização automática pela internet, assim a hora nunca mais escapa."
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] E confere na reprodução se a hora bate com o relógio."
+    },
+    {
+      "id": "f07",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "acao": "pulo",
+      "texto": "[aliviado] Arrumei tudo. Agora até o segundo tá certo!",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Hora sincronizada",
+          "sub": "Fuso e horário corretos",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1140,
+        600,
+        1.15
+      ],
+      "texto": "[curioso, animado] Você confere a data e hora em toda instalação? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Você confere a data e hora?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "GRAVAÇÃO SEM HORA",
+      "CERTA PERDE VALOR."
+    ],
+    "sub": "Fuso certo • sincronização automática • confere na reprodução",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

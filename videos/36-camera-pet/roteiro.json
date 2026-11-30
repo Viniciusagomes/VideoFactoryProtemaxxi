@@ -1,0 +1,174 @@
+{
+  "slug": "36-camera-pet",
+  "titulo": "Câmera para ficar de olho no pet",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar a câmera interna com áudio e giro para acompanhar o pet pelo celular e falar com ele de longe.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Descobri o que o cachorro faz quando eu saio",
+    "legenda": "A Fernanda colocou uma câmera na sala e descobriu o que o cachorro apronta quando ela sai 🐶\nO Caio explica a câmera interna: gira pelo app, tem áudio pra você falar com o pet e avisa quando tem movimento.\nO que o seu pet apronta sozinho? Conta aqui nos comentários 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #pet #cachorro #casasegura #protemaxxi",
+    "titulo_youtube": "Descobri o que o cachorro faz quando eu saio! #Shorts",
+    "tiktok": "Coloquei câmera e descobri o que o cachorro faz quando eu saio 🐶 #pet #cftv #protemaxxi"
+  },
+  "cenas": {
+    "casa_f": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        620,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[rindo, indignada] Coloquei uma câmera na sala e descobri: o cachorro dorme no meu sofá o dia inteiro!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "O QUE O CACHORRO",
+            "FAZ QUANDO EU SAIO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3,
+          "tam": 74
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "camera": [
+        960,
+        620,
+        1.15
+      ],
+      "acao": "pulo",
+      "texto": "[rindo] E quando eu falo com ele pelo celular, ele sai correndo do sofá!",
+      "cartoes": [
+        {
+          "tipo": "celular",
+          "titulo": "Sala",
+          "telas": 1,
+          "alerta": "Falando com o pet...",
+          "x": 320,
+          "y": 760,
+          "alerta_em": 1.2,
+          "de": 0.2,
+          "ate": "f03"
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "texto": "[animado, didático] Essa é a câmera interna. Ela gira pelo aplicativo e mostra a sala inteira.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "CÂMERA PRO PET",
+          "itens": [
+            [
+              "ok",
+              "Gira pelo aplicativo",
+              "f03"
+            ],
+            [
+              "ok",
+              "Áudio pra falar com ele",
+              "f04"
+            ],
+            [
+              "ok",
+              "Alerta de movimento",
+              "f05"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f06"
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] Tem áudio: você escuta e fala com ele de onde estiver."
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] E avisa no celular quando tem movimento. Dá pra ver se ele tá bem, comeu, bebeu água."
+    },
+    {
+      "id": "f06",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[contente] Agora fico tranquila no trabalho. E o sofá tá liberado... às vezes!"
+    },
+    {
+      "id": "f07",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1140,
+        600,
+        1.15
+      ],
+      "texto": "[curioso, bem-humorado] O que o seu pet apronta quando fica sozinho? Conta aqui nos comentários!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "O que seu pet apronta sozinho?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "DE OLHO NO PET,",
+      "DE ONDE ESTIVER."
+    ],
+    "sub": "Gira pelo app • áudio pra falar • alerta de movimento",
+    "cta": "Marca aquele amigo que tem pet"
+  }
+}

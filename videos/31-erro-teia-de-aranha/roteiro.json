@@ -1,0 +1,216 @@
+{
+  "slug": "31-erro-teia-de-aranha",
+  "titulo": "Erro de instalador #15: a teia de aranha que vira fantasma",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #15",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar que a luz do infravermelho atrai insetos e aranhas; a teia na frente da lente reflete e dispara alertas. Limpar e prevenir.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #15: tem um fantasma na câmera?",
+    "legenda": "À noite aparece um vulto branco na câmera e o alerta não para? 👻\nA Luana explica: a luz do infravermelho atrai insetos, a aranha faz a teia na frente da lente e o reflexo vira \"fantasma\". Limpa, previne e orienta o cliente.\nJá viu um fantasma desses? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #infravermelho #manutencao #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Fantasma na câmera à noite? É teia de aranha! #Shorts",
+    "tiktok": "Vulto branco na câmera à noite? É a aranha 🕷️ #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "estoque": {
+      "cenario": "estoque-expedicao",
+      "camera": [
+        955,
+        540,
+        1.0
+      ],
+      "atores": {
+        "luana-estoquista": {
+          "x": 780,
+          "pe": 1060,
+          "altura": 600
+        },
+        "marcao-instalador": {
+          "x": 1140,
+          "pe": 1060,
+          "altura": 600
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "estoque",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1140,
+        640,
+        1.3
+      ],
+      "acao": "tremor",
+      "texto": "[assustado] Luana, o cliente jura que tem um fantasma na câmera! Toda noite aparece um vulto branco!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "TEM UM FANTASMA",
+            "NA CÂMERA?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        780,
+        640,
+        1.3
+      ],
+      "texto": "[rindo] Fantasma de oito patas, Marcão. É teia de aranha."
+    },
+    {
+      "id": "f03",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        955,
+        540,
+        1.0
+      ],
+      "texto": "[explicando] A luz do infravermelho atrai inseto. A aranha vem atrás e faz a teia bem na frente da lente.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "DE ONDE VEM O FANTASMA",
+          "itens": [
+            [
+              "1",
+              "Infravermelho atrai inseto"
+            ],
+            [
+              "2",
+              "Aranha faz teia na lente"
+            ],
+            [
+              "x",
+              "Reflexo vira vulto"
+            ]
+          ],
+          "cor": "vermelho",
+          "ritmo": 0.7
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "texto": "[didática] À noite a teia reflete a luz, vira um borrão branco, e ainda fica disparando alerta.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Movimento detectado",
+          "sub": "Garagem • 3h12 • de novo",
+          "icone": "sino",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "texto": "[didática] Primeiro: limpa a lente e a cúpula com pano macio.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "ACABA COM O FANTASMA",
+          "itens": [
+            [
+              "1",
+              "Limpa lente e cúpula",
+              "f05"
+            ],
+            [
+              "2",
+              "Repelente no suporte, nunca na lente",
+              "f06"
+            ],
+            [
+              "3",
+              "Limpeza na manutenção",
+              "f07"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f08"
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "texto": "[didática] Depois, um pouco de repelente em volta do suporte. Nunca na lente!"
+    },
+    {
+      "id": "f07",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "texto": "[firme] E inclui a limpeza na visita de manutenção. Cliente adora."
+    },
+    {
+      "id": "f08",
+      "cena": "estoque",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1140,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "texto": "[aliviado, rindo] Limpei tudo... e o fantasma sumiu!",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Noite tranquila",
+          "sub": "Nenhum alerta falso",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5,
+          "escuro": true
+        }
+      ]
+    },
+    {
+      "id": "f09",
+      "cena": "estoque",
+      "personagem": "luana-estoquista",
+      "camera": [
+        740,
+        600,
+        1.15
+      ],
+      "texto": "[rindo, provocando] E você, já viu um fantasma desses? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já viu um fantasma desses?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "FANTASMA NA CÂMERA?",
+      "É TEIA DE ARANHA."
+    ],
+    "sub": "Limpa a lente • repelente no suporte • limpeza na manutenção",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}
