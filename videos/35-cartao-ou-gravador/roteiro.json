@@ -1,0 +1,179 @@
+{
+  "slug": "35-cartao-ou-gravador",
+  "titulo": "Câmera com cartão de memória ou com gravador?",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Comparar gravação em cartão de memória (simples, 1 ou 2 câmeras, vai junto se levarem a câmera) e gravador (várias câmeras, HD maior, tudo num lugar).",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Câmera com cartão de memória ou com gravador?",
+    "legenda": "A Fernanda queria saber: grava no cartão ou precisa de gravador? 💾\nO Rodrigo compara: o cartão é simples e bom pra uma ou duas câmeras; o gravador junta várias câmeras, guarda mais dias e fica escondido.\nNa sua casa grava onde? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #gravador #cartaodememoria #casasegura #protemaxxi",
+    "titulo_youtube": "Câmera com cartão de memória ou com gravador? Qual escolher #Shorts",
+    "tiktok": "Cartão de memória ou gravador? 💾 Na sua casa grava onde? #cftv #casasegura #protemaxxi"
+  },
+  "cenas": {
+    "loja_f": {
+      "cenario": "loja-interior",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "atores": {
+        "rodrigo-vendedor": {
+          "x": 790,
+          "pe": 1010,
+          "altura": 600
+        },
+        "fernanda-cliente": {
+          "x": 1075,
+          "pe": 1010,
+          "altura": 590
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "texto": "[curiosa] Rodrigo, a câmera grava no cartãozinho mesmo, ou eu preciso de gravador?",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "CARTÃO OU",
+            "GRAVADOR?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "texto": "[simpático] Depende de quantas câmeras você vai ter, Fernanda."
+    },
+    {
+      "id": "f03",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "texto": "[explicando] O cartão é simples e barato. Bom pra uma ou duas câmeras. Mas se levarem a câmera, a gravação vai junto.",
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f05",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "CARTÃO",
+            "cor": "azul_escuro",
+            "itens": [
+              [
+                "ok",
+                "Simples, 1 ou 2 câmeras"
+              ],
+              [
+                "x",
+                "Vai junto com a câmera"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "GRAVADOR",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Várias câmeras juntas"
+              ],
+              [
+                "ok",
+                "Mais dias, fica escondido"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[explicando] O gravador junta todas as câmeras, guarda mais dias de gravação, e fica escondido dentro de casa."
+    },
+    {
+      "id": "f05",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[didático] Então: uma ou duas câmeras, cartão resolve. Três ou mais, vai de gravador.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Dica do Rodrigo",
+          "sub": "1 ou 2 câmeras: cartão • 3 ou mais: gravador",
+          "icone": "!",
+          "y": 330,
+          "de": 0.4
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "texto": "[decidida, animada] Vou ter quatro câmeras. Então é gravador!"
+    },
+    {
+      "id": "f07",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        750,
+        600,
+        1.15
+      ],
+      "texto": "[animado, convidando] E na sua casa, grava no cartão ou no gravador? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Cartão ou gravador?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "POUCAS CÂMERAS: CARTÃO.",
+      "VÁRIAS: GRAVADOR."
+    ],
+    "sub": "O gravador junta tudo, guarda mais e fica escondido",
+    "cta": "Marca quem tá montando o sistema de casa"
+  }
+}

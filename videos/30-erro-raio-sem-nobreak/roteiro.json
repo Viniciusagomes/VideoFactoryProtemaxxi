@@ -1,0 +1,218 @@
+{
+  "slug": "30-erro-raio-sem-nobreak",
+  "titulo": "Erro de instalador #14: sem proteção contra raio",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #14",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar que surtos de energia queimam o sistema; aterramento bem feito e nobreak com proteção contra surtos ligado no gravador, fontes e switch.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #14: deu um raio e queimou tudo",
+    "legenda": "Deu um raio e queimou o gravador e três câmeras? ⚡\nO Vinícius explica: o surto vem pela rede elétrica. A base é o aterramento bem feito, e o nobreak com proteção contra surtos segura os picos e ainda mantém tudo gravando se a luz cair.\nJá perdeu equipamento com raio? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #nobreak #raio #protecao #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Deu um raio e queimou o gravador? Como proteger o CFTV #Shorts",
+    "tiktok": "Raio queimou o gravador e as câmeras ⚡ Como proteger com nobreak. #cftv #nobreak #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_vm": {
+      "cenario": "campo-instalador",
+      "camera": [
+        910,
+        560,
+        1.0
+      ],
+      "atores": {
+        "vinicius-apresentador": {
+          "x": 760,
+          "pe": 1010,
+          "altura": 560
+        },
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1060,
+        640,
+        1.3
+      ],
+      "acao": "tremor",
+      "texto": "[desesperado] Vinícius, deu um raio ontem e queimou o gravador e três câmeras!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "DEU UM RAIO E",
+            "QUEIMOU TUDO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        760,
+        640,
+        1.3
+      ],
+      "texto": "[sério, descontraído] Deixa eu adivinhar: tudo ligado direto na tomada, sem proteção nenhuma?",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.6
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1060,
+        640,
+        1.3
+      ],
+      "texto": "[sem graça] Direto na tomada... e o cliente nem tinha nobreak."
+    },
+    {
+      "id": "f04",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        910,
+        560,
+        1.0
+      ],
+      "texto": "[explicando] O raio não precisa cair na casa. O surto vem pela rede elétrica e chega no equipamento.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Surto na rede elétrica",
+          "sub": "Gravador e câmeras sem proteção",
+          "icone": "!",
+          "y": 330,
+          "de": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "texto": "[didático] A base é um aterramento bem feito.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "PROTEÇÃO CERTA",
+          "itens": [
+            [
+              "1",
+              "Aterramento bem feito",
+              "f05"
+            ],
+            [
+              "2",
+              "Nobreak com proteção contra surtos",
+              "f06"
+            ],
+            [
+              "3",
+              "Gravador, fontes e switch no nobreak",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "texto": "[didático, animado] E o nobreak com proteção contra surtos fica entre a tomada e o sistema, segurando os picos de energia."
+    },
+    {
+      "id": "f07",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "texto": "[firme] Liga nele o gravador, as fontes e o switch. E de bônus, se a luz cair, continua tudo gravando.",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "PROTEGE E",
+            "CONTINUA GRAVANDO"
+          ],
+          "cor": "verde",
+          "tam": 78,
+          "de": 1.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "camera": [
+        1060,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "texto": "[aliviado, animado] Instalei o nobreak no cliente. Agora pode trovejar à vontade!",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Tempestade lá fora",
+          "sub": "Nobreak ativo • sistema protegido",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.6,
+          "escuro": true
+        }
+      ]
+    },
+    {
+      "id": "f09",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "camera": [
+        720,
+        600,
+        1.15
+      ],
+      "texto": "[animado, convidando] Você já perdeu equipamento por causa de raio? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já perdeu equipamento com raio?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "RAIO? SISTEMA",
+      "NO NOBREAK."
+    ],
+    "sub": "Aterramento bem feito • nobreak com proteção contra surtos",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

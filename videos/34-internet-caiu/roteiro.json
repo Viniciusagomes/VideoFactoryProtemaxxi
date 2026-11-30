@@ -1,0 +1,176 @@
+{
+  "slug": "34-internet-caiu",
+  "titulo": "A internet caiu: a câmera continua gravando?",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Explicar que com gravador ou cartão a câmera continua gravando no local sem internet; só param os alertas e o acesso pelo celular.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "A internet caiu. A câmera continua gravando?",
+    "legenda": "A internet do Seu Antônio caiu e ele achou que as câmeras tinham parado 📶\nO Caio explica: com gravador ou cartão de memória, a câmera continua gravando no local. Sem internet, param só os alertas e a visualização pelo celular.\nSua internet costuma cair? Conta aqui nos comentários 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #internet #gravador #seguranca #protemaxxi",
+    "titulo_youtube": "A internet caiu: a câmera continua gravando? #Shorts",
+    "tiktok": "Internet caiu e a câmera parou? Nem sempre 📶 #cftv #seguranca #protemaxxi"
+  },
+  "cenas": {
+    "casa_a": {
+      "cenario": "casa-antonio",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "seu-antonio-cliente": {
+          "x": 1200,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "acao": "tremor",
+      "texto": "[preocupado, voz rouca] A internet caiu aqui! E agora, as câmeras pararam de gravar?",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "A INTERNET CAIU.",
+            "E AS CÂMERAS?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[tranquilo] Calma, Seu Antônio. Se o seu sistema tem gravador, ele continua gravando normalmente."
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "texto": "[explicando] A gravação fica no HD, aí dentro da casa. Não depende da internet.",
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f05",
+          "ritmo": 0.8,
+          "esq": {
+            "titulo": "SEM INTERNET",
+            "cor": "vermelho",
+            "itens": [
+              [
+                "x",
+                "Sem alerta no celular"
+              ],
+              [
+                "x",
+                "Sem ver de longe"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "CONTINUA",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Gravando no HD"
+              ],
+              [
+                "ok",
+                "Tudo salvo no local"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] O que para é só o alerta e a imagem no celular. Quando a internet volta, você vê tudo o que gravou."
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[sério, didático] Só cuidado com câmera que grava apenas na nuvem: essa sim, sem internet, não grava nada.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Atenção",
+          "sub": "Câmera só com nuvem para sem internet",
+          "icone": "!",
+          "y": 330,
+          "de": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "acao": "pulo",
+      "texto": "[aliviado] Ufa! Então tá tudo gravado. Vou só reclamar com a operadora!"
+    },
+    {
+      "id": "f07",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1140,
+        600,
+        1.15
+      ],
+      "texto": "[curioso, animado] Sua internet costuma cair? Conta aqui nos comentários!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Sua internet costuma cair?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "SEM INTERNET,",
+      "O GRAVADOR GRAVA."
+    ],
+    "sub": "Param só os alertas e a imagem no celular",
+    "cta": "Manda pra quem vive com a internet caindo"
+  }
+}
