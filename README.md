@@ -53,6 +53,16 @@ Precisa de Google Chrome, Python com `pillow`, `numpy` e `imageio-ffmpeg` (`pip 
 | `16-wifi-ou-cabo` | Câmera Wi-Fi ou com cabo? (cliente) | ~1 min |
 | `17-erro-sem-etiqueta` | Erro de instalador #8: cabo sem etiqueta (instalador) | ~1 min |
 | `18-faltou-luz-nobreak` | Faltou luz e a câmera apagou (cliente) | ~1 min |
+| `19-erro-fonte-fraca` | Erro de instalador #9: fonte fraca (instalador) | ~1 min |
+| `20-erro-senha-padrao` | Erro de instalador #10: senha de fábrica (instalador) | ~1 min |
+| `21-erro-contra-o-sol` | Erro de instalador #11: câmera contra o sol (instalador) | ~1 min |
+| `22-erro-cabo-com-energia` | Erro de instalador #12: cabo de rede junto com energia (instalador) | ~1 min |
+| `23-lente-28-ou-36` | Lente 2.8 ou 3.6 mm: qual usar onde? (instalador) | ~1 min |
+| `24-alerta-toda-hora` | O celular apita toda hora (cliente) | ~1 min |
+| `25-baixar-video-do-dia` | Como achar e baixar o vídeo de um dia (cliente) | ~1 min |
+| `26-colorida-ou-infravermelho` | Câmera colorida à noite ou infravermelho? (cliente) | ~1 min |
+| `27-quantas-cameras` | Quantas câmeras a minha casa precisa? (cliente) | ~1 min |
+| `28-levaram-o-gravador` | Levaram o gravador junto (cliente) | ~1 min |
 
 Todo vídeo termina com uma **chamada para interação**: o personagem faz uma pergunta e pede para comentar (cartão `comenta` no roteiro), e o cartão final mostra "Comenta aqui embaixo!" e o site **cftvclube.com.br**.
 

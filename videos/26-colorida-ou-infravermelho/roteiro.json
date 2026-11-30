@@ -1,0 +1,180 @@
+{
+  "slug": "26-colorida-ou-infravermelho",
+  "titulo": "Câmera colorida à noite ou infravermelho?",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Comparar câmera colorida à noite (com luz, mostra cor de roupa e carro) e infravermelho (preto e branco, discreta, enxerga no escuro).",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Câmera colorida à noite ou infravermelho?",
+    "legenda": "A Fernanda queria saber: à noite a imagem fica preto e branco ou colorida? 🌙\nO Rodrigo compara: a colorida acende uma luz e mostra a cor da roupa e do carro; a infravermelho é discreta e enxerga no escuro em preto e branco.\nVocê prefere qual? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #visaonoturna #casasegura #seguranca #protemaxxi",
+    "titulo_youtube": "Câmera colorida à noite ou infravermelho? Qual escolher #Shorts",
+    "tiktok": "À noite: colorida ou preto e branco? 🌙 Qual você prefere? #cftv #casasegura #protemaxxi"
+  },
+  "cenas": {
+    "loja_f": {
+      "cenario": "loja-interior",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "atores": {
+        "rodrigo-vendedor": {
+          "x": 790,
+          "pe": 1010,
+          "altura": 600
+        },
+        "fernanda-cliente": {
+          "x": 1075,
+          "pe": 1010,
+          "altura": 590
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "texto": "[curiosa] Rodrigo, à noite a câmera fica preto e branco? Eu queria ver a cor do carro de quem para aqui na frente.",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "À NOITE: COLORIDA",
+            "OU PRETO E BRANCO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3,
+          "tam": 74
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "texto": "[animado] Aí você tem duas opções, Fernanda. Infravermelho ou colorida à noite."
+    },
+    {
+      "id": "f03",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "texto": "[explicando] A infravermelho enxerga no escuro sem acender nada. É discreta, mas a imagem fica preto e branco.",
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f05",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "INFRAVERMELHO",
+            "cor": "azul_escuro",
+            "itens": [
+              [
+                "ok",
+                "Discreta, sem luz"
+              ],
+              [
+                "x",
+                "Preto e branco"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "COLORIDA",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Cor da roupa e do carro"
+              ],
+              [
+                "!",
+                "Acende uma luz"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[explicando] A colorida acende uma luz quando escurece, e mostra a cor da roupa e do carro. Ainda assusta quem chega."
+    },
+    {
+      "id": "f05",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[didático] Pra frente da casa e garagem, a colorida ajuda muito. Pra lugar que precisa ser discreto, infravermelho.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Dica do Rodrigo",
+          "sub": "Frente e garagem: colorida • Discreto: infravermelho",
+          "icone": "!",
+          "y": 330,
+          "de": 0.4
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "texto": "[decidida, animada] Então colorida na frente e infravermelho no quintal!"
+    },
+    {
+      "id": "f07",
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "camera": [
+        750,
+        600,
+        1.15
+      ],
+      "texto": "[animado, convidando] E você, prefere colorida ou infravermelho à noite? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Colorida ou infravermelho?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "À NOITE:",
+      "COR OU DISCRIÇÃO?"
+    ],
+    "sub": "Colorida mostra a cor • infravermelho é discreta",
+    "cta": "Marca quem tá escolhendo câmera"
+  }
+}

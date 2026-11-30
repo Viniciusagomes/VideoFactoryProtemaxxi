@@ -1,0 +1,183 @@
+{
+  "slug": "25-baixar-video-do-dia",
+  "titulo": "Como achar e baixar o vídeo de um dia",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar ao cliente como achar uma gravação pela data e hora no aplicativo e baixar o trecho no celular.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Bateram no meu carro na terça. E agora?",
+    "legenda": "Bateram no carro da Fernanda na terça e ninguém viu... mas a câmera viu! 🚗\nO Caio mostra como achar a gravação pela data e hora no aplicativo e baixar só o trecho no celular.\nVocê já precisou buscar uma gravação antiga? Conta aqui nos comentários 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #gravacao #casasegura #appdecameras #protemaxxi",
+    "titulo_youtube": "Como achar e baixar o vídeo da câmera de um dia específico #Shorts",
+    "tiktok": "Bateram no carro e ninguém viu? A câmera viu 🚗 Como baixar o vídeo. #cftv #casasegura #protemaxxi"
+  },
+  "cenas": {
+    "casa_f": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        620,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[aflita] Bateram no meu carro na terça e ninguém viu nada! Será que a câmera pegou?",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "BATERAM NO CARRO",
+            "E NINGUÉM VIU?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[tranquilo, confiante] Se tava gravando, pegou sim, Fernanda. Vamos achar juntos."
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "texto": "[didático] No aplicativo, abre a câmera da garagem e entra na reprodução.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "ACHAR A GRAVAÇÃO",
+          "itens": [
+            [
+              "1",
+              "Abre a câmera e vai em reprodução",
+              "f03"
+            ],
+            [
+              "2",
+              "Escolhe a data no calendário",
+              "f04"
+            ],
+            [
+              "3",
+              "Arrasta a linha do tempo",
+              "f05"
+            ],
+            [
+              "4",
+              "Recorta e baixa o trecho",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Escolhe o dia no calendário."
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Arrasta a linha do tempo até a hora certa. As marquinhas mostram onde teve movimento."
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Achou? Recorta só o trecho e baixa no celular. Pronto pra mandar pro seguro."
+    },
+    {
+      "id": "f07",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "camera": [
+        960,
+        620,
+        1.15
+      ],
+      "acao": "pulo",
+      "texto": "[aliviada, animada] Achei! Terça, três e meia da tarde, e dá pra ver a placa do carro!",
+      "cartoes": [
+        {
+          "tipo": "celular",
+          "titulo": "Garagem • terça",
+          "telas": 1,
+          "alerta": "Vídeo baixado no celular",
+          "x": 320,
+          "y": 760,
+          "alerta_em": 1.4,
+          "de": 0.2
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1140,
+        600,
+        1.15
+      ],
+      "texto": "[curioso, animado] Você já precisou buscar uma gravação antiga? Conta aqui nos comentários!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já buscou uma gravação antiga?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "A CÂMERA VIU?",
+      "ACHA PELA DATA."
+    ],
+    "sub": "Reprodução • calendário • linha do tempo • baixar o trecho",
+    "cta": "Salva pra quando precisar"
+  }
+}

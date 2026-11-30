@@ -1,0 +1,173 @@
+{
+  "slug": "28-levaram-o-gravador",
+  "titulo": "Levaram o gravador junto",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mostrar ao cliente que o gravador precisa ficar escondido e protegido, e que alerta e backup no celular ou na nuvem guardam a prova.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "O ladrão viu a câmera e levou o gravador",
+    "legenda": "Entraram na casa da Fernanda, viram as câmeras... e levaram o gravador junto 😱\nO Caio explica: gravador escondido e trancado, alerta no celular na hora e cópia das imagens na nuvem ou no celular.\nOnde fica o gravador aí? Não precisa contar o lugar, só se tá escondido 😉 Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #gravador #casasegura #seguranca #protemaxxi",
+    "titulo_youtube": "O ladrão levou o gravador das câmeras! Como evitar #Shorts",
+    "tiktok": "O ladrão levou o gravador junto 😱 Como evitar no vídeo. #cftv #casasegura #protemaxxi"
+  },
+  "cenas": {
+    "casa_f": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        620,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "acao": "tremor",
+      "texto": "[desesperada] Entraram aqui em casa, viram as câmeras... e levaram o gravador junto! Perdi tudo!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "LEVARAM O",
+            "GRAVADOR JUNTO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[sério, compreensivo] Infelizmente acontece, Fernanda. Gravador à vista é a primeira coisa que o ladrão procura."
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "texto": "[didático] Primeiro: esconde o gravador. Armário fechado, outro cômodo, de preferência trancado.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "PROTEGE A PROVA",
+          "itens": [
+            [
+              "1",
+              "Gravador escondido e trancado",
+              "f03"
+            ],
+            [
+              "2",
+              "Alerta no celular na hora",
+              "f04"
+            ],
+            [
+              "3",
+              "Cópia na nuvem ou no celular",
+              "f05"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f06"
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Segundo: alerta no celular. Você fica sabendo na hora, não no dia seguinte."
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Terceiro: guarda cópia das imagens na nuvem ou no celular. Se levarem o gravador, a prova fica."
+    },
+    {
+      "id": "f06",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "camera": [
+        960,
+        620,
+        1.15
+      ],
+      "acao": "pulo",
+      "texto": "[aliviada, firme] Agora o gravador tá escondido e o vídeo chega direto no meu celular!",
+      "cartoes": [
+        {
+          "tipo": "celular",
+          "titulo": "Câmeras da Fernanda",
+          "telas": 2,
+          "alerta": "Cópia salva na nuvem",
+          "x": 320,
+          "y": 760,
+          "alerta_em": 1.4,
+          "de": 0.2
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "camera": [
+        1140,
+        600,
+        1.15
+      ],
+      "texto": "[curioso, bem-humorado] O seu gravador tá escondido? Não precisa contar onde! Só comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Seu gravador tá escondido?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "ESCONDE O GRAVADOR,",
+      "GUARDA A PROVA."
+    ],
+    "sub": "Gravador trancado • alerta no celular • cópia na nuvem",
+    "cta": "Manda pra quem deixa o gravador à vista"
+  }
+}
