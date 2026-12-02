@@ -1,19 +1,24 @@
-"""Vídeos longos horizontais (16:9): corte-base, timeline e roteiro de leitura.
+"""Vídeos longos horizontais (16:9) na linguagem do carrossel "Vai viajar?".
 
 Separado do motor dos Shorts (video.py/fabrica.py continuam 1080x1920 e não mudam).
-Usa só ajudantes do video.py (fontes, easing, ffmpeg).
+
+Linguagem: foto real grande em tela com luz cinematográfica, verde da marca sobre verde-petróleo escuro,
+texto curto sobre a cena (sobretítulo verde, título branco + verde, linha de apoio), logo CFTV Clube.
+Sem divisórias, sem cards, sem imagens miúdas.
 
 Uso:
-    python ferramentas/longo.py <slug>                 # saida/<slug>/corte-base.mp4 + timeline.png + videos/<slug>/roteiro.md
-    python ferramentas/longo.py <slug> --quadros 5,30  # só salva os quadros desses segundos (revisão)
-    python ferramentas/longo.py <slug> --texto         # só gera roteiro.md e timeline.png
+    python ferramentas/longo.py <slug>                       # saida/<slug>/corte-base-v<N>.mp4 (longa inteira)
+    python ferramentas/longo.py <slug> --trecho 0,29         # só esse trecho: saida/<slug>/amostra-v<N>-0-29.mp4
+    python ferramentas/longo.py <slug> --quadros 5,30        # só os quadros desses segundos (PNG)
+    python ferramentas/longo.py <slug> --texto               # só roteiro.md e timeline.png
+    --debug                                                  # régua de tempo e status por cima (revisão)
 
-O roteiro fica em videos/<slug>/roteiro.json (clipes com categoria, duração, enquadramento e narração).
-Enquanto não há material filmado nem narração, cada clipe vira um espaço marcado:
-  take-bancada      -> cartão laranja "FALTA FILMAR"
-  chatgpt-simulacao -> cartão roxo, com selo SIMULAÇÃO fixo
-  grafico           -> cartão azul "GRÁFICO DO MOTOR"
-  fotos-reais       -> montado de verdade com as fotos do produto (zoom lento e vista explodida)
+Roteiro: videos/<slug>/roteiro.json. Categorias de clipe:
+  fotos-reais  -> planos com foto, foco, zoom e alvo na tela (movimento de câmera sobre a foto real)
+  grafico      -> igual, com a foto mais escura e o texto como protagonista
+  chatgpt      -> take do ChatGPT em saida/<slug>/clipes/<arquivo>; selo fixo (SIMULAÇÃO ou ILUSTRAÇÃO)
+  take-bancada -> espaço marcado até o take ser filmado
+Clipes ainda sem material viram espaço marcado (sobre a cena escura, sem divisórias).
 """
 from __future__ import annotations
 
@@ -23,7 +28,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from video import FFMPEG, fonte, suave, texto_quebrado  # noqa: E402
@@ -32,17 +38,29 @@ RAIZ = Path(__file__).resolve().parents[1]
 W, H, FPS = 1920, 1080, 30
 CHARS_POR_S = 16.0  # ritmo medido da voz clonada do Vinícius nos Shorts 19, 21 e 30
 
-COR = {
-    "take-bancada": (242, 140, 40), "chatgpt-simulacao": (124, 77, 190),
-    "grafico": (43, 123, 185), "fotos-reais": (31, 174, 90),
-}
-NOME_CAT = {
-    "take-bancada": "TAKE DE BANCADA: FALTA FILMAR", "chatgpt-simulacao": "CLIPE CHATGPT: SIMULAÇÃO",
-    "grafico": "GRÁFICO DO MOTOR", "fotos-reais": "FOTOS REAIS (PR #21)",
-}
-FUNDO = (22, 25, 30)
-BRANCO = (255, 255, 255)
-CINZA = (170, 176, 184)
+VERDE = (0, 216, 132)       # verde do carrossel
+PETROLEO = (5, 25, 27)      # fundo do carrossel
+BRANCO = (250, 248, 242)
+VERMELHO = (226, 59, 48)
+LOGO = RAIZ / "assets" / "marca" / "cftvclube-logo-branco.png"
+BAHN = "C:/Windows/Fonts/bahnschrift.ttf"
+
+COR_CAT = {"take-bancada": (242, 140, 40), "chatgpt": (124, 77, 190), "grafico": (43, 123, 185), "fotos-reais": (31, 174, 90)}
+NOME_CAT = {"take-bancada": "TAKE DE BANCADA", "chatgpt": "TAKE DO CHATGPT", "grafico": "GRÁFICO DO MOTOR", "fotos-reais": "FOTOS REAIS"}
+
+_FONTES: dict = {}
+
+
+def bahn(tam: int, peso: str = "Bold") -> ImageFont.FreeTypeFont:
+    k = (tam, peso)
+    if k not in _FONTES:
+        if Path(BAHN).exists():
+            f = ImageFont.truetype(BAHN, tam)
+            f.set_variation_by_name(peso)
+        else:
+            f = fonte(tam)
+        _FONTES[k] = f
+    return _FONTES[k]
 
 
 def tc(s: float) -> str:
@@ -53,19 +71,70 @@ def limpar(txt: str) -> str:
     return re.sub(r"\[(?![A-Z_0-9]+\])[^\]]*\]\s*", "", txt).strip()
 
 
-def texto_clipe(c: dict) -> str:
-    return " ".join(limpar(n.get("legenda", n["texto"])) for n in c.get("narracao", []))
-
-
 def seg_narracao(c: dict) -> float:
     return sum(len(limpar(n["texto"])) for n in c.get("narracao", [])) / CHARS_POR_S
 
 
+def lerp(a, b, p):
+    return a + (b - a) * p
+
+
+# ------------------------------------------------------------------ luz e cor
+def gradacao(im: Image.Image) -> Image.Image:
+    """Grade cinematográfica: contraste, sombras para o verde-petróleo, altas levemente quentes."""
+    x = np.asarray(im.convert("RGB")).astype(np.float32) / 255
+    lum = x.mean(axis=2, keepdims=True)
+    x = np.clip((x - 0.5) * 1.18 + 0.47, 0, 1) ** 1.15
+    sombra = np.array(PETROLEO, np.float32) / 255
+    x = x * (1 - 0.45 * (1 - lum)) + sombra * 0.45 * (1 - lum)
+    x = x + (lum ** 3) * np.array([0.05, 0.025, -0.02], np.float32)
+    return Image.fromarray((np.clip(x, 0, 1) * 255).astype(np.uint8))
+
+
+def mascara_borda(w: int, h: int, fx: float = 0.16, fy: float = 0.10) -> Image.Image:
+    """Alfa com bordas esfumadas: a foto se dissolve na cena, sem divisória."""
+    xs = np.minimum(np.arange(w) / (w * fx), (w - 1 - np.arange(w)) / (w * fx)).clip(0, 1)
+    ys = np.minimum(np.arange(h) / (h * fy), (h - 1 - np.arange(h)) / (h * fy)).clip(0, 1)
+    m = np.outer(suave_np(ys), suave_np(xs))
+    return Image.fromarray((m * 255).astype(np.uint8), "L")
+
+
+def suave_np(x):
+    return x * x * (3 - 2 * x)
+
+
+def camada_luz(cx: float, cy: float, texto_esq: bool) -> Image.Image:
+    """Vinheta com luz de recorte no produto + sombra verde-petróleo à esquerda para o texto."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.sqrt(((xx - cx) / (W * 0.42)) ** 2 + ((yy - cy) / (H * 0.62)) ** 2)
+    escuro = np.clip((d - 0.35) / 0.9, 0, 1) ** 1.3 * 0.85
+    if texto_esq:
+        esq = np.clip(1 - xx / (W * 0.62), 0, 1) ** 1.4 * 0.88
+        escuro = np.maximum(escuro, esq)
+    a = np.zeros((H, W, 4), np.uint8)
+    a[..., :3] = PETROLEO
+    a[..., 3] = (np.clip(escuro, 0, 0.94) * 255).astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
+def faixa_luz() -> Image.Image:
+    """Feixe diagonal suave que atravessa a cena uma vez por plano (brilho de vitrine)."""
+    w = 900
+    xx = np.arange(w, dtype=np.float32)
+    perfil = np.exp(-((xx - w / 2) / (w * 0.18)) ** 2) * 0.10
+    a = np.zeros((H, w, 4), np.uint8)
+    a[..., :3] = (255, 236, 205)
+    a[..., 3] = (np.tile(perfil, (H, 1)) * 255).astype(np.uint8)
+    return Image.fromarray(a, "RGBA").rotate(-14, expand=True, resample=Image.BICUBIC)
+
+
 class Projeto:
-    def __init__(self, slug: str):
+    def __init__(self, slug: str, debug: bool = False):
         self.slug = slug
+        self.debug = debug
         self.pasta = RAIZ / "videos" / slug
         self.r = json.loads((self.pasta / "roteiro.json").read_text(encoding="utf-8"))
+        self.versao = self.r.get("versao", 1)
         self.fotos = RAIZ / "produtos" / self.r["produto"] / "fotos"
         self.saida = RAIZ / "saida" / slug
         self.saida.mkdir(parents=True, exist_ok=True)
@@ -78,98 +147,74 @@ class Projeto:
             t += c["dur"]
         self.total = t
         self._cache: dict = {}
+        self.logo = Image.open(LOGO).convert("RGBA") if LOGO.exists() else None
 
-    # ------------------------------------------------------------ imagens
+    # ------------------------------------------------------------ cache de imagens
     def foto(self, nome: str) -> Image.Image:
-        if nome not in self._cache:
-            self._cache[nome] = Image.open(self.fotos / nome).convert("RGB")
-        return self._cache[nome]
+        k = ("foto", nome)
+        if k not in self._cache:
+            self._cache[k] = gradacao(Image.open(self.fotos / nome))
+        return self._cache[k]
 
-    def fundo_foto(self, nome: str) -> Image.Image:
+    def fundo(self, nome: str) -> Image.Image:
         k = ("fundo", nome)
         if k not in self._cache:
             im = self.foto(nome)
-            esc = max(W / im.width, H / im.height)
+            esc = max(W / im.width, H / im.height) * 1.1
             im = im.resize((round(im.width * esc), round(im.height * esc)))
             im = im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
-            im = im.filter(ImageFilter.GaussianBlur(28))
-            self._cache[k] = Image.blend(im, Image.new("RGB", (W, H), (0, 0, 0)), 0.55)
+            im = im.filter(ImageFilter.GaussianBlur(45))
+            self._cache[k] = Image.blend(im, Image.new("RGB", (W, H), PETROLEO), 0.6).convert("RGBA")
         return self._cache[k]
 
-    # ------------------------------------------------------------ desenho
-    def base_cartao(self, c: dict) -> Image.Image:
-        """Espaço marcado (estático) de um clipe que ainda não existe."""
-        k = ("cartao", c["id"])
-        if k in self._cache:
-            return self._cache[k]
-        cor = COR[c["categoria"]]
-        im = Image.new("RGB", (W, H), FUNDO)
-        d = ImageDraw.Draw(im)
-        for x in range(-H, W, 60):  # hachura discreta = "espaço vazio"
-            d.line([(x, H), (x + H, 0)], fill=(30, 34, 40), width=14)
-        d.rectangle([120, 150, W - 120, H - 230], fill=(28, 31, 37), outline=cor, width=6)
-        d.rectangle([120, 150, W - 120, 225], fill=cor)
-        d.text((150, 162), f"ESPAÇO {c['id']} · {NOME_CAT[c['categoria']]}", font=fonte(44), fill=BRANCO)
-        d.text((150, 250), c["titulo"], font=fonte(58), fill=BRANCO)
-        y = 335
-        for ln in texto_quebrado(c["enquadramento"], fonte(30, "bold"), W - 320)[:4]:
-            d.text((150, y), ln, font=fonte(30, "bold"), fill=CINZA)
-            y += 40
-        y += 14
-        for p in c.get("planos", [])[:5]:
-            ln = texto_quebrado(f"{p['dur']} s · {p['quadro']}", fonte(28, "bold"), W - 340)[0]
-            d.text((170, y), "• " + ln, font=fonte(28, "bold"), fill=BRANCO)
-            y += 40
-        self._cache[k] = im
-        return im
+    def mascara(self, nome: str) -> Image.Image:
+        k = ("mask", nome)
+        if k not in self._cache:
+            im = self.foto(nome)
+            self._cache[k] = mascara_borda(im.width, im.height)
+        return self._cache[k]
 
-    def kenburns(self, nomes: list[str], t: float, dur: float) -> Image.Image:
-        n = len(nomes)
-        i = min(int(t / (dur / n)), n - 1)
-        p = (t - i * dur / n) / (dur / n)
-        nome = nomes[i]
-        base = self.fundo_foto(nome).copy()
-        im = self.foto(nome)
-        alt = 1000 if im.height >= im.width else 760
-        esc = alt / im.height * (1.0 + 0.08 * suave(p))
-        fg = im.resize((round(im.width * esc), round(im.height * esc)), Image.BILINEAR)
-        x = (W - fg.width) // 2 + round((p - 0.5) * 40 * (1 if i % 2 else -1))
-        base.paste(fg, (x, (H - fg.height) // 2 + 20))
+    def luz(self, cx: int, cy: int, esq: bool) -> Image.Image:
+        k = ("luz", cx // 40, cy // 40, esq)
+        if k not in self._cache:
+            self._cache[k] = camada_luz(cx, cy, esq)
+        return self._cache[k]
+
+    # ------------------------------------------------------------ cena (foto real em movimento)
+    def cena(self, pl: dict, p: float, esq: bool) -> Image.Image:
+        nome = pl["foto"]
+        im, m = self.foto(nome), self.mascara(nome)
+        z = lerp(pl["zoom"][0], pl["zoom"][1], suave(p))
+        a0, a1 = pl["alvo"]
+        ax, ay = lerp(a0[0], a1[0], suave(p)), lerp(a0[1], a1[1], suave(p))
+        esc = H * z / im.height
+        fw, fh = round(im.width * esc), round(im.height * esc)
+        fx, fy = round(ax - pl["foco"][0] * esc), round(ay - pl["foco"][1] * esc)
+        base = self.fundo(nome).copy()
+        fg = im.resize((fw, fh), Image.BILINEAR).convert("RGBA")
+        fg.putalpha(m.resize((fw, fh), Image.BILINEAR))
+        # recorta o que cai fora da tela antes de compor
+        x0, y0 = max(fx, 0), max(fy, 0)
+        x1, y1 = min(fx + fw, W), min(fy + fh, H)
+        if x1 > x0 and y1 > y0:
+            base.alpha_composite(fg.crop((x0 - fx, y0 - fy, x1 - fx, y1 - fy)), (x0, y0))
+        base.alpha_composite(self.luz(round(ax), round(ay), esq))
+        if pl.get("escuro"):
+            base.alpha_composite(Image.new("RGBA", (W, H), PETROLEO + (round(255 * pl["escuro"]),)))
+        fx_luz = self._cache.setdefault("faixa", faixa_luz())
+        xl = round(lerp(-fx_luz.width, W, p))
+        base.alpha_composite(fx_luz, (xl, (H - fx_luz.height) // 2))
         return base
 
-    def explodida(self, c: dict, t: float, dur: float) -> Image.Image:
-        e = c["explodida"]
-        im = self.foto(e["foto"])
-        esc = 1000 / im.height
-        ox, oy = (W - round(im.width * esc)) // 2, 60
-        base = self.fundo_foto(e["foto"]).copy()
-        escura = im.resize((round(im.width * esc), round(im.height * esc)), Image.BILINEAR)
-        base.paste(Image.blend(escura, Image.new("RGB", escura.size, (0, 0, 0)), 0.65), (ox, oy))
-        d = ImageDraw.Draw(base)
-        n = len(e["pecas"])
-        for j, pc in enumerate(e["pecas"]):
-            p = suave((t - 1.0 - j * 0.9) / 2.2)  # cada peça sai em sequência
-            x0, y0, x1, y1 = pc["caixa"]
-            peca = im.crop((x0, y0, x1, y1)).resize((round((x1 - x0) * esc), round((y1 - y0) * esc)), Image.BILINEAR)
-            dx, dy = pc["dir"]
-            px = ox + round(x0 * esc + dx * 230 * p)
-            py = oy + round(y0 * esc + dy * 120 * p)
-            d.rectangle([px - 4, py - 4, px + peca.width + 3, py + peca.height + 3], outline=COR["fotos-reais"], width=3)
-            base.paste(peca, (px, py))
-            if p > 0.6:
-                f = fonte(30)
-                tx = px + peca.width + 18 if dx >= 0 else px - 18 - f.getlength(pc["nome"])
-                ty = py + peca.height // 2 - 20
-                tx = min(max(tx, 20), W - 20 - f.getlength(pc["nome"]))
-                d.rounded_rectangle([tx - 12, ty - 6, tx + f.getlength(pc["nome"]) + 12, ty + 42], 8, fill=(0, 0, 0))
-                d.text((tx, ty), pc["nome"], font=f, fill=BRANCO)
-        _ = n
-        d.text((60, 115), "Aberto desligado da tomada, só para foto · Vista explodida feita a partir da foto real",
-               font=fonte(26, "bold"), fill=(242, 194, 48))
-        return base
+    def plano_em(self, c: dict, t: float):
+        acc = 0.0
+        for pl in c["planos"]:
+            if t < acc + pl["dur"] or pl is c["planos"][-1]:
+                return pl, min((t - acc) / pl["dur"], 1.0)
+            acc += pl["dur"]
 
+    # ------------------------------------------------------------ take pronto (ChatGPT)
     def quadros_arquivo(self, c: dict) -> list[Path]:
-        """Clipe pronto (ex.: ChatGPT) em saida/<slug>/clipes/: extrai os quadros uma vez para o cache."""
         pasta = self.saida / "cache" / c["id"]
         origem = self.saida / "clipes" / c["arquivo"]
         if not origem.exists():
@@ -186,123 +231,157 @@ class Projeto:
             marca.write_text(assinatura)
         return sorted(pasta.glob("*.png"))
 
-    def quadro_clipe(self, c: dict, t: float) -> Image.Image:
-        dur = c["dur"]
-        if c.get("arquivo"):
-            qs = self._cache.setdefault(("arq", c["id"]), self.quadros_arquivo(c))
-            if qs:  # segura o último quadro se o espaço for maior que o clipe
-                return Image.open(qs[min(int(t * FPS), len(qs) - 1)]).convert("RGB")
-        if c["categoria"] != "fotos-reais":
-            return self.base_cartao(c).copy()
-        if "explodida" in c and t < dur / 2:
-            return self.explodida(c, t, dur / 2)
-        if "explodida" in c:
-            im = self.kenburns(c["fotos"][1:], t - dur / 2, dur / 2)
-        else:
-            im = self.kenburns(c["fotos"], t, dur)
-        self.cartoes(im, c, t)
-        return im
+    def espaco(self, c: dict) -> Image.Image:
+        """Espaço marcado de um take que ainda não chegou: cena escura, texto sobre ela."""
+        k = ("espaco", c["id"])
+        if k not in self._cache:
+            base = self.fundo("06-frente.jpeg").copy()
+            base.alpha_composite(Image.new("RGBA", (W, H), PETROLEO + (200,)))
+            d = ImageDraw.Draw(base)
+            cor = COR_CAT[c["categoria"]]
+            d.text((110, 300), f"FALTA · {NOME_CAT[c['categoria']]} · {c['id']}", font=bahn(34, "SemiBold"), fill=cor)
+            y = 350
+            for ln in texto_quebrado(c["titulo"], bahn(84), 1500):
+                d.text((110, y), ln, font=bahn(84), fill=BRANCO)
+                y += 96
+            y += 20
+            for ln in texto_quebrado(c["enquadramento"], bahn(32, "Regular"), 1450)[:5]:
+                d.text((110, y), ln, font=bahn(32, "Regular"), fill=(200, 210, 205))
+                y += 42
+            self._cache[k] = base
+        return self._cache[k].copy()
 
-    def cartoes(self, im: Image.Image, c: dict, t: float):
-        """Cartões de texto à esquerda (título, dados da ficha), entrando um a um."""
-        itens = c.get("cartoes", [])
-        if not itens:
+    # ------------------------------------------------------------ texto sobre a cena
+    def texto(self, im: Image.Image, it: dict, t: float):
+        a = suave((t - it["de"]) / 0.6) * (1 - suave((t - (it["ate"] - 0.45)) / 0.45))
+        if a <= 0.01:
             return
-        d = ImageDraw.Draw(im, "RGBA")
-        y = 150
-        passo = (c["dur"] * 0.8) / len(itens)
-        for i, it in enumerate(itens):
-            a = suave((t - i * passo) / 0.5)
-            if a <= 0:
-                break
-            f = fonte(it.get("tam", 38))
-            linhas = texto_quebrado(it["texto"], f, 560)
-            alt = len(linhas) * (f.size + 10) + 24
-            x = 60 - round((1 - a) * 80)
-            d.rounded_rectangle([x, y, x + 600, y + alt], 14, fill=(0, 0, 0, round(190 * a)))
-            d.rectangle([x, y, x + 8, y + alt], fill=COR["fotos-reais"] + (round(255 * a),))
-            yy = y + 12
-            for ln in linhas:
-                d.text((x + 26, yy), ln, font=f, fill=(255, 255, 255, round(255 * a)))
-                yy += f.size + 10
-            if it.get("fonte"):
-                d.text((x + 26, yy - 4), it["fonte"], font=fonte(20, "bold"), fill=(170, 176, 184, round(255 * a)))
-                alt += 22
-            y += alt + 14
+        camada = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(camada)
+        x = 110
+        sobe = round((1 - suave((t - it["de"]) / 0.6)) * 28)
+        tit = it.get("titulo", [])
+        f_tit = bahn(104 if all(len(s) <= 16 for s in tit) else 82)
+        linhas = []  # (texto, fonte, cor, espaço depois)
+        if it.get("kicker"):
+            linhas.append((it["kicker"], bahn(30, "SemiBold"), VERDE, 26))
+        if it.get("grande"):
+            linhas.append((it["grande"], bahn(200), VERDE, 6))
+        for i, s in enumerate(tit):
+            for ln in texto_quebrado(s, f_tit, 820):
+                linhas.append((ln, f_tit, BRANCO if i == 0 else VERDE, 6))
+        if it.get("sub"):
+            linhas.append(("", bahn(10), BRANCO, 18))
+            for ln in texto_quebrado(it["sub"], bahn(40, "SemiBold"), 800):
+                linhas.append((ln, bahn(40, "SemiBold"), BRANCO, 10))
+        alt = sum(f.size + e for _, f, _, e in linhas)
+        y = (H - alt) // 2 + 30 + sobe
+        for s, f, cor, e in linhas:
+            if s:
+                d.text((x, y), s, font=f, fill=cor)
+            y += f.size + e
+        if it.get("selo"):
+            self.selo(d, it["selo"], VERDE, contorno=True)
+        camada.putalpha(camada.getchannel("A").point(lambda v: round(v * a)))
+        im.alpha_composite(camada)
 
-    def sobrepor(self, im: Image.Image, c: dict, t: float):
-        d = ImageDraw.Draw(im, "RGBA")
-        cor = COR[c["categoria"]]
-        # barra de topo: capítulo + clipe
-        d.rectangle([0, 0, W, 64], fill=(0, 0, 0, 170))
-        d.text((30, 12), f"{c['_cap'].upper()}", font=fonte(34), fill=BRANCO)
-        tag = f"{c['id']} · {NOME_CAT[c['categoria']]}"
-        d.rounded_rectangle([W - 40 - fonte(28).getlength(tag) - 24, 12, W - 30, 54], 10, fill=cor)
-        d.text((W - 40 - fonte(28).getlength(tag) - 12, 15), tag, font=fonte(28), fill=BRANCO)
-        if c["categoria"] == "chatgpt-simulacao":
-            d.rounded_rectangle([W - 330, 90, W - 40, 160], 12, fill=(226, 59, 48))
-            d.text((W - 312, 98), "SIMULAÇÃO", font=fonte(46), fill=BRANCO)
-        # legenda da narração (paginada pelo tempo do clipe)
-        txt = texto_clipe(c)
-        if txt:
-            f = fonte(34, "bold")
-            linhas = texto_quebrado(txt, f, W - 320)
-            pags = [linhas[i:i + 2] for i in range(0, len(linhas), 2)]
-            pg = pags[min(int(t / c["dur"] * len(pags)), len(pags) - 1)]
-            y = H - 150
-            d.rectangle([0, y - 14, W, H - 40], fill=(0, 0, 0, 175))
-            for ln in pg:
-                x = 160
-                for parte in re.split(r"(\[[A-Z_0-9]+\])", ln):  # medições pendentes em amarelo
-                    if not parte:
-                        continue
-                    d.text((x, y), parte, font=f, fill=(242, 194, 48) if parte.startswith("[") else BRANCO)
-                    x += f.getlength(parte)
-                y += 44
-        # régua de tempo
-        tg = c["_ini"] + t
-        d.rectangle([0, H - 40, W, H], fill=(0, 0, 0, 220))
-        for o in self.r["clipes"]:
-            x0, x1 = o["_ini"] / self.total * W, (o["_ini"] + o["dur"]) / self.total * W
-            d.rectangle([x0 + 1, H - 30, x1 - 1, H - 10], fill=COR[o["categoria"]] + (255 if o is c else 110,))
-        d.line([(tg / self.total * W, H - 40), (tg / self.total * W, H)], fill=BRANCO, width=4)
-        est = seg_narracao(c)
-        info = f"{tc(tg)} / {tc(self.total)}   clipe {tc(t)}/{tc(c['dur'])}   narração ~{est:.0f}s"
-        d.rectangle([0, 64, fonte(26, 'bold').getlength(info) + 50, 104], fill=(0, 0, 0, 150))
-        d.text((25, 70), info, font=fonte(26, "bold"), fill=(255, 80, 70) if est > c["dur"] else CINZA)
+    def selo(self, d: ImageDraw.ImageDraw, txt: str, cor, contorno: bool):
+        f = bahn(28, "SemiBold")
+        w = f.getlength(txt)
+        x1, y0 = W - 70, 64
+        x0 = x1 - w - 48
+        if contorno:
+            d.rounded_rectangle([x0, y0, x1, y0 + 54], 27, outline=cor, width=3)
+            d.text((x0 + 24, y0 + 11), txt, font=f, fill=cor)
+        else:
+            d.rounded_rectangle([x0, y0, x1, y0 + 54], 27, fill=cor)
+            d.text((x0 + 24, y0 + 11), txt, font=f, fill=BRANCO)
 
-    def quadro(self, tg: float) -> Image.Image:
+    def marca(self, im: Image.Image):
+        if self.logo:
+            lg = self._cache.setdefault("logo", self.logo.resize((round(self.logo.width * 0.95), round(self.logo.height * 0.95))))
+            im.alpha_composite(lg, (100, 52))
+
+    # ------------------------------------------------------------ quadro
+    def clipe_em(self, tg: float) -> tuple[dict, float]:
         for c in self.r["clipes"]:
             if tg < c["_ini"] + c["dur"]:
-                break
-        t = tg - c["_ini"]
-        im = self.quadro_clipe(c, t)
-        self.sobrepor(im, c, t)
-        return im
+                return c, tg - c["_ini"]
+        c = self.r["clipes"][-1]
+        return c, c["dur"] - 1e-3
+
+    def quadro(self, tg: float) -> Image.Image:
+        c, t = self.clipe_em(tg)
+        im = None
+        if c.get("arquivo"):
+            qs = self._cache.setdefault(("arq", c["id"]), self.quadros_arquivo(c))
+            if qs:
+                im = Image.open(qs[min(int(t * FPS), len(qs) - 1)]).convert("RGBA")
+                im.alpha_composite(self._sombra_texto())  # sombra à esquerda e atrás do logo
+        if im is None and c["categoria"] in ("fotos-reais", "grafico") and c["planos"] and "foto" in c["planos"][0]:
+            pl, p = self.plano_em(c, t)
+            im = self.cena(pl, p, any(it.get("pos") == "esq" for it in c.get("tela", [])))
+        material = im is not None
+        if im is None:
+            im = self.espaco(c).convert("RGBA")
+        self.marca(im)
+        d = ImageDraw.Draw(im)
+        if c["categoria"] == "chatgpt" and c.get("selo"):
+            simul = c["selo"].startswith("SIMULA")
+            self.selo(d, c["selo"], VERMELHO if simul else VERDE, contorno=not simul)
+        if material:
+            for it in c.get("tela", []):
+                self.texto(im, it, t)
+        if self.debug:
+            self.regua(im, c, t)
+        return im.convert("RGB")
+
+    def _sombra_texto(self) -> Image.Image:
+        k = "sombra_texto"
+        if k not in self._cache:
+            xx = np.tile(np.arange(W, dtype=np.float32), (H, 1))
+            a = np.zeros((H, W, 4), np.uint8)
+            a[..., :3] = PETROLEO
+            yy = np.tile(np.arange(H, dtype=np.float32)[:, None], (1, W))
+            esq = np.clip(1 - xx / (W * 0.55), 0, 1) ** 1.5 * 0.8
+            canto = np.clip(1 - np.sqrt((xx / 520) ** 2 + (yy / 260) ** 2), 0, 1) ** 0.8 * 0.95  # atrás do logo
+            a[..., 3] = (np.maximum(esq, canto) * 255).astype(np.uint8)
+            self._cache[k] = Image.fromarray(a, "RGBA")
+        return self._cache[k]
+
+    def regua(self, im: Image.Image, c: dict, t: float):
+        d = ImageDraw.Draw(im, "RGBA")
+        tg = c["_ini"] + t
+        d.rectangle([0, H - 34, W, H], fill=(0, 0, 0, 200))
+        for o in self.r["clipes"]:
+            x0, x1 = o["_ini"] / self.total * W, (o["_ini"] + o["dur"]) / self.total * W
+            d.rectangle([x0 + 1, H - 26, x1 - 1, H - 8], fill=COR_CAT[o["categoria"]] + (255 if o is c else 110,))
+        d.line([(tg / self.total * W, H - 34), (tg / self.total * W, H)], fill=(255, 255, 255), width=4)
+        info = f"{c['id']} · {NOME_CAT[c['categoria']]} · {tc(tg)}/{tc(self.total)} · narração ~{seg_narracao(c):.0f}s/{c['dur']}s"
+        d.text((20, H - 70), info, font=bahn(24, "SemiBold"), fill=(255, 255, 255))
 
     # ------------------------------------------------------------ saídas
     def timeline_png(self) -> Path:
         larg, alt = 2400, 190 + 70 * len(self.r["clipes"])
-        im = Image.new("RGB", (larg, alt), BRANCO)
+        im = Image.new("RGB", (larg, alt), (255, 255, 255))
         d = ImageDraw.Draw(im)
-        d.text((30, 20), f"{self.r['titulo']} · {tc(self.total)} · timeline 16:9", font=fonte(36), fill=(24, 26, 30))
+        d.text((30, 20), f"{self.r['titulo']} · v{self.versao} · {tc(self.total)} · 16:9", font=fonte(36), fill=(24, 26, 30))
         x0, x1 = 760, larg - 190
         for k in range(0, int(self.total) + 1, 30):
             x = x0 + k / self.total * (x1 - x0)
-            d.line([(x, 80), (x, alt - 20)], fill=(225, 228, 232))
+            d.line([(x, 80), (x, alt - 70)], fill=(225, 228, 232))
             d.text((x - 20, 75), tc(k), font=fonte(18, "bold"), fill=(120, 126, 134))
         for i, c in enumerate(self.r["clipes"]):
             y = 110 + i * 70
             d.text((30, y + 8), f"{c['id']}  {c['titulo'][:40]}", font=fonte(26, "bold"), fill=(24, 26, 30))
             a = x0 + c["_ini"] / self.total * (x1 - x0)
             b = x0 + (c["_ini"] + c["dur"]) / self.total * (x1 - x0)
-            d.rounded_rectangle([a, y, b, y + 50], 8, fill=COR[c["categoria"]])
+            d.rounded_rectangle([a, y, b, y + 50], 8, fill=COR_CAT[c["categoria"]])
             est = seg_narracao(c) / c["dur"] * (b - a)
             d.rectangle([a, y + 40, a + min(est, b - a), y + 50], fill=(24, 26, 30))
             d.text((b + 10, y + 12), f"{tc(c['_ini'])} · {c['dur']} s", font=fonte(20, "bold"), fill=(90, 96, 104))
-        y = alt - 40
-        x = 30
-        for cat, cor in COR.items():
+        y, x = alt - 40, 30
+        for cat, cor in COR_CAT.items():
             d.rectangle([x, y, x + 26, y + 26], fill=cor)
             d.text((x + 34, y), NOME_CAT[cat], font=fonte(20, "bold"), fill=(24, 26, 30))
             x += 60 + fonte(20, "bold").getlength(NOME_CAT[cat])
@@ -313,17 +392,23 @@ class Projeto:
 
     def roteiro_md(self) -> Path:
         r = self.r
-        L = [f"# {r['titulo']}", "", f"_{r['subtitulo']}_ · {tc(self.total)} · 16:9 · voz: {r['voz']}", "",
-             f"**Status:** {r['status']}", "", "Gerado por `python ferramentas/longo.py {}` a partir do `roteiro.json`: "
-             "edite o JSON, não este arquivo.".format(self.slug), "", "## Regras", ""]
-        L += [f"- {x}" for x in r["regras"]]
-        L += ["", "## Dados confirmados do produto", "", f"- Ficha: {r['dados_confirmados']['fonte_ficha']}",
-              f"- Etiqueta: {r['dados_confirmados']['fonte_etiqueta']}", ""]
-        L += [f"| {k} | {v} |" if i else f"| Item | Valor |\n|---|---|\n| {k} | {v} |"
-              for i, (k, v) in enumerate(r["dados_confirmados"]["itens"].items())]
-        L += ["", "## Clipes", "", "| Clipe | Início | Duração | Categoria | Título | Narração estimada |", "|---|---|---|---|---|---|"]
+        L = [f"# {r['titulo']}", "", f"_{r['subtitulo']}_ · v{self.versao} · {tc(self.total)} · 16:9 · voz: {r['voz']}", "",
+             f"**Status:** {r['status']}", "",
+             f"Gerado por `python ferramentas/longo.py {self.slug} --texto` a partir do `roteiro.json`: edite o JSON, não este arquivo.", ""]
+        if r.get("estilo"):
+            L += ["## Linguagem visual", "", f"Referência: {r['estilo']['referencia']}", ""] + [f"- {x}" for x in r["estilo"]["regras"]] + [""]
+        L += ["## Regras", ""] + [f"- {x}" for x in r["regras"]] + ["", "## Dados confirmados do produto", "",
+              f"- Ficha: {r['dados_confirmados']['fonte_ficha']}", f"- Etiqueta: {r['dados_confirmados']['fonte_etiqueta']}", "",
+              "| Item | Valor |", "|---|---|"]
+        L += [f"| {k} | {v} |" for k, v in r["dados_confirmados"]["itens"].items()]
+        if r.get("estimativas"):
+            L += ["", "## Estimativas usadas na narrativa", "", "| Uso | Câmeras | Consumo | Autonomia | Rótulo na tela |", "|---|---|---|---|---|"]
+            for k, e in r["estimativas"].items():
+                L.append(f"| {k} | {e['cameras']} | {e['consumo_w']} W | ≈ {e['autonomia_min']} min | {e['rotulo']} |")
+        L += ["", "## Clipes", "", "| Clipe | Início | Duração | Categoria | Título | Status | Narração estimada |", "|---|---|---|---|---|---|---|"]
         for c in r["clipes"]:
-            L.append(f"| {c['id']} | {tc(c['_ini'])} | {c['dur']} s | {c['categoria']} | {c['titulo']} | ~{seg_narracao(c):.0f} s |")
+            st = c.get("status", "pronto" if c["categoria"] in ("fotos-reais", "grafico") else "")
+            L.append(f"| {c['id']} | {tc(c['_ini'])} | {c['dur']} s | {c['categoria']} | {c['titulo']} | {st} | ~{seg_narracao(c):.0f} s |")
         chars = sum(len(limpar(n["texto"])) for c in r["clipes"] for n in c.get("narracao", []))
         L += ["", f"Narração: {chars} caracteres (~{chars / CHARS_POR_S / 60:.1f} min de voz; "
               f"créditos ElevenLabs estimados: {round(chars * 1.15, -2):.0f} com margem de regravação).", ""]
@@ -335,35 +420,36 @@ class Projeto:
             L += [f"### {c['id']} · {c['titulo']} ({tc(c['_ini'])}, {c['dur']} s, {c['categoria']})", "",
                   f"**Enquadramento:** {c['enquadramento']}", ""]
             for p in c.get("planos", []):
-                L.append(f"- {p['dur']} s: {p['quadro']}")
-            if c.get("planos"):
+                extra = f" · foto `{p['foto']}`, zoom {p['zoom'][0]}→{p['zoom'][1]}" if p.get("foto") else ""
+                L.append(f"- {p['dur']} s: {p['quadro']}{extra}")
+            L.append("")
+            for it in c.get("tela", []):
+                partes = [it.get("kicker", ""), it.get("grande", ""), " / ".join(it.get("titulo", [])), it.get("sub", "")]
+                L.append(f"- Tela {it['de']}–{it['ate']} s: " + " · ".join(p for p in partes if p) + (f" (selo {it['selo']})" if it.get("selo") else ""))
+            if c.get("tela"):
                 L.append("")
-            if c.get("fotos"):
-                L += ["**Fotos:** " + ", ".join(f"`{f}`" for f in c["fotos"]), ""]
-            if c.get("prompt_sugerido"):
-                L += [f"**Prompt sugerido (ChatGPT):** {c['prompt_sugerido']}", ""]
             for n in c.get("narracao", []):
-                L.append(f"> {n['texto']}")
-                L.append(">")
+                L += [f"> {n['texto']}", ">"]
             if c.get("narracao"):
-                L.pop()
-                L.append("")
+                L[-1] = ""
         out = self.pasta / "roteiro.md"
         out.write_text("\n".join(L), encoding="utf-8")
         return out
 
-    def render(self):
-        out = self.saida / "corte-base.mp4"
-        n = round(self.total * FPS)
+    def render(self, ini: float = 0.0, fim: float | None = None) -> Path:
+        fim = self.total if fim is None else min(fim, self.total)
+        nome = f"corte-base-v{self.versao}.mp4" if (ini == 0 and fim == self.total) else f"amostra-v{self.versao}-{ini:g}-{fim:g}.mp4"
+        out = self.saida / nome
+        n = round((fim - ini) * FPS)
         p = subprocess.Popen(
             [FFMPEG, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-             "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-c:v", "libx264", "-preset", "veryfast",
-             "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", "-movflags", "+faststart", str(out)],
+             "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-c:v", "libx264", "-preset", "medium",
+             "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", "-movflags", "+faststart", str(out)],
             stdin=subprocess.PIPE)
         for i in range(n):
-            p.stdin.write(self.quadro(i / FPS).tobytes())
-            if i % (FPS * 30) == 0:
-                print(f"  {tc(i / FPS)} / {tc(self.total)}", flush=True)
+            p.stdin.write(self.quadro(ini + i / FPS).tobytes())
+            if i % (FPS * 10) == 0:
+                print(f"  {tc(ini + i / FPS)} / {tc(fim)}", flush=True)
         p.stdin.close()
         if p.wait() != 0:
             raise SystemExit("ffmpeg falhou")
@@ -371,17 +457,22 @@ class Projeto:
 
 
 def main():
-    slug = sys.argv[1]
-    pr = Projeto(slug)
+    args = sys.argv[1:]
+    slug = args[0]
+    pr = Projeto(slug, debug="--debug" in args)
     print("roteiro:", pr.roteiro_md())
     print("timeline:", pr.timeline_png())
-    if "--texto" in sys.argv:
+    if "--texto" in args:
         return
-    if "--quadros" in sys.argv:
-        for s in sys.argv[sys.argv.index("--quadros") + 1].split(","):
-            q = pr.saida / f"quadro_{float(s):06.1f}.png"
+    if "--quadros" in args:
+        for s in args[args.index("--quadros") + 1].split(","):
+            q = pr.saida / f"quadro_v{pr.versao}_{float(s):06.1f}.png"
             pr.quadro(float(s)).save(q)
             print("quadro:", q)
+        return
+    if "--trecho" in args:
+        a, b = (float(x) for x in args[args.index("--trecho") + 1].split(","))
+        print("amostra:", pr.render(a, b))
         return
     print("corte-base:", pr.render())
 
