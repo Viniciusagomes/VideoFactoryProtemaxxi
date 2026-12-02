@@ -650,31 +650,49 @@
     },
     {
       "id": "C09",
-      "categoria": "chatgpt",
-      "selo": "ILUSTRAÇÃO · BASEADA NAS FOTOS REAIS",
+      "categoria": "fotos-reais",
       "dur": 18,
-      "titulo": "Vista explodida (componentes reais)",
-      "status": "pronto: take do ChatGPT (8 s, composição em camadas com as fotos reais) + 10 s de macros das fotos 15 e 18",
-      "enquadramento": "Take do ChatGPT: composição em camadas feita com as fotos reais do ATTIV, com movimento de perspectiva (não é órbita 3D nem desmontagem filmada). Depois, macros reais das fotos 15 e 18.",
+      "titulo": "Por dentro: corte limpo do fechado para o aberto",
+      "status": "montado com fotos reais (corte seco do fechado para o aberto; sem abertura simulada)",
+      "enquadramento": "Sem animação de abertura: não há foto do lado da tampa fechado na mesma perspectiva da foto aberta 15 (as laterais 08 a 13 mostram o lado oposto, com o cabo à esquerda). Então: lado da tampa fechado (foto 05), corte seco para o aparelho aberto (foto 15) e close real da placa e da bateria (foto 18).",
       "planos": [
         {
-          "dur": 8,
-          "quadro": "Take do ChatGPT: carcaça fechada, a tampa lateral sai e bateria, transformador, placa e tomadas se separam em camadas."
+          "foto": "05-frente-diagonal.jpeg",
+          "dur": 5,
+          "foco": [
+            380,
+            750
+          ],
+          "zoom": [
+            1.5,
+            1.58
+          ],
+          "alvo": [
+            [
+              1320,
+              560
+            ],
+            [
+              1280,
+              560
+            ]
+          ],
+          "quadro": "Fechado: frente e o lado da tampa, push-in leve."
         },
         {
           "foto": "15-aberto-geral.jpeg",
-          "dur": 5,
+          "dur": 6,
           "foco": [
             380,
             640
           ],
           "zoom": [
             1.3,
-            1.42
+            1.38
           ],
           "alvo": [
             [
-              1300,
+              1280,
               560
             ],
             [
@@ -682,18 +700,18 @@
               560
             ]
           ],
-          "quadro": "Foto real 15: o aparelho aberto inteiro, push-in."
+          "quadro": "Corte seco: o mesmo lado, aberto (foto real, desligado da tomada)."
         },
         {
           "foto": "18-aberto-placa-e-bateria.jpeg",
-          "dur": 5,
+          "dur": 7,
           "foco": [
             380,
             520
           ],
           "zoom": [
             1.6,
-            1.75
+            1.72
           ],
           "alvo": [
             [
@@ -702,17 +720,27 @@
             ],
             [
               1260,
-              520
+              530
             ]
           ],
-          "quadro": "Foto real 18: placa e bateria, tilt subindo."
+          "quadro": "Close real: placa de controle e bateria, tilt subindo."
         }
       ],
       "tela": [
         {
-          "de": 8.3,
+          "de": 0.4,
+          "ate": 5,
+          "kicker": "POR DENTRO",
+          "titulo": [
+            "O que tem",
+            "aí dentro?"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 5.25,
           "ate": 18,
-          "kicker": "FOTO REAL",
+          "kicker": "FOTO REAL · ABERTO DESLIGADO DA TOMADA",
           "titulo": [
             "Bateria, transformador,",
             "placa e tomadas"
@@ -722,11 +750,9 @@
       ],
       "narracao": [
         {
-          "texto": "[explicando] Agora por dentro. Essa ilustração foi montada com as fotos reais do aparelho aberto. São quatro partes principais: a bateria, o transformador, a placa de controle e as ligações das tomadas. Vamos ver cada uma de perto, nas fotos reais."
+          "texto": "[explicando] Agora por dentro. São quatro partes principais: a bateria, o transformador, a placa de controle e as ligações das tomadas. Vamos ver cada uma de perto, nas fotos reais."
         }
-      ],
-      "arquivo": "C09-ATTIV-600VA-vista-explodida.mp4",
-      "arquivo_dur": 8
+      ]
     },
     {
       "id": "C10",
@@ -1300,13 +1326,94 @@
         "21-aberto-transformador.jpeg",
         "19-aberto-placa-close.jpeg"
       ],
-      "status": "entregue em 02/12 (C09-ATTIV-600VA-vista-explodida.mp4)"
+      "status": "take entregue em 02/12 e reprovado; cena refeita com fotos reais (corte seco)"
     },
     {
       "ordem": 2,
       "cena": "C04",
       "dur_take": 8,
       "resumo": "Sala à noite: gravador e roteador com LEDs acesos apagam na queda de energia"
+    }
+  ],
+  "takes_reprovados": [
+    {
+      "cena": "C09",
+      "arquivo": "saida/longo-01-acabou-a-luz/clipes/C09-ATTIV-600VA-vista-explodida.mp4",
+      "data": "2026-12-02",
+      "motivo": "Reprovado pelo Vinícius: a tampa parece surgir do meio do nobreak (ângulos misturados e foto aberta revelada cedo demais).",
+      "amostra_com_o_take": "saida/longo-01-acabou-a-luz/amostra-v2-185-203.mp4",
+      "versao_anterior_do_clipe": {
+        "arquivo": "C09-ATTIV-600VA-vista-explodida.mp4",
+        "arquivo_dur": 8,
+        "selo": "ILUSTRAÇÃO · BASEADA NAS FOTOS REAIS",
+        "status": "pronto: take do ChatGPT (8 s, composição em camadas com as fotos reais) + 10 s de macros das fotos 15 e 18",
+        "enquadramento": "Take do ChatGPT: composição em camadas feita com as fotos reais do ATTIV, com movimento de perspectiva (não é órbita 3D nem desmontagem filmada). Depois, macros reais das fotos 15 e 18.",
+        "planos": [
+          {
+            "dur": 8,
+            "quadro": "Take do ChatGPT: carcaça fechada, a tampa lateral sai e bateria, transformador, placa e tomadas se separam em camadas."
+          },
+          {
+            "foto": "15-aberto-geral.jpeg",
+            "dur": 5,
+            "foco": [
+              380,
+              640
+            ],
+            "zoom": [
+              1.3,
+              1.42
+            ],
+            "alvo": [
+              [
+                1300,
+                560
+              ],
+              [
+                1260,
+                560
+              ]
+            ],
+            "quadro": "Foto real 15: o aparelho aberto inteiro, push-in."
+          },
+          {
+            "foto": "18-aberto-placa-e-bateria.jpeg",
+            "dur": 5,
+            "foco": [
+              380,
+              520
+            ],
+            "zoom": [
+              1.6,
+              1.75
+            ],
+            "alvo": [
+              [
+                1260,
+                600
+              ],
+              [
+                1260,
+                520
+              ]
+            ],
+            "quadro": "Foto real 18: placa e bateria, tilt subindo."
+          }
+        ],
+        "tela": [
+          {
+            "de": 8.3,
+            "ate": 18,
+            "kicker": "FOTO REAL",
+            "titulo": [
+              "Bateria, transformador,",
+              "placa e tomadas"
+            ],
+            "pos": "esq"
+          }
+        ],
+        "categoria": "chatgpt"
+      }
     }
   ]
 }

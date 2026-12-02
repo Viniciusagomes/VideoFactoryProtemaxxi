@@ -66,7 +66,7 @@ Referência: Carrossel 'Vai viajar?' (CriaFactory GPT/Em revisão/Vai viajar - C
 | C06 | 1:15 | 35 s | fotos-reais | Por fora: frente e diagonais | pronto | ~21 s |
 | C07 | 1:50 | 45 s | fotos-reais | Por trás: tomadas, cabo e etiqueta | pronto | ~21 s |
 | C08 | 2:35 | 30 s | grafico | VA não é watt | pronto | ~19 s |
-| C09 | 3:05 | 18 s | chatgpt | Vista explodida (componentes reais) | pronto: take do ChatGPT (8 s, composição em camadas com as fotos reais) + 10 s de macros das fotos 15 e 18 | ~15 s |
+| C09 | 3:05 | 18 s | fotos-reais | Por dentro: corte limpo do fechado para o aberto | montado com fotos reais (corte seco do fechado para o aberto; sem abertura simulada) | ~10 s |
 | C10 | 3:23 | 50 s | fotos-reais | Aberto: as peças reais | pronto | ~24 s |
 | C11 | 4:13 | 45 s | grafico | Modo rede, modo bateria e a volta da luz | pronto | ~28 s |
 | C12 | 4:58 | 60 s | grafico | A conta: estimativa e comparação ilustrativa | pronto | ~34 s |
@@ -74,7 +74,7 @@ Referência: Carrossel 'Vai viajar?' (CriaFactory GPT/Em revisão/Vai viajar - C
 | C14 | 7:08 | 35 s | fotos-reais | Onde instalar | pronto | ~17 s |
 | C15 | 7:43 | 35 s | fotos-reais | Resumo e chamada | pronto | ~18 s |
 
-Narração: 4254 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 4900 com margem de regravação).
+Narração: 4187 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 4800 com margem de regravação).
 
 ## Abertura
 
@@ -177,17 +177,18 @@ Narração: 4254 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 49
 
 ## Por dentro
 
-### C09 · Vista explodida (componentes reais) (3:05, 18 s, chatgpt)
+### C09 · Por dentro: corte limpo do fechado para o aberto (3:05, 18 s, fotos-reais)
 
-**Enquadramento:** Take do ChatGPT: composição em camadas feita com as fotos reais do ATTIV, com movimento de perspectiva (não é órbita 3D nem desmontagem filmada). Depois, macros reais das fotos 15 e 18.
+**Enquadramento:** Sem animação de abertura: não há foto do lado da tampa fechado na mesma perspectiva da foto aberta 15 (as laterais 08 a 13 mostram o lado oposto, com o cabo à esquerda). Então: lado da tampa fechado (foto 05), corte seco para o aparelho aberto (foto 15) e close real da placa e da bateria (foto 18).
 
-- 8 s: Take do ChatGPT: carcaça fechada, a tampa lateral sai e bateria, transformador, placa e tomadas se separam em camadas.
-- 5 s: Foto real 15: o aparelho aberto inteiro, push-in. · foto `15-aberto-geral.jpeg`, zoom 1.3→1.42
-- 5 s: Foto real 18: placa e bateria, tilt subindo. · foto `18-aberto-placa-e-bateria.jpeg`, zoom 1.6→1.75
+- 5 s: Fechado: frente e o lado da tampa, push-in leve. · foto `05-frente-diagonal.jpeg`, zoom 1.5→1.58
+- 6 s: Corte seco: o mesmo lado, aberto (foto real, desligado da tomada). · foto `15-aberto-geral.jpeg`, zoom 1.3→1.38
+- 7 s: Close real: placa de controle e bateria, tilt subindo. · foto `18-aberto-placa-e-bateria.jpeg`, zoom 1.6→1.72
 
-- Tela 8.3–18 s: FOTO REAL · Bateria, transformador, / placa e tomadas
+- Tela 0.4–5 s: POR DENTRO · O que tem / aí dentro?
+- Tela 5.25–18 s: FOTO REAL · ABERTO DESLIGADO DA TOMADA · Bateria, transformador, / placa e tomadas
 
-> [explicando] Agora por dentro. Essa ilustração foi montada com as fotos reais do aparelho aberto. São quatro partes principais: a bateria, o transformador, a placa de controle e as ligações das tomadas. Vamos ver cada uma de perto, nas fotos reais.
+> [explicando] Agora por dentro. São quatro partes principais: a bateria, o transformador, a placa de controle e as ligações das tomadas. Vamos ver cada uma de perto, nas fotos reais.
 
 ### C10 · Aberto: as peças reais (3:23, 50 s, fotos-reais)
 
