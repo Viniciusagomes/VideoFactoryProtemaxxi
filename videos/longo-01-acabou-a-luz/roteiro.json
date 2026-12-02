@@ -1,0 +1,477 @@
+{
+  "slug": "longo-01-acabou-a-luz",
+  "formato": "longo-16x9",
+  "titulo": "Acabou a luz: suas câmeras continuam gravando?",
+  "subtitulo": "Teste de bancada com o nobreak Intelbras ATTIV 600VA Bivolt",
+  "produto": "nobreak-intelbras-attiv-600va",
+  "voz": "vinicius-apresentador",
+  "status": "rascunho: texto para aprovação; narração não gerada",
+  "regras": [
+    "Clipe 'chatgpt-simulacao' sempre com o selo SIMULAÇÃO na tela, e nunca no lugar de um resultado de teste.",
+    "Nenhum tempo de autonomia ou consumo sai da cabeça: valores entre colchetes [ASSIM] só são preenchidos com a medição da bancada.",
+    "Aparelho aberto só nas fotos 15 a 22, feitas desligado da tomada. Nada de abrir equipamento energizado em take.",
+    "Dados técnicos só da etiqueta ou da ficha oficial (ver 'dados_confirmados'). Não citar proteção contra surto/raio: não consta na ficha deste modelo."
+  ],
+  "dados_confirmados": {
+    "fonte_ficha": "Datasheet Intelbras ATTIV 600 BI (cópia do distribuidor Dicomp: dicomp.com.br/downloads/materiais_apoio/datasheet/21603-1.pdf)",
+    "fonte_etiqueta": "Foto 02-traseira-tomadas-etiqueta.jpeg (leitura em baixa resolução; regravar em macro no take C07)",
+    "itens": {
+      "modelo": "ATTIV 600 VA BI (etiqueta: ATTIV 600VA BIVOLT)",
+      "topologia": "Interativo",
+      "potencia": "600 VA / 300 W (fator de potência 0,5)",
+      "entrada": "120 V~ / 220 V~, bivolt automático; variação 96-144 V~ / 176-264 V~; 60 Hz",
+      "saida": "120 V~; regulação modo rede ±10%, modo bateria ±5%",
+      "transferencia": "< 8 ms",
+      "onda_bateria": "Semissenoidal (retangular)",
+      "tomadas": "4 tomadas de 10 A (NBR 14136)",
+      "bateria": "1 × 12 V 7 Ah, selada chumbo-ácido (VRLA); sem conector para bateria externa",
+      "recarga": "até 10 h",
+      "protecoes": "sub/sobretensão (passa ao modo bateria); descarga da bateria (até 10,2 V); sobrecarga (rede: fusível rearmável; bateria: limitador de corrente)",
+      "outros": "religamento automático; disjuntor 5 A; cabo de 1 m",
+      "dimensoes_peso": "124 × 214 × 269 mm; 6,142 kg",
+      "aplicacao_na_ficha": "lista 'Sistema de segurança CFTV' e 'Roteador e Switch' entre os usos",
+      "avisos_da_ficha": "não usar com fontes PFC, equipamentos a motor, impressoras laser e de sustentação à vida",
+      "autonomia": "NÃO CONSTA na ficha: só vale o que medirmos"
+    }
+  },
+  "medicoes": {
+    "CARGA_W": null,
+    "CARGA_GRAVADOR_W": null,
+    "CARGA_CAMERAS_W": null,
+    "CARGA_ROTEADOR_W": null,
+    "HORAS_CARGA": null,
+    "TEMPO_TESTE_1": null,
+    "TEMPO_TESTE_2": null,
+    "DATA_TESTE": null
+  },
+  "categorias": {
+    "chatgpt-simulacao": "Vinícius gera no ChatGPT. Selo SIMULAÇÃO fixo.",
+    "fotos-reais": "Sai das 22 fotos do PR #21 (closes e vista explodida).",
+    "take-bancada": "Falta filmar na bancada.",
+    "grafico": "Gráfico do motor, só para explicar."
+  },
+  "capitulos": [
+    {
+      "ini": "C01",
+      "titulo": "Abertura"
+    },
+    {
+      "ini": "C04",
+      "titulo": "O que apaga quando falta luz"
+    },
+    {
+      "ini": "C06",
+      "titulo": "Conhecendo o ATTIV 600VA"
+    },
+    {
+      "ini": "C09",
+      "titulo": "Por dentro"
+    },
+    {
+      "ini": "C11",
+      "titulo": "A carga do nosso sistema"
+    },
+    {
+      "ini": "C12",
+      "titulo": "O teste"
+    },
+    {
+      "ini": "C13",
+      "titulo": "Resultado"
+    }
+  ],
+  "clipes": [
+    {
+      "id": "C01",
+      "categoria": "take-bancada",
+      "dur": 10,
+      "titulo": "Gancho: o corte de energia",
+      "enquadramento": "Plano geral frontal da bancada, lente na altura do tampo (35 mm equiv.), câmera fixa em tripé. Nobreak à esquerda, monitor com as 4 imagens ao fundo, cronômetro grande visível.",
+      "planos": [
+        {
+          "dur": 3,
+          "quadro": "Plano geral: bancada rodando, cronômetro em 00:00, monitor com 4 imagens ao vivo."
+        },
+        {
+          "dur": 2,
+          "quadro": "Detalhe: mão puxa o plugue do filtro de linha da tomada da parede (nunca abrir equipamento)."
+        },
+        {
+          "dur": 3,
+          "quadro": "Volta ao plano geral: luz da bancada apaga, monitor segue com as 4 imagens; som direto do apito do nobreak."
+        },
+        {
+          "dur": 2,
+          "quadro": "Close do cronômetro começando a contar."
+        }
+      ],
+      "narracao": [
+        {
+          "texto": "[tenso, baixo] Vou cortar a energia agora. Olha o monitor."
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "categoria": "chatgpt-simulacao",
+      "dur": 7,
+      "titulo": "Apagão sem nobreak",
+      "enquadramento": "Clipe do ChatGPT: mesa com monitor mostrando 4 câmeras, gravador ao lado; a energia cai e o monitor apaga. Câmera parada. Selo SIMULAÇÃO.",
+      "planos": [
+        {
+          "dur": 3,
+          "quadro": "Monitor com as 4 câmeras ao vivo, gravador na mesa."
+        },
+        {
+          "dur": 3,
+          "quadro": "A energia cai: o monitor apaga."
+        },
+        {
+          "dur": 1,
+          "quadro": "Último quadro segurado (monitor apagado) enquanto termina a fala."
+        }
+      ],
+      "narracao": [
+        {
+          "texto": "[sério, conversando] Quando a luz cai, a maioria dos sistemas de câmera apaga junto. E é bem nessa hora que alguém pode aproveitar."
+        }
+      ],
+      "arquivo": "C02-apagao-simulacao-chatgpt.mp4",
+      "status": "pronto: clipe do ChatGPT (6 s, 1920x1080, mudo, selo SIMULAÇÃO); último quadro segurado por 1 s para caber a narração"
+    },
+    {
+      "id": "C03",
+      "categoria": "fotos-reais",
+      "dur": 18,
+      "titulo": "Promessa do vídeo",
+      "fotos": [
+        "06-frente.jpeg",
+        "05-frente-diagonal.jpeg",
+        "07-frente-diagonal-2.jpeg"
+      ],
+      "enquadramento": "Fotos verticais centralizadas sobre fundo desfocado da própria foto; zoom lento de 100% a 108%; título grande à esquerda.",
+      "planos": [
+        {
+          "dur": 6,
+          "quadro": "Foto 06 (frente), zoom lento; título do vídeo entra à esquerda."
+        },
+        {
+          "dur": 6,
+          "quadro": "Foto 05 (diagonal), pan suave para a direita."
+        },
+        {
+          "dur": 6,
+          "quadro": "Foto 07 (outra diagonal); selo 'TESTE REAL NA BANCADA'."
+        }
+      ],
+      "narracao": [
+        {
+          "texto": "[animado, direto] Hoje a gente testa de verdade: um nobreak Intelbras Átiv seiscentos vê-á Bivolt, ligado num sistema de câmeras aqui na bancada. A gente cortou a energia e marcou o tempo. O resultado tá no final, e não é chute: é medido.",
+          "legenda": "Hoje a gente testa de verdade: um nobreak Intelbras ATTIV 600VA Bivolt, ligado num sistema de câmeras aqui na bancada. A gente cortou a energia e marcou o tempo. O resultado tá no final, e não é chute: é medido."
+        }
+      ],
+      "cartoes": [
+        {
+          "texto": "ACABOU A LUZ: SUAS CÂMERAS CONTINUAM GRAVANDO?",
+          "tam": 52
+        },
+        {
+          "texto": "Teste real na bancada",
+          "tam": 34
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "categoria": "chatgpt-simulacao",
+      "dur": 20,
+      "titulo": "Câmera funcionando e o apagão em casa",
+      "enquadramento": "Plano médio de sala com estante; gravador e roteador na estante, monitor ligado com 4 imagens. Depois o apagão: monitor, gravador e roteador apagam.",
+      "planos": [
+        {
+          "dur": 8,
+          "quadro": "Sala à noite, monitor com 4 câmeras, LEDs do gravador e do roteador piscando."
+        },
+        {
+          "dur": 4,
+          "quadro": "Luz da sala apaga; monitor apaga."
+        },
+        {
+          "dur": 8,
+          "quadro": "Close do gravador e do roteador apagados no escuro."
+        }
+      ],
+      "prompt_sugerido": "Vídeo 16:9 realista, sala de casa brasileira à noite, estante com gravador de câmeras (DVR) e roteador com LEDs acesos, monitor mostrando 4 imagens de câmeras; queda de energia apaga a sala, o monitor e os LEDs; câmera parada, sem pessoas, sem texto, sem marcas.",
+      "narracao": [
+        {
+          "texto": "[explicando] E não apaga só a câmera. Sem energia, para o gravador, que é quem guarda as imagens. Para a fonte ou o switch que alimenta as câmeras. E para o roteador, que leva a imagem até o seu celular."
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "categoria": "grafico",
+      "dur": 30,
+      "titulo": "Diagrama do sistema",
+      "enquadramento": "Diagrama horizontal: CÂMERAS → FONTE/SWITCH → GRAVADOR → ROTEADOR → CELULAR. Cada bloco ganha um raio 'precisa de energia'; no fim, uma moldura 'NOBREAK' envolve gravador, fonte e roteador.",
+      "planos": [
+        {
+          "dur": 10,
+          "quadro": "Blocos entram da esquerda para a direita."
+        },
+        {
+          "dur": 10,
+          "quadro": "Ícone de energia acende em cada bloco."
+        },
+        {
+          "dur": 10,
+          "quadro": "Moldura do nobreak abraça os blocos que precisam ficar ligados."
+        }
+      ],
+      "narracao": [
+        {
+          "texto": "[didático] Então pensa no sistema como uma corrente. A câmera precisa de energia, que vem da fonte ou do switch. A imagem vai pro gravador, que grava no HD. E pra você ver no celular, o roteador e a internet também precisam estar ligados. Se um desses elos apaga, o sistema para. O nobreak entra pra segurar essa corrente funcionando quando a luz cai."
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "categoria": "fotos-reais",
+      "dur": 45,
+      "titulo": "Closes e ficha do ATTIV 600VA",
+      "fotos": [
+        "04-traseira-topo-etiqueta.jpeg",
+        "02-traseira-tomadas-etiqueta.jpeg",
+        "01-traseira-tomadas.jpeg",
+        "08-lateral-1.jpeg"
+      ],
+      "enquadramento": "Closes das fotos com zoom no detalhe citado; cartões com os dados da ficha à esquerda, com a fonte 'Ficha técnica Intelbras'.",
+      "narracao": [
+        {
+          "texto": "[conversando] Esse é o Átiv seiscentos vê-á Bivolt, da Intelbras. Pela ficha técnica, ele é um nobreak interativo de seiscentos vê-á, ou trezentos watts. A entrada é bivolt automático, mas a saída é sempre cento e vinte volts. Atrás ficam as quatro tomadas de saída, no padrão novo. E dentro tem uma bateria de doze volts e sete ampère-hora. A própria ficha lista sistema de CFTV, roteador e switch entre os usos indicados.",
+          "legenda": "Esse é o ATTIV 600VA Bivolt, da Intelbras. Pela ficha técnica, ele é um nobreak interativo de 600 VA, ou 300 W. A entrada é bivolt automático, mas a saída é sempre 120 V. Atrás ficam as 4 tomadas de saída, no padrão novo. E dentro tem uma bateria de 12 V e 7 Ah. A própria ficha lista sistema de CFTV, roteador e switch entre os usos indicados."
+        }
+      ],
+      "cartoes": [
+        {
+          "texto": "600 VA / 300 W",
+          "fonte": "Ficha técnica Intelbras"
+        },
+        {
+          "texto": "Entrada bivolt automático · saída 120 V",
+          "tam": 32,
+          "fonte": "Ficha técnica Intelbras"
+        },
+        {
+          "texto": "4 tomadas de 10 A",
+          "fonte": "Ficha técnica Intelbras"
+        },
+        {
+          "texto": "Bateria 12 V 7 Ah",
+          "fonte": "Ficha técnica Intelbras"
+        },
+        {
+          "texto": "Usos na ficha: CFTV, roteador e switch",
+          "tam": 30,
+          "fonte": "Ficha técnica Intelbras"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "categoria": "take-bancada",
+      "dur": 15,
+      "titulo": "Etiqueta em macro e liga/desliga",
+      "enquadramento": "Macro da etiqueta traseira (legível, luz lateral suave, sem reflexo). Depois detalhe frontal: aperta o botão, LED acende; gravar o som do alarme.",
+      "narracao": [
+        {
+          "texto": "[conversando] E tudo isso tá confirmado na etiqueta do próprio aparelho: seiscentos vê-á, trezentos watts, saída cento e vinte volts.",
+          "legenda": "E tudo isso tá confirmado na etiqueta do próprio aparelho: 600 VA, 300 W, saída 120 V."
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "categoria": "grafico",
+      "dur": 30,
+      "titulo": "VA x W e o que não ligar",
+      "enquadramento": "Conta animada: 600 VA × 0,5 = 300 W. Barra de 0 a 300 W (a carga do nosso sistema entra depois, no C11). Lista dos avisos da ficha com ícones riscados.",
+      "narracao": [
+        {
+          "texto": "[didático] Aqui tem uma pegadinha. Seiscentos vê-á não são seiscentos watts. Com fator de potência zero vírgula cinco, ele entrega até trezentos watts. Então a regra é: some o consumo em watts de tudo que vai ligado, e fique abaixo disso. E a ficha avisa: nada de motor, impressora laser ou fonte com PFC ligados nele.",
+          "legenda": "Aqui tem uma pegadinha. 600 VA não são 600 W. Com fator de potência 0,5, ele entrega até 300 W. Então a regra é: some o consumo em watts de tudo que vai ligado, e fique abaixo disso. E a ficha avisa: nada de motor, impressora laser ou fonte com PFC ligados nele."
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "categoria": "fotos-reais",
+      "dur": 60,
+      "titulo": "Vista explodida fiel",
+      "fotos": [
+        "16-aberto-de-cima.jpeg",
+        "15-aberto-geral.jpeg",
+        "20-aberto-bateria-conectores.jpeg",
+        "21-aberto-transformador.jpeg",
+        "19-aberto-placa-close.jpeg"
+      ],
+      "explodida": {
+        "foto": "16-aberto-de-cima.jpeg",
+        "pecas": [
+          {
+            "nome": "BATERIA 12 V 7 Ah (VRLA)",
+            "caixa": [
+              100,
+              330,
+              520,
+              500
+            ],
+            "dir": [
+              -1,
+              -1
+            ]
+          },
+          {
+            "nome": "TRANSFORMADOR",
+            "caixa": [
+              100,
+              530,
+              365,
+              750
+            ],
+            "dir": [
+              -1,
+              0.4
+            ]
+          },
+          {
+            "nome": "PLACA DE CONTROLE",
+            "caixa": [
+              555,
+              305,
+              635,
+              775
+            ],
+            "dir": [
+              1,
+              0
+            ]
+          },
+          {
+            "nome": "TOMADAS DE SAÍDA",
+            "caixa": [
+              100,
+              755,
+              440,
+              895
+            ],
+            "dir": [
+              1,
+              0.25
+            ]
+          }
+        ]
+      },
+      "enquadramento": "Foto 16 em tela cheia escurecida; as peças recortadas da própria foto se afastam com rótulos (vista explodida 2,5D fiel à foto). Depois closes das fotos 20, 21 e 19. Aviso fixo: 'Aberto desligado da tomada, só para foto'.",
+      "narracao": [
+        {
+          "texto": "[sério] Pra mostrar por dentro, a gente abriu esse aparelho desligado e fora da tomada, só pra foto. Não abra o seu: tem risco e perde a garantia. [explicando] Em cima fica a bateria, selada, de doze volts. Do lado, o transformador. Na lateral, a placa de controle, que decide a hora de passar pra bateria. E embaixo, as ligações das tomadas de saída. Enquanto tem luz, ele carrega a bateria e regula a tensão. Quando a luz cai, é essa placa que faz a troca.",
+          "legenda": "Pra mostrar por dentro, a gente abriu esse aparelho desligado e fora da tomada, só pra foto. Não abra o seu: tem risco e perde a garantia. Em cima fica a bateria, selada, de 12 V. Do lado, o transformador. Na lateral, a placa de controle, que decide a hora de passar pra bateria. E embaixo, as ligações das tomadas de saída. Enquanto tem luz, ele carrega a bateria e regula a tensão. Quando a luz cai, é essa placa que faz a troca."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "categoria": "grafico",
+      "dur": 35,
+      "titulo": "Modo rede x modo bateria e proteções",
+      "enquadramento": "Duas colunas: MODO REDE (carrega a bateria, regula ±10%) e MODO BATERIA (troca em menos de 8 ms, onda semissenoidal, ±5%). Embaixo, as proteções da ficha. Nada sobre surto ou raio.",
+      "narracao": [
+        {
+          "texto": "[didático] Pela ficha, essa troca leva menos de oito milissegundos: rápido o bastante pra câmera e o gravador nem perceberem. E ele tem proteção contra subtensão e sobretensão, contra descarga total da bateria e contra sobrecarga. Quando a luz volta, ele religa sozinho e começa a recarregar, o que pode levar até dez horas.",
+          "legenda": "Pela ficha, essa troca leva menos de 8 milissegundos: rápido o bastante pra câmera e o gravador nem perceberem. E ele tem proteção contra subtensão e sobretensão, contra descarga total da bateria e contra sobrecarga. Quando a luz volta, ele religa sozinho e começa a recarregar, o que pode levar até 10 horas."
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "categoria": "take-bancada",
+      "dur": 60,
+      "titulo": "Medindo a carga",
+      "enquadramento": "Plano médio da bancada + detalhe do visor do medidor de energia de tomada. Medir isolado: gravador, fonte/switch com as 4 câmeras, roteador; depois tudo junto no nobreak. Câmeras com infravermelho ligado (cenário escuro), que é quando consomem mais.",
+      "narracao": [
+        {
+          "texto": "[conversando] Agora a nossa carga. Com um medidor de tomada, a gente mediu cada aparelho. O gravador: [CARGA_GRAVADOR_W] watts. As quatro câmeras com a fonte: [CARGA_CAMERAS_W] watts. O roteador: [CARGA_ROTEADOR_W] watts. Tudo junto: [CARGA_W] watts, abaixo dos trezentos que ele aguenta."
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "categoria": "take-bancada",
+      "dur": 115,
+      "titulo": "O teste: corte, timelapse e desligamento",
+      "enquadramento": "Câmera A: plano geral fixo durante todo o teste (vira timelapse). Câmera B: close do painel do nobreak e do cronômetro. Captura HDMI da tela do gravador. Corte em 2 ângulos; desligamento com o som.",
+      "narracao": [
+        {
+          "texto": "[sério] Antes do teste, o nobreak ficou [HORAS_CARGA] horas carregando, como pede o manual. Câmeras gravando, cronômetro zerado. Energia cortada."
+        },
+        {
+          "texto": "[narrando] Daqui pra frente o relógio corre e a gente só observa. As imagens continuam ao vivo e o gravador continua gravando."
+        },
+        {
+          "texto": "[tenso] E é aqui que ele desliga."
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "categoria": "take-bancada",
+      "dur": 55,
+      "titulo": "Resultado e conferência da gravação",
+      "enquadramento": "Captura HDMI: reprodução no gravador, linha do tempo do período do teste. Cartão de resultado com as condições. Depois a energia volta e o nobreak religa.",
+      "narracao": [
+        {
+          "texto": "[firme] Resultado: com [CARGA_W] watts ligados, o sistema ficou no ar por [TEMPO_TESTE_1]. Repetimos o teste e deu [TEMPO_TESTE_2]. E o mais importante: na reprodução do gravador, a gravação não tem buraco durante a falta de luz. Lembra: esse tempo vale pra essa carga. Mais câmeras, menos tempo."
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "categoria": "grafico",
+      "dur": 25,
+      "titulo": "O que levar daqui",
+      "enquadramento": "Lista de 3 itens com ícones.",
+      "narracao": [
+        {
+          "texto": "[conversando] Então, três dicas. Um: ligue no nobreak o gravador, as câmeras e o roteador, senão você não vê nada no celular. Dois: some os watts e fique abaixo do limite. Três: o tempo depende da sua carga, então teste o seu sistema."
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "categoria": "fotos-reais",
+      "dur": 15,
+      "titulo": "Fechamento",
+      "fotos": [
+        "05-frente-diagonal.jpeg"
+      ],
+      "enquadramento": "Foto 05 com zoom lento; cartão 'comenta' e depois cartão final com cftvclube.com.br; chamada para o próximo episódio (teste à noite).",
+      "narracao": [
+        {
+          "texto": "[animado] E aí, na sua casa as câmeras aguentam quanto tempo sem luz? Comenta aqui embaixo. No próximo vídeo, teste de câmera à noite. Mais dicas em cftvclube ponto com ponto br.",
+          "legenda": "E aí, na sua casa as câmeras aguentam quanto tempo sem luz? Comenta aqui embaixo. No próximo vídeo, teste de câmera à noite. Mais dicas em cftvclube.com.br."
+        }
+      ],
+      "cartoes": [
+        {
+          "texto": "Comenta aqui embaixo!",
+          "tam": 46
+        },
+        {
+          "texto": "cftvclube.com.br",
+          "tam": 46
+        }
+      ]
+    }
+  ]
+}
