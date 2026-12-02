@@ -1,6 +1,6 @@
 # Acabou a luz: suas câmeras continuam gravando?
 
-_Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura_ · v2 · 8:30 · 16:9 · voz: vinicius-apresentador
+_Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura_ · v2 · 8:18 · 16:9 · voz: vinicius-apresentador
 
 **Status:** v2 (linguagem do carrossel Vai Viajar?): texto para aprovação; narração não gerada
 
@@ -66,15 +66,15 @@ Referência: Carrossel 'Vai viajar?' (CriaFactory GPT/Em revisão/Vai viajar - C
 | C06 | 1:15 | 35 s | fotos-reais | Por fora: frente e diagonais | pronto | ~21 s |
 | C07 | 1:50 | 45 s | fotos-reais | Por trás: tomadas, cabo e etiqueta | pronto | ~21 s |
 | C08 | 2:35 | 30 s | grafico | VA não é watt | pronto | ~19 s |
-| C09 | 3:05 | 30 s | chatgpt | Vista explodida (componentes reais) | pedir ao ChatGPT (fila: 1º pedido) | ~15 s |
-| C10 | 3:35 | 50 s | fotos-reais | Aberto: as peças reais | pronto | ~24 s |
-| C11 | 4:25 | 45 s | grafico | Modo rede, modo bateria e a volta da luz | pronto | ~28 s |
-| C12 | 5:10 | 60 s | grafico | A conta: estimativa e comparação ilustrativa | pronto | ~34 s |
-| C13 | 6:10 | 70 s | take-bancada | Como descobrir o consumo do seu sistema | falta filmar (demonstração do método; sem resultado de teste) | ~22 s |
-| C14 | 7:20 | 35 s | fotos-reais | Onde instalar | pronto | ~17 s |
-| C15 | 7:55 | 35 s | fotos-reais | Resumo e chamada | pronto | ~18 s |
+| C09 | 3:05 | 18 s | chatgpt | Vista explodida (componentes reais) | pronto: take do ChatGPT (8 s, composição em camadas com as fotos reais) + 10 s de macros das fotos 15 e 18 | ~15 s |
+| C10 | 3:23 | 50 s | fotos-reais | Aberto: as peças reais | pronto | ~24 s |
+| C11 | 4:13 | 45 s | grafico | Modo rede, modo bateria e a volta da luz | pronto | ~28 s |
+| C12 | 4:58 | 60 s | grafico | A conta: estimativa e comparação ilustrativa | pronto | ~34 s |
+| C13 | 5:58 | 70 s | take-bancada | Como descobrir o consumo do seu sistema | falta filmar (demonstração do método; sem resultado de teste) | ~22 s |
+| C14 | 7:08 | 35 s | fotos-reais | Onde instalar | pronto | ~17 s |
+| C15 | 7:43 | 35 s | fotos-reais | Resumo e chamada | pronto | ~18 s |
 
-Narração: 4256 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 4900 com margem de regravação).
+Narração: 4254 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 4900 com margem de regravação).
 
 ## Abertura
 
@@ -177,19 +177,19 @@ Narração: 4256 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 49
 
 ## Por dentro
 
-### C09 · Vista explodida (componentes reais) (3:05, 30 s, chatgpt)
+### C09 · Vista explodida (componentes reais) (3:05, 18 s, chatgpt)
 
-**Enquadramento:** Vista explodida 3D do ATTIV feita a partir das fotos 05, 06, 15, 16, 18, 19, 20 e 21: a carcaça abre e bateria, transformador, placa e tomadas se separam a partir da posição real.
+**Enquadramento:** Take do ChatGPT: composição em camadas feita com as fotos reais do ATTIV, com movimento de perspectiva (não é órbita 3D nem desmontagem filmada). Depois, macros reais das fotos 15 e 18.
 
-- 8 s: Take do ChatGPT: carcaça fechada, abre e as 4 partes reais se separam (órbita lenta).
-- 22 s: Take em câmera lenta / segurado, com os nomes das partes entrando em texto.
+- 8 s: Take do ChatGPT: carcaça fechada, a tampa lateral sai e bateria, transformador, placa e tomadas se separam em camadas.
+- 5 s: Foto real 15: o aparelho aberto inteiro, push-in. · foto `15-aberto-geral.jpeg`, zoom 1.3→1.42
+- 5 s: Foto real 18: placa e bateria, tilt subindo. · foto `18-aberto-placa-e-bateria.jpeg`, zoom 1.6→1.75
 
-- Tela 9–16 s: POR DENTRO · Bateria / e transformador
-- Tela 16.3–30 s: POR DENTRO · Placa de controle / e tomadas
+- Tela 8.3–18 s: FOTO REAL · Bateria, transformador, / placa e tomadas
 
-> [explicando] Agora por dentro. Essa animação foi feita a partir das fotos reais do aparelho aberto. São quatro partes principais: a bateria, o transformador, a placa de controle e as ligações das tomadas. Vamos ver cada uma de perto, nas fotos reais.
+> [explicando] Agora por dentro. Essa ilustração foi montada com as fotos reais do aparelho aberto. São quatro partes principais: a bateria, o transformador, a placa de controle e as ligações das tomadas. Vamos ver cada uma de perto, nas fotos reais.
 
-### C10 · Aberto: as peças reais (3:35, 50 s, fotos-reais)
+### C10 · Aberto: as peças reais (3:23, 50 s, fotos-reais)
 
 **Enquadramento:** Fotos reais do aparelho aberto, uma peça por plano, com o nome da peça em texto sobre a cena.
 
@@ -207,7 +207,7 @@ Narração: 4256 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 49
 
 > [sério] Essas são as fotos reais: abrimos o aparelho desligado e fora da tomada, só pra mostrar. Não abra o seu: tem risco e perde a garantia. [explicando] Essa é a bateria: selada, de chumbo-ácido, doze volts e sete ampère-hora. Esse bloco é o transformador. Essa placa verde é o controle: é ela que percebe a queda de energia e passa tudo pra bateria. E aqui chegam as ligações das tomadas de saída.
 
-### C11 · Modo rede, modo bateria e a volta da luz (4:25, 45 s, grafico)
+### C11 · Modo rede, modo bateria e a volta da luz (4:13, 45 s, grafico)
 
 **Enquadramento:** Foto 19 (placa) escurecida em tela cheia; três momentos de texto.
 
@@ -221,7 +221,7 @@ Narração: 4256 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 49
 
 ## Quanto tempo ele segura
 
-### C12 · A conta: estimativa e comparação ilustrativa (5:10, 60 s, grafico)
+### C12 · A conta: estimativa e comparação ilustrativa (4:58, 60 s, grafico)
 
 **Enquadramento:** Foto 06 escurecida; número grande da estimativa padrão e depois a comparação ilustrativa, cada uma com o rótulo certo.
 
@@ -234,7 +234,7 @@ Narração: 4256 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 49
 
 > [conversando] E quanto tempo ele segura? Depende do consumo total, em watts. Na calculadora da Intelbras, a estimativa padrão para um sistema com oito câmeras consumindo cinquenta e cinco watts é de cerca de vinte e dois minutos. Agora uma comparação ilustrativa: com seis câmeras e cinquenta e dois watts, a estimativa sobe só pra uns vinte e três minutos. Repara: tirar duas câmeras quase não mudou o tempo. O que manda é o consumo do conjunto todo: gravador, fonte, switch e roteador. Por isso, antes de confiar num número, descubra o consumo do seu sistema.
 
-### C13 · Como descobrir o consumo do seu sistema (6:10, 70 s, take-bancada)
+### C13 · Como descobrir o consumo do seu sistema (5:58, 70 s, take-bancada)
 
 **Enquadramento:** Plano médio da bancada com luz baixa e quente; detalhe do visor do medidor de energia de tomada; mão ligando a régua no medidor. Sem cronômetro e sem resultado de autonomia.
 
@@ -249,7 +249,7 @@ Narração: 4256 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 49
 
 ## Instalação e resumo
 
-### C14 · Onde instalar (7:20, 35 s, fotos-reais)
+### C14 · Onde instalar (7:08, 35 s, fotos-reais)
 
 **Enquadramento:** Lateral com as grades de ventilação em plano grande, depois macro da grade.
 
@@ -261,7 +261,7 @@ Narração: 4256 caracteres (~4.4 min de voz; créditos ElevenLabs estimados: 49
 
 > [conversando] Na hora de instalar: deixe o nobreak num lugar ventilado, com as grades das laterais livres. A ficha pede temperatura entre zero e quarenta graus e umidade sem condensação. E ligue nele só o que importa pro sistema: gravador, fonte ou switch das câmeras e o roteador.
 
-### C15 · Resumo e chamada (7:55, 35 s, fotos-reais)
+### C15 · Resumo e chamada (7:43, 35 s, fotos-reais)
 
 **Enquadramento:** Frente em plano grande com push-in; resumo curto; chamada para comentar e cftvclube.com.br.
 

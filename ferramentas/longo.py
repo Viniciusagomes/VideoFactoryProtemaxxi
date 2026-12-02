@@ -310,23 +310,40 @@ class Projeto:
         c = self.r["clipes"][-1]
         return c, c["dur"] - 1e-3
 
+    def enquadrar(self, im: Image.Image, c: dict, t: float) -> Image.Image:
+        """Push-in no take pronto (escala ao redor de uma âncora), p.ex. para tirar um selo gravado do quadro."""
+        e = c.get("enquadrar")
+        if not e:
+            return im
+        s = lerp(e["escala"][0], e["escala"][1], suave(t / c.get("arquivo_dur", c["dur"])))
+        ax, ay = e["ancora"]
+        im = im.resize((round(W * s), round(H * s)), Image.BICUBIC)
+        x0, y0 = round(ax * s - ax), round(ay * s - ay)
+        return im.crop((x0, y0, x0 + W, y0 + H))
+
     def quadro(self, tg: float) -> Image.Image:
         c, t = self.clipe_em(tg)
         im = None
+        no_take = False
+        fotos = [p for p in c.get("planos", []) if "foto" in p]
         if c.get("arquivo"):
             qs = self._cache.setdefault(("arq", c["id"]), self.quadros_arquivo(c))
-            if qs:
-                im = Image.open(qs[min(int(t * FPS), len(qs) - 1)]).convert("RGBA")
-                im.alpha_composite(self._sombra_texto())  # sombra à esquerda e atrás do logo
-        if im is None and c["categoria"] in ("fotos-reais", "grafico") and c["planos"] and "foto" in c["planos"][0]:
-            pl, p = self.plano_em(c, t)
+            dur_arq = c.get("arquivo_dur", c["dur"])
+            if qs and (t < dur_arq or not fotos):  # depois do take, segue nos macros das fotos (se houver)
+                no_take = True
+                im = self.enquadrar(Image.open(qs[min(int(t * FPS), len(qs) - 1)]).convert("RGBA"), c, t)
+                if any(it["de"] < dur_arq for it in c.get("tela", [])):
+                    im.alpha_composite(self._sombra_texto())  # sombra à esquerda só quando há texto no take
+        if im is None and fotos:
+            ofs = c.get("arquivo_dur", 0) if c.get("arquivo") else 0
+            pl, p = self.plano_em({"planos": fotos}, max(t - ofs, 0))
             im = self.cena(pl, p, any(it.get("pos") == "esq" for it in c.get("tela", [])))
         material = im is not None
         if im is None:
             im = self.espaco(c).convert("RGBA")
         self.marca(im)
         d = ImageDraw.Draw(im)
-        if c["categoria"] == "chatgpt" and c.get("selo"):
+        if c["categoria"] == "chatgpt" and c.get("selo") and (no_take or not material):
             simul = c["selo"].startswith("SIMULA")
             self.selo(d, c["selo"], VERMELHO if simul else VERDE, contorno=not simul)
         if material:
@@ -344,7 +361,7 @@ class Projeto:
             a[..., :3] = PETROLEO
             yy = np.tile(np.arange(H, dtype=np.float32)[:, None], (1, W))
             esq = np.clip(1 - xx / (W * 0.55), 0, 1) ** 1.5 * 0.8
-            canto = np.clip(1 - np.sqrt((xx / 520) ** 2 + (yy / 260) ** 2), 0, 1) ** 0.8 * 0.95  # atrás do logo
+            canto = np.clip(1 - np.sqrt((xx / 520) ** 2 + (yy / 260) ** 2), 0, 1) ** 0.8 * 0.6  # leitura do logo
             a[..., 3] = (np.maximum(esq, canto) * 255).astype(np.uint8)
             self._cache[k] = Image.fromarray(a, "RGBA")
         return self._cache[k]
@@ -440,6 +457,10 @@ class Projeto:
         fim = self.total if fim is None else min(fim, self.total)
         nome = f"corte-base-v{self.versao}.mp4" if (ini == 0 and fim == self.total) else f"amostra-v{self.versao}-{ini:g}-{fim:g}.mp4"
         out = self.saida / nome
+        k = 2
+        while out.exists():  # nunca sobrescreve um corte ou amostra anterior
+            out = self.saida / nome.replace(".mp4", f"-r{k}.mp4")
+            k += 1
         n = round((fim - ini) * FPS)
         p = subprocess.Popen(
             [FFMPEG, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),

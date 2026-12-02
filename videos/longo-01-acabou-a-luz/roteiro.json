@@ -46,8 +46,18 @@
     }
   },
   "estimativas": {
-    "padrao": {"cameras": 8, "consumo_w": 55, "autonomia_min": 22, "rotulo": "Estimativa padrão da calculadora Intelbras"},
-    "comparacao": {"cameras": 6, "consumo_w": 52, "autonomia_min": 23, "rotulo": "Comparação ilustrativa, não é medição"}
+    "padrao": {
+      "cameras": 8,
+      "consumo_w": 55,
+      "autonomia_min": 22,
+      "rotulo": "Estimativa padrão da calculadora Intelbras"
+    },
+    "comparacao": {
+      "cameras": 6,
+      "consumo_w": 52,
+      "autonomia_min": 23,
+      "rotulo": "Comparação ilustrativa, não é medição"
+    }
   },
   "categorias": {
     "chatgpt": "Take que o Vinícius produz no ChatGPT e devolve. Selo SIMULAÇÃO ou ILUSTRAÇÃO fixo.",
@@ -56,236 +66,1247 @@
     "grafico": "Texto e números do motor sobre foto real, só para explicar."
   },
   "capitulos": [
-    {"ini": "C01", "titulo": "Abertura"},
-    {"ini": "C04", "titulo": "O que apaga quando falta luz"},
-    {"ini": "C06", "titulo": "Conhecendo o ATTIV 600 VA"},
-    {"ini": "C09", "titulo": "Por dentro"},
-    {"ini": "C12", "titulo": "Quanto tempo ele segura"},
-    {"ini": "C14", "titulo": "Instalação e resumo"}
+    {
+      "ini": "C01",
+      "titulo": "Abertura"
+    },
+    {
+      "ini": "C04",
+      "titulo": "O que apaga quando falta luz"
+    },
+    {
+      "ini": "C06",
+      "titulo": "Conhecendo o ATTIV 600 VA"
+    },
+    {
+      "ini": "C09",
+      "titulo": "Por dentro"
+    },
+    {
+      "ini": "C12",
+      "titulo": "Quanto tempo ele segura"
+    },
+    {
+      "ini": "C14",
+      "titulo": "Instalação e resumo"
+    }
   ],
   "clipes": [
     {
-      "id": "C01", "categoria": "chatgpt", "selo": "SIMULAÇÃO", "dur": 7,
+      "id": "C01",
+      "categoria": "chatgpt",
+      "selo": "SIMULAÇÃO",
+      "dur": 7,
       "titulo": "Apagão sem nobreak",
       "arquivo": "C02-apagao-simulacao-chatgpt.mp4",
       "status": "pronto (ChatGPT, 6 s; último quadro segurado 1 s)",
       "enquadramento": "Clipe do ChatGPT: mesa com monitor mostrando 4 câmeras e gravador; a energia cai e o monitor apaga. Câmera parada.",
       "planos": [
-        {"dur": 3, "quadro": "Monitor com as 4 câmeras ao vivo."},
-        {"dur": 3, "quadro": "A energia cai: o monitor apaga."},
-        {"dur": 1, "quadro": "Último quadro segurado enquanto termina a fala."}
+        {
+          "dur": 3,
+          "quadro": "Monitor com as 4 câmeras ao vivo."
+        },
+        {
+          "dur": 3,
+          "quadro": "A energia cai: o monitor apaga."
+        },
+        {
+          "dur": 1,
+          "quadro": "Último quadro segurado enquanto termina a fala."
+        }
       ],
-      "tela": [{"de": 3.6, "ate": 7, "kicker": "FALTOU LUZ", "titulo": ["Tudo apagou."], "pos": "esq"}],
-      "narracao": [{"texto": "[sério, baixo] Faltou luz. O monitor apaga, o gravador para... e a gravação também."}]
+      "tela": [
+        {
+          "de": 3.6,
+          "ate": 7,
+          "kicker": "FALTOU LUZ",
+          "titulo": [
+            "Tudo apagou."
+          ],
+          "pos": "esq"
+        }
+      ],
+      "narracao": [
+        {
+          "texto": "[sério, baixo] Faltou luz. O monitor apaga, o gravador para... e a gravação também."
+        }
+      ],
+      "enquadrar": {
+        "escala": [
+          1.15,
+          1.18
+        ],
+        "ancora": [
+          960,
+          800
+        ],
+        "motivo": "empurra o selo SIMULAÇÃO gravado no take para fora do quadro; fica só o selo da edição, sem cobrir o logo"
+      }
     },
     {
-      "id": "C02", "categoria": "fotos-reais", "dur": 10,
+      "id": "C02",
+      "categoria": "fotos-reais",
+      "dur": 10,
       "titulo": "Produto em destaque: a pergunta",
       "enquadramento": "Foto 06 (frente) grande à direita, luz de recorte, push-in lento; texto à esquerda sobre o escuro da cena.",
       "planos": [
-        {"foto": "06-frente.jpeg", "dur": 10, "foco": [360, 740], "zoom": [1.55, 1.72], "alvo": [[1290, 560], [1260, 560]],
-         "quadro": "Frente do ATTIV, centro no painel frontal, aproximando devagar."}
+        {
+          "foto": "06-frente.jpeg",
+          "dur": 10,
+          "foco": [
+            360,
+            740
+          ],
+          "zoom": [
+            1.55,
+            1.72
+          ],
+          "alvo": [
+            [
+              1290,
+              560
+            ],
+            [
+              1260,
+              560
+            ]
+          ],
+          "quadro": "Frente do ATTIV, centro no painel frontal, aproximando devagar."
+        }
       ],
-      "tela": [{"de": 0.4, "ate": 10, "kicker": "NOBREAK INTELBRAS ATTIV 600 VA BI", "titulo": ["Acabou a luz?", "Suas câmeras continuam gravando?"], "pos": "esq"}],
-      "narracao": [{"texto": "[firme] Acabou a luz: suas câmeras continuam gravando? Com um nobreak no lugar certo, continuam."}]
+      "tela": [
+        {
+          "de": 0.4,
+          "ate": 10,
+          "kicker": "NOBREAK INTELBRAS ATTIV 600 VA BI",
+          "titulo": [
+            "Acabou a luz?",
+            "Suas câmeras continuam gravando?"
+          ],
+          "pos": "esq"
+        }
+      ],
+      "narracao": [
+        {
+          "texto": "[firme] Acabou a luz: suas câmeras continuam gravando? Com um nobreak no lugar certo, continuam."
+        }
+      ]
     },
     {
-      "id": "C03", "categoria": "fotos-reais", "dur": 12,
+      "id": "C03",
+      "categoria": "fotos-reais",
+      "dur": 12,
       "titulo": "A estimativa da calculadora",
       "enquadramento": "Foto 05 (diagonal) grande à direita, pan lateral lento; número grande em verde à esquerda com o rótulo ESTIMATIVA.",
       "planos": [
-        {"foto": "05-frente-diagonal.jpeg", "dur": 12, "foco": [380, 750], "zoom": [1.5, 1.6], "alvo": [[1370, 560], [1300, 560]],
-         "quadro": "Diagonal do ATTIV, deslizando da direita para o centro-direita."}
+        {
+          "foto": "05-frente-diagonal.jpeg",
+          "dur": 12,
+          "foco": [
+            380,
+            750
+          ],
+          "zoom": [
+            1.5,
+            1.6
+          ],
+          "alvo": [
+            [
+              1370,
+              560
+            ],
+            [
+              1300,
+              560
+            ]
+          ],
+          "quadro": "Diagonal do ATTIV, deslizando da direita para o centro-direita."
+        }
       ],
-      "tela": [{"de": 0.5, "ate": 12, "kicker": "ESTIMATIVA · CALCULADORA INTELBRAS", "grande": "~22 min", "sub": "8 câmeras · 55 W", "selo": "ESTIMATIVA", "pos": "esq"}],
-      "narracao": [{"texto": "[conversando] Pela calculadora da Intelbras, um sistema com oito câmeras, consumindo cinquenta e cinco watts, fica cerca de vinte e dois minutos no ar com esse aqui.", "legenda": "Pela calculadora da Intelbras, um sistema com 8 câmeras, consumindo 55 W, fica cerca de 22 minutos no ar com esse aqui."}]
+      "tela": [
+        {
+          "de": 0.5,
+          "ate": 12,
+          "kicker": "ESTIMATIVA · CALCULADORA INTELBRAS",
+          "grande": "~22 min",
+          "sub": "8 câmeras · 55 W",
+          "selo": "ESTIMATIVA",
+          "pos": "esq"
+        }
+      ],
+      "narracao": [
+        {
+          "texto": "[conversando] Pela calculadora da Intelbras, um sistema com oito câmeras, consumindo cinquenta e cinco watts, fica cerca de vinte e dois minutos no ar com esse aqui.",
+          "legenda": "Pela calculadora da Intelbras, um sistema com 8 câmeras, consumindo 55 W, fica cerca de 22 minutos no ar com esse aqui."
+        }
+      ]
     },
     {
-      "id": "C04", "categoria": "chatgpt", "selo": "SIMULAÇÃO", "dur": 18,
+      "id": "C04",
+      "categoria": "chatgpt",
+      "selo": "SIMULAÇÃO",
+      "dur": 18,
       "titulo": "Casa à noite: gravador e roteador apagam",
       "status": "pedir ao ChatGPT (fila: 2º pedido)",
       "enquadramento": "Sala à noite, luz quente de abajur; estante com gravador e roteador com LEDs acesos; queda de energia: LEDs apagam. Câmera parada ou dolly lento.",
       "planos": [
-        {"dur": 8, "quadro": "Estante à noite, LEDs do gravador e do roteador acesos."},
-        {"dur": 10, "quadro": "A luz cai; LEDs apagam; só a luz da rua pela janela."}
+        {
+          "dur": 8,
+          "quadro": "Estante à noite, LEDs do gravador e do roteador acesos."
+        },
+        {
+          "dur": 10,
+          "quadro": "A luz cai; LEDs apagam; só a luz da rua pela janela."
+        }
       ],
-      "tela": [{"de": 9, "ate": 18, "kicker": "SEM ENERGIA", "titulo": ["Para tudo:", "gravador, câmeras e internet."], "pos": "esq"}],
-      "narracao": [{"texto": "[explicando] E não é só a câmera que apaga. Sem energia, para o gravador, que guarda as imagens. Para a fonte ou o switch, que alimenta as câmeras. E para o roteador, que leva a imagem até o seu celular."}]
+      "tela": [
+        {
+          "de": 9,
+          "ate": 18,
+          "kicker": "SEM ENERGIA",
+          "titulo": [
+            "Para tudo:",
+            "gravador, câmeras e internet."
+          ],
+          "pos": "esq"
+        }
+      ],
+      "narracao": [
+        {
+          "texto": "[explicando] E não é só a câmera que apaga. Sem energia, para o gravador, que guarda as imagens. Para a fonte ou o switch, que alimenta as câmeras. E para o roteador, que leva a imagem até o seu celular."
+        }
+      ]
     },
     {
-      "id": "C05", "categoria": "grafico", "dur": 28,
+      "id": "C05",
+      "categoria": "grafico",
+      "dur": 28,
       "titulo": "A corrente do sistema",
       "enquadramento": "Foto 07 escurecida em tela cheia; palavras grandes entram uma a uma sobre a cena.",
       "planos": [
-        {"foto": "07-frente-diagonal-2.jpeg", "dur": 28, "foco": [440, 760], "zoom": [1.45, 1.6], "alvo": [[1300, 560], [1260, 560]], "escuro": 0.35,
-         "quadro": "Diagonal do ATTIV no escuro, enquanto o texto conta a corrente."}
+        {
+          "foto": "07-frente-diagonal-2.jpeg",
+          "dur": 28,
+          "foco": [
+            440,
+            760
+          ],
+          "zoom": [
+            1.45,
+            1.6
+          ],
+          "alvo": [
+            [
+              1300,
+              560
+            ],
+            [
+              1260,
+              560
+            ]
+          ],
+          "escuro": 0.35,
+          "quadro": "Diagonal do ATTIV no escuro, enquanto o texto conta a corrente."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 9, "kicker": "PENSA NUMA CORRENTE", "titulo": ["Câmera → fonte", "→ gravador"], "pos": "esq"},
-        {"de": 9.3, "ate": 18, "kicker": "PRA VER DE LONGE", "titulo": ["Roteador", "e internet"], "pos": "esq"},
-        {"de": 18.3, "ate": 28, "kicker": "O PAPEL DO NOBREAK", "titulo": ["Segurar a corrente", "funcionando."], "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 9,
+          "kicker": "PENSA NUMA CORRENTE",
+          "titulo": [
+            "Câmera → fonte",
+            "→ gravador"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 9.3,
+          "ate": 18,
+          "kicker": "PRA VER DE LONGE",
+          "titulo": [
+            "Roteador",
+            "e internet"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 18.3,
+          "ate": 28,
+          "kicker": "O PAPEL DO NOBREAK",
+          "titulo": [
+            "Segurar a corrente",
+            "funcionando."
+          ],
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[didático] Pensa no sistema como uma corrente. A câmera depende da fonte. A imagem depende do gravador. E pra você ver de longe, depende do roteador e da internet. Se um elo apaga, a corrente para. O papel do nobreak é segurar essa corrente funcionando enquanto a luz não volta."}]
+      "narracao": [
+        {
+          "texto": "[didático] Pensa no sistema como uma corrente. A câmera depende da fonte. A imagem depende do gravador. E pra você ver de longe, depende do roteador e da internet. Se um elo apaga, a corrente para. O papel do nobreak é segurar essa corrente funcionando enquanto a luz não volta."
+        }
+      ]
     },
     {
-      "id": "C06", "categoria": "fotos-reais", "dur": 35,
+      "id": "C06",
+      "categoria": "fotos-reais",
+      "dur": 35,
       "titulo": "Por fora: frente e diagonais",
       "enquadramento": "Três planos grandes: frente, diagonal da outra lateral e macro do logo frontal. Luz de recorte.",
       "planos": [
-        {"foto": "06-frente.jpeg", "dur": 12, "foco": [360, 740], "zoom": [1.6, 1.7], "alvo": [[1100, 560], [1200, 560]], "quadro": "Frente, pan da esquerda para a direita."},
-        {"foto": "07-frente-diagonal-2.jpeg", "dur": 12, "foco": [440, 760], "zoom": [1.5, 1.62], "alvo": [[1300, 560], [1260, 560]], "quadro": "Diagonal pela outra lateral."},
-        {"foto": "07-frente-diagonal-2.jpeg", "dur": 11, "foco": [390, 800], "zoom": [2.6, 2.9], "alvo": [[1220, 540], [1240, 540]], "quadro": "Macro do logo intelbras no painel frontal."}
+        {
+          "foto": "06-frente.jpeg",
+          "dur": 12,
+          "foco": [
+            360,
+            740
+          ],
+          "zoom": [
+            1.6,
+            1.7
+          ],
+          "alvo": [
+            [
+              1100,
+              560
+            ],
+            [
+              1200,
+              560
+            ]
+          ],
+          "quadro": "Frente, pan da esquerda para a direita."
+        },
+        {
+          "foto": "07-frente-diagonal-2.jpeg",
+          "dur": 12,
+          "foco": [
+            440,
+            760
+          ],
+          "zoom": [
+            1.5,
+            1.62
+          ],
+          "alvo": [
+            [
+              1300,
+              560
+            ],
+            [
+              1260,
+              560
+            ]
+          ],
+          "quadro": "Diagonal pela outra lateral."
+        },
+        {
+          "foto": "07-frente-diagonal-2.jpeg",
+          "dur": 11,
+          "foco": [
+            390,
+            800
+          ],
+          "zoom": [
+            2.6,
+            2.9
+          ],
+          "alvo": [
+            [
+              1220,
+              540
+            ],
+            [
+              1240,
+              540
+            ]
+          ],
+          "quadro": "Macro do logo intelbras no painel frontal."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 12, "kicker": "INTELBRAS ATTIV 600 VA BI", "titulo": ["Nobreak", "interativo"], "sub": "124 × 214 × 269 mm", "pos": "esq"},
-        {"de": 12.3, "ate": 35, "kicker": "ENTRADA", "titulo": ["Bivolt", "automático"], "sub": "120 V ou 220 V: ele se ajusta sozinho", "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 12,
+          "kicker": "INTELBRAS ATTIV 600 VA BI",
+          "titulo": [
+            "Nobreak",
+            "interativo"
+          ],
+          "sub": "124 × 214 × 269 mm",
+          "pos": "esq"
+        },
+        {
+          "de": 12.3,
+          "ate": 35,
+          "kicker": "ENTRADA",
+          "titulo": [
+            "Bivolt",
+            "automático"
+          ],
+          "sub": "120 V ou 220 V: ele se ajusta sozinho",
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[conversando] Esse é o Átiv seiscentos vê-á Bivolt, da Intelbras. Um nobreak interativo e compacto, pensado pra eletrônicos como câmeras, gravador, roteador e switch: a própria ficha técnica lista sistema de CFTV entre os usos. E a entrada é bivolt automático: pode ligar em cento e vinte ou em duzentos e vinte volts que ele se ajusta sozinho.", "legenda": "Esse é o ATTIV 600VA Bivolt, da Intelbras. Um nobreak interativo e compacto, pensado pra eletrônicos como câmeras, gravador, roteador e switch: a própria ficha técnica lista sistema de CFTV entre os usos. E a entrada é bivolt automático: pode ligar em 120 ou em 220 V que ele se ajusta sozinho."}]
+      "narracao": [
+        {
+          "texto": "[conversando] Esse é o Átiv seiscentos vê-á Bivolt, da Intelbras. Um nobreak interativo e compacto, pensado pra eletrônicos como câmeras, gravador, roteador e switch: a própria ficha técnica lista sistema de CFTV entre os usos. E a entrada é bivolt automático: pode ligar em cento e vinte ou em duzentos e vinte volts que ele se ajusta sozinho.",
+          "legenda": "Esse é o ATTIV 600VA Bivolt, da Intelbras. Um nobreak interativo e compacto, pensado pra eletrônicos como câmeras, gravador, roteador e switch: a própria ficha técnica lista sistema de CFTV entre os usos. E a entrada é bivolt automático: pode ligar em 120 ou em 220 V que ele se ajusta sozinho."
+        }
+      ]
     },
     {
-      "id": "C07", "categoria": "fotos-reais", "dur": 45,
+      "id": "C07",
+      "categoria": "fotos-reais",
+      "dur": 45,
       "titulo": "Por trás: tomadas, cabo e etiqueta",
       "enquadramento": "Traseira grande, depois macros das tomadas e da etiqueta, e a base com o cabo.",
       "planos": [
-        {"foto": "02-traseira-tomadas-etiqueta.jpeg", "dur": 12, "foco": [350, 760], "zoom": [1.55, 1.65], "alvo": [[1280, 560], [1250, 560]], "quadro": "Traseira inteira."},
-        {"foto": "02-traseira-tomadas-etiqueta.jpeg", "dur": 12, "foco": [420, 880], "zoom": [2.4, 2.65], "alvo": [[1250, 520], [1250, 580]], "quadro": "Macro das 4 tomadas, tilt descendo."},
-        {"foto": "02-traseira-tomadas-etiqueta.jpeg", "dur": 10, "foco": [250, 815], "zoom": [2.6, 2.75], "alvo": [[1260, 560], [1240, 560]], "quadro": "Macro da etiqueta (leitura fiel só no take de bancada)."},
-        {"foto": "01-traseira-tomadas.jpeg", "dur": 11, "foco": [330, 990], "zoom": [2.2, 2.4], "alvo": [[1260, 600], [1260, 560]], "quadro": "Macro da base traseira com o cabo de força."}
+        {
+          "foto": "02-traseira-tomadas-etiqueta.jpeg",
+          "dur": 12,
+          "foco": [
+            350,
+            760
+          ],
+          "zoom": [
+            1.55,
+            1.65
+          ],
+          "alvo": [
+            [
+              1280,
+              560
+            ],
+            [
+              1250,
+              560
+            ]
+          ],
+          "quadro": "Traseira inteira."
+        },
+        {
+          "foto": "02-traseira-tomadas-etiqueta.jpeg",
+          "dur": 12,
+          "foco": [
+            420,
+            880
+          ],
+          "zoom": [
+            2.4,
+            2.65
+          ],
+          "alvo": [
+            [
+              1250,
+              520
+            ],
+            [
+              1250,
+              580
+            ]
+          ],
+          "quadro": "Macro das 4 tomadas, tilt descendo."
+        },
+        {
+          "foto": "02-traseira-tomadas-etiqueta.jpeg",
+          "dur": 10,
+          "foco": [
+            250,
+            815
+          ],
+          "zoom": [
+            2.6,
+            2.75
+          ],
+          "alvo": [
+            [
+              1260,
+              560
+            ],
+            [
+              1240,
+              560
+            ]
+          ],
+          "quadro": "Macro da etiqueta (leitura fiel só no take de bancada)."
+        },
+        {
+          "foto": "01-traseira-tomadas.jpeg",
+          "dur": 11,
+          "foco": [
+            330,
+            990
+          ],
+          "zoom": [
+            2.2,
+            2.4
+          ],
+          "alvo": [
+            [
+              1260,
+              600
+            ],
+            [
+              1260,
+              560
+            ]
+          ],
+          "quadro": "Macro da base traseira com o cabo de força."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 23.5, "kicker": "SAÍDA", "titulo": ["4 tomadas", "de 10 A"], "sub": "Saída sempre em 120 V", "pos": "esq"},
-        {"de": 24, "ate": 45, "kicker": "NA ETIQUETA", "titulo": ["600 VA", "300 W"], "sub": "Cabo de força de 1 m", "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 23.5,
+          "kicker": "SAÍDA",
+          "titulo": [
+            "4 tomadas",
+            "de 10 A"
+          ],
+          "sub": "Saída sempre em 120 V",
+          "pos": "esq"
+        },
+        {
+          "de": 24,
+          "ate": 45,
+          "kicker": "NA ETIQUETA",
+          "titulo": [
+            "600 VA",
+            "300 W"
+          ],
+          "sub": "Cabo de força de 1 m",
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[explicando] Atrás ficam as quatro tomadas de saída, de dez ampères, no padrão novo. Mesmo com entrada bivolt, a saída é sempre cento e vinte volts: confira se o gravador, a fonte e o roteador aceitam essa tensão. Na etiqueta estão os números que importam: seiscentos vê-á e trezentos watts. E o cabo de força tem um metro, então planeje a tomada perto.", "legenda": "Atrás ficam as 4 tomadas de saída, de 10 A, no padrão novo. Mesmo com entrada bivolt, a saída é sempre 120 V: confira se o gravador, a fonte e o roteador aceitam essa tensão. Na etiqueta estão os números que importam: 600 VA e 300 W. E o cabo de força tem 1 metro, então planeje a tomada perto."}]
+      "narracao": [
+        {
+          "texto": "[explicando] Atrás ficam as quatro tomadas de saída, de dez ampères, no padrão novo. Mesmo com entrada bivolt, a saída é sempre cento e vinte volts: confira se o gravador, a fonte e o roteador aceitam essa tensão. Na etiqueta estão os números que importam: seiscentos vê-á e trezentos watts. E o cabo de força tem um metro, então planeje a tomada perto.",
+          "legenda": "Atrás ficam as 4 tomadas de saída, de 10 A, no padrão novo. Mesmo com entrada bivolt, a saída é sempre 120 V: confira se o gravador, a fonte e o roteador aceitam essa tensão. Na etiqueta estão os números que importam: 600 VA e 300 W. E o cabo de força tem 1 metro, então planeje a tomada perto."
+        }
+      ]
     },
     {
-      "id": "C08", "categoria": "grafico", "dur": 30,
+      "id": "C08",
+      "categoria": "grafico",
+      "dur": 30,
       "titulo": "VA não é watt",
       "enquadramento": "Foto 05 escurecida; a conta 600 VA × 0,5 = 300 W em letras grandes, depois o que não ligar.",
       "planos": [
-        {"foto": "05-frente-diagonal.jpeg", "dur": 30, "foco": [380, 750], "zoom": [1.5, 1.58], "alvo": [[1320, 560], [1290, 560]], "escuro": 0.35, "quadro": "Diagonal no escuro sob a conta."}
+        {
+          "foto": "05-frente-diagonal.jpeg",
+          "dur": 30,
+          "foco": [
+            380,
+            750
+          ],
+          "zoom": [
+            1.5,
+            1.58
+          ],
+          "alvo": [
+            [
+              1320,
+              560
+            ],
+            [
+              1290,
+              560
+            ]
+          ],
+          "escuro": 0.35,
+          "quadro": "Diagonal no escuro sob a conta."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 16, "kicker": "A PEGADINHA", "titulo": ["600 VA × 0,5", "= 300 W"], "sub": "Some os watts e fique abaixo disso", "pos": "esq"},
-        {"de": 16.3, "ate": 30, "kicker": "A FICHA AVISA", "titulo": ["Não ligue:", "motor, laser, PFC"], "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 16,
+          "kicker": "A PEGADINHA",
+          "titulo": [
+            "600 VA × 0,5",
+            "= 300 W"
+          ],
+          "sub": "Some os watts e fique abaixo disso",
+          "pos": "esq"
+        },
+        {
+          "de": 16.3,
+          "ate": 30,
+          "kicker": "A FICHA AVISA",
+          "titulo": [
+            "Não ligue:",
+            "motor, laser, PFC"
+          ],
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[didático] Aqui tem uma pegadinha. Seiscentos vê-á não são seiscentos watts. Com fator de potência zero vírgula cinco, ele entrega até trezentos watts. Então a regra é: some o consumo em watts de tudo que vai ligado e fique abaixo disso. E a ficha avisa: nada de motor, impressora laser ou fonte com PFC ligados nele.", "legenda": "Aqui tem uma pegadinha. 600 VA não são 600 W. Com fator de potência 0,5, ele entrega até 300 W. Então a regra é: some o consumo em watts de tudo que vai ligado e fique abaixo disso. E a ficha avisa: nada de motor, impressora laser ou fonte com PFC ligados nele."}]
+      "narracao": [
+        {
+          "texto": "[didático] Aqui tem uma pegadinha. Seiscentos vê-á não são seiscentos watts. Com fator de potência zero vírgula cinco, ele entrega até trezentos watts. Então a regra é: some o consumo em watts de tudo que vai ligado e fique abaixo disso. E a ficha avisa: nada de motor, impressora laser ou fonte com PFC ligados nele.",
+          "legenda": "Aqui tem uma pegadinha. 600 VA não são 600 W. Com fator de potência 0,5, ele entrega até 300 W. Então a regra é: some o consumo em watts de tudo que vai ligado e fique abaixo disso. E a ficha avisa: nada de motor, impressora laser ou fonte com PFC ligados nele."
+        }
+      ]
     },
     {
-      "id": "C09", "categoria": "chatgpt", "selo": "ILUSTRAÇÃO · BASEADA NAS FOTOS REAIS", "dur": 30,
+      "id": "C09",
+      "categoria": "chatgpt",
+      "selo": "ILUSTRAÇÃO · BASEADA NAS FOTOS REAIS",
+      "dur": 18,
       "titulo": "Vista explodida (componentes reais)",
-      "status": "pedir ao ChatGPT (fila: 1º pedido)",
-      "enquadramento": "Vista explodida 3D do ATTIV feita a partir das fotos 05, 06, 15, 16, 18, 19, 20 e 21: a carcaça abre e bateria, transformador, placa e tomadas se separam a partir da posição real.",
+      "status": "pronto: take do ChatGPT (8 s, composição em camadas com as fotos reais) + 10 s de macros das fotos 15 e 18",
+      "enquadramento": "Take do ChatGPT: composição em camadas feita com as fotos reais do ATTIV, com movimento de perspectiva (não é órbita 3D nem desmontagem filmada). Depois, macros reais das fotos 15 e 18.",
       "planos": [
-        {"dur": 8, "quadro": "Take do ChatGPT: carcaça fechada, abre e as 4 partes reais se separam (órbita lenta)."},
-        {"dur": 22, "quadro": "Take em câmera lenta / segurado, com os nomes das partes entrando em texto."}
+        {
+          "dur": 8,
+          "quadro": "Take do ChatGPT: carcaça fechada, a tampa lateral sai e bateria, transformador, placa e tomadas se separam em camadas."
+        },
+        {
+          "foto": "15-aberto-geral.jpeg",
+          "dur": 5,
+          "foco": [
+            380,
+            640
+          ],
+          "zoom": [
+            1.3,
+            1.42
+          ],
+          "alvo": [
+            [
+              1300,
+              560
+            ],
+            [
+              1260,
+              560
+            ]
+          ],
+          "quadro": "Foto real 15: o aparelho aberto inteiro, push-in."
+        },
+        {
+          "foto": "18-aberto-placa-e-bateria.jpeg",
+          "dur": 5,
+          "foco": [
+            380,
+            520
+          ],
+          "zoom": [
+            1.6,
+            1.75
+          ],
+          "alvo": [
+            [
+              1260,
+              600
+            ],
+            [
+              1260,
+              520
+            ]
+          ],
+          "quadro": "Foto real 18: placa e bateria, tilt subindo."
+        }
       ],
       "tela": [
-        {"de": 9, "ate": 16, "kicker": "POR DENTRO", "titulo": ["Bateria", "e transformador"], "pos": "esq"},
-        {"de": 16.3, "ate": 30, "kicker": "POR DENTRO", "titulo": ["Placa de controle", "e tomadas"], "pos": "esq"}
+        {
+          "de": 8.3,
+          "ate": 18,
+          "kicker": "FOTO REAL",
+          "titulo": [
+            "Bateria, transformador,",
+            "placa e tomadas"
+          ],
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[explicando] Agora por dentro. Essa animação foi feita a partir das fotos reais do aparelho aberto. São quatro partes principais: a bateria, o transformador, a placa de controle e as ligações das tomadas. Vamos ver cada uma de perto, nas fotos reais."}]
+      "narracao": [
+        {
+          "texto": "[explicando] Agora por dentro. Essa ilustração foi montada com as fotos reais do aparelho aberto. São quatro partes principais: a bateria, o transformador, a placa de controle e as ligações das tomadas. Vamos ver cada uma de perto, nas fotos reais."
+        }
+      ],
+      "arquivo": "C09-ATTIV-600VA-vista-explodida.mp4",
+      "arquivo_dur": 8
     },
     {
-      "id": "C10", "categoria": "fotos-reais", "dur": 50,
+      "id": "C10",
+      "categoria": "fotos-reais",
+      "dur": 50,
       "titulo": "Aberto: as peças reais",
       "enquadramento": "Fotos reais do aparelho aberto, uma peça por plano, com o nome da peça em texto sobre a cena.",
       "planos": [
-        {"foto": "16-aberto-de-cima.jpeg", "dur": 10, "foco": [370, 600], "zoom": [1.25, 1.35], "alvo": [[1250, 540], [1250, 560]], "quadro": "Aberto, visto de cima: o conjunto."},
-        {"foto": "16-aberto-de-cima.jpeg", "dur": 10, "foco": [310, 415], "zoom": [2.3, 2.45], "alvo": [[1240, 540], [1270, 540]], "quadro": "Macro da bateria."},
-        {"foto": "16-aberto-de-cima.jpeg", "dur": 10, "foco": [232, 640], "zoom": [2.3, 2.45], "alvo": [[1240, 560], [1220, 560]], "quadro": "Macro do transformador."},
-        {"foto": "16-aberto-de-cima.jpeg", "dur": 10, "foco": [595, 540], "zoom": [2.0, 2.15], "alvo": [[1250, 560], [1250, 520]], "quadro": "Placa de controle, tilt subindo."},
-        {"foto": "16-aberto-de-cima.jpeg", "dur": 10, "foco": [270, 825], "zoom": [2.3, 2.45], "alvo": [[1240, 560], [1260, 560]], "quadro": "Ligações das tomadas de saída e entrada do cabo."}
+        {
+          "foto": "16-aberto-de-cima.jpeg",
+          "dur": 10,
+          "foco": [
+            370,
+            600
+          ],
+          "zoom": [
+            1.25,
+            1.35
+          ],
+          "alvo": [
+            [
+              1250,
+              540
+            ],
+            [
+              1250,
+              560
+            ]
+          ],
+          "quadro": "Aberto, visto de cima: o conjunto."
+        },
+        {
+          "foto": "16-aberto-de-cima.jpeg",
+          "dur": 10,
+          "foco": [
+            310,
+            415
+          ],
+          "zoom": [
+            2.3,
+            2.45
+          ],
+          "alvo": [
+            [
+              1240,
+              540
+            ],
+            [
+              1270,
+              540
+            ]
+          ],
+          "quadro": "Macro da bateria."
+        },
+        {
+          "foto": "16-aberto-de-cima.jpeg",
+          "dur": 10,
+          "foco": [
+            232,
+            640
+          ],
+          "zoom": [
+            2.3,
+            2.45
+          ],
+          "alvo": [
+            [
+              1240,
+              560
+            ],
+            [
+              1220,
+              560
+            ]
+          ],
+          "quadro": "Macro do transformador."
+        },
+        {
+          "foto": "16-aberto-de-cima.jpeg",
+          "dur": 10,
+          "foco": [
+            595,
+            540
+          ],
+          "zoom": [
+            2.0,
+            2.15
+          ],
+          "alvo": [
+            [
+              1250,
+              560
+            ],
+            [
+              1250,
+              520
+            ]
+          ],
+          "quadro": "Placa de controle, tilt subindo."
+        },
+        {
+          "foto": "16-aberto-de-cima.jpeg",
+          "dur": 10,
+          "foco": [
+            270,
+            825
+          ],
+          "zoom": [
+            2.3,
+            2.45
+          ],
+          "alvo": [
+            [
+              1240,
+              560
+            ],
+            [
+              1260,
+              560
+            ]
+          ],
+          "quadro": "Ligações das tomadas de saída e entrada do cabo."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 10, "kicker": "FOTO REAL", "titulo": ["Aberto desligado", "da tomada."], "sub": "Não abra o seu: tem risco e perde a garantia", "pos": "esq"},
-        {"de": 10.3, "ate": 20, "kicker": "BATERIA", "titulo": ["12 V · 7 Ah"], "sub": "Selada, chumbo-ácido (VRLA)", "pos": "esq"},
-        {"de": 20.3, "ate": 30, "kicker": "TRANSFORMADOR", "titulo": ["O bloco", "do meio"], "pos": "esq"},
-        {"de": 30.3, "ate": 40, "kicker": "PLACA DE CONTROLE", "titulo": ["Percebe a queda", "e troca"], "pos": "esq"},
-        {"de": 40.3, "ate": 50, "kicker": "TOMADAS DE SAÍDA", "titulo": ["As ligações", "da traseira"], "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 10,
+          "kicker": "FOTO REAL",
+          "titulo": [
+            "Aberto desligado",
+            "da tomada."
+          ],
+          "sub": "Não abra o seu: tem risco e perde a garantia",
+          "pos": "esq"
+        },
+        {
+          "de": 10.3,
+          "ate": 20,
+          "kicker": "BATERIA",
+          "titulo": [
+            "12 V · 7 Ah"
+          ],
+          "sub": "Selada, chumbo-ácido (VRLA)",
+          "pos": "esq"
+        },
+        {
+          "de": 20.3,
+          "ate": 30,
+          "kicker": "TRANSFORMADOR",
+          "titulo": [
+            "O bloco",
+            "do meio"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 30.3,
+          "ate": 40,
+          "kicker": "PLACA DE CONTROLE",
+          "titulo": [
+            "Percebe a queda",
+            "e troca"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 40.3,
+          "ate": 50,
+          "kicker": "TOMADAS DE SAÍDA",
+          "titulo": [
+            "As ligações",
+            "da traseira"
+          ],
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[sério] Essas são as fotos reais: abrimos o aparelho desligado e fora da tomada, só pra mostrar. Não abra o seu: tem risco e perde a garantia. [explicando] Essa é a bateria: selada, de chumbo-ácido, doze volts e sete ampère-hora. Esse bloco é o transformador. Essa placa verde é o controle: é ela que percebe a queda de energia e passa tudo pra bateria. E aqui chegam as ligações das tomadas de saída.", "legenda": "Essas são as fotos reais: abrimos o aparelho desligado e fora da tomada, só pra mostrar. Não abra o seu: tem risco e perde a garantia. Essa é a bateria: selada, de chumbo-ácido, 12 V e 7 Ah. Esse bloco é o transformador. Essa placa verde é o controle: é ela que percebe a queda de energia e passa tudo pra bateria. E aqui chegam as ligações das tomadas de saída."}]
+      "narracao": [
+        {
+          "texto": "[sério] Essas são as fotos reais: abrimos o aparelho desligado e fora da tomada, só pra mostrar. Não abra o seu: tem risco e perde a garantia. [explicando] Essa é a bateria: selada, de chumbo-ácido, doze volts e sete ampère-hora. Esse bloco é o transformador. Essa placa verde é o controle: é ela que percebe a queda de energia e passa tudo pra bateria. E aqui chegam as ligações das tomadas de saída.",
+          "legenda": "Essas são as fotos reais: abrimos o aparelho desligado e fora da tomada, só pra mostrar. Não abra o seu: tem risco e perde a garantia. Essa é a bateria: selada, de chumbo-ácido, 12 V e 7 Ah. Esse bloco é o transformador. Essa placa verde é o controle: é ela que percebe a queda de energia e passa tudo pra bateria. E aqui chegam as ligações das tomadas de saída."
+        }
+      ]
     },
     {
-      "id": "C11", "categoria": "grafico", "dur": 45,
+      "id": "C11",
+      "categoria": "grafico",
+      "dur": 45,
       "titulo": "Modo rede, modo bateria e a volta da luz",
       "enquadramento": "Foto 19 (placa) escurecida em tela cheia; três momentos de texto.",
       "planos": [
-        {"foto": "19-aberto-placa-close.jpeg", "dur": 45, "foco": [640, 360], "zoom": [0.95, 1.05], "alvo": [[1300, 560], [1240, 560]], "escuro": 0.4, "quadro": "Close da placa no escuro."}
+        {
+          "foto": "19-aberto-placa-close.jpeg",
+          "dur": 45,
+          "foco": [
+            640,
+            360
+          ],
+          "zoom": [
+            0.95,
+            1.05
+          ],
+          "alvo": [
+            [
+              1300,
+              560
+            ],
+            [
+              1240,
+              560
+            ]
+          ],
+          "escuro": 0.4,
+          "quadro": "Close da placa no escuro."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 13, "kicker": "MODO REDE", "titulo": ["Carrega a bateria", "e regula a tensão"], "pos": "esq"},
-        {"de": 13.3, "ate": 28, "kicker": "A LUZ CAIU", "titulo": ["Modo bateria", "em menos de 8 ms"], "pos": "esq"},
-        {"de": 28.3, "ate": 45, "kicker": "A LUZ VOLTOU", "titulo": ["Religa sozinho", "e recarrega"], "sub": "Recarga completa: até 10 h", "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 13,
+          "kicker": "MODO REDE",
+          "titulo": [
+            "Carrega a bateria",
+            "e regula a tensão"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 13.3,
+          "ate": 28,
+          "kicker": "A LUZ CAIU",
+          "titulo": [
+            "Modo bateria",
+            "em menos de 8 ms"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 28.3,
+          "ate": 45,
+          "kicker": "A LUZ VOLTOU",
+          "titulo": [
+            "Religa sozinho",
+            "e recarrega"
+          ],
+          "sub": "Recarga completa: até 10 h",
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[didático] Enquanto tem energia, ele trabalha no modo rede: carrega a bateria e segura a tensão na faixa certa. Se a luz cai, ou se a tensão sobe ou desce demais, ele passa pro modo bateria em menos de oito milissegundos: rápido o bastante pra câmera e o gravador seguirem ligados. Quando a energia volta, ele religa sozinho e começa a recarregar. Só que a recarga completa pode levar até dez horas: se a luz cair de novo logo depois, o tempo vai ser menor.", "legenda": "Enquanto tem energia, ele trabalha no modo rede: carrega a bateria e segura a tensão na faixa certa. Se a luz cai, ou se a tensão sobe ou desce demais, ele passa pro modo bateria em menos de 8 milissegundos: rápido o bastante pra câmera e o gravador seguirem ligados. Quando a energia volta, ele religa sozinho e começa a recarregar. Só que a recarga completa pode levar até 10 horas: se a luz cair de novo logo depois, o tempo vai ser menor."}]
+      "narracao": [
+        {
+          "texto": "[didático] Enquanto tem energia, ele trabalha no modo rede: carrega a bateria e segura a tensão na faixa certa. Se a luz cai, ou se a tensão sobe ou desce demais, ele passa pro modo bateria em menos de oito milissegundos: rápido o bastante pra câmera e o gravador seguirem ligados. Quando a energia volta, ele religa sozinho e começa a recarregar. Só que a recarga completa pode levar até dez horas: se a luz cair de novo logo depois, o tempo vai ser menor.",
+          "legenda": "Enquanto tem energia, ele trabalha no modo rede: carrega a bateria e segura a tensão na faixa certa. Se a luz cai, ou se a tensão sobe ou desce demais, ele passa pro modo bateria em menos de 8 milissegundos: rápido o bastante pra câmera e o gravador seguirem ligados. Quando a energia volta, ele religa sozinho e começa a recarregar. Só que a recarga completa pode levar até 10 horas: se a luz cair de novo logo depois, o tempo vai ser menor."
+        }
+      ]
     },
     {
-      "id": "C12", "categoria": "grafico", "dur": 60,
+      "id": "C12",
+      "categoria": "grafico",
+      "dur": 60,
       "titulo": "A conta: estimativa e comparação ilustrativa",
       "enquadramento": "Foto 06 escurecida; número grande da estimativa padrão e depois a comparação ilustrativa, cada uma com o rótulo certo.",
       "planos": [
-        {"foto": "06-frente.jpeg", "dur": 60, "foco": [360, 740], "zoom": [1.5, 1.62], "alvo": [[1320, 560], [1260, 560]], "escuro": 0.35, "quadro": "Frente no escuro sob os números."}
+        {
+          "foto": "06-frente.jpeg",
+          "dur": 60,
+          "foco": [
+            360,
+            740
+          ],
+          "zoom": [
+            1.5,
+            1.62
+          ],
+          "alvo": [
+            [
+              1320,
+              560
+            ],
+            [
+              1260,
+              560
+            ]
+          ],
+          "escuro": 0.35,
+          "quadro": "Frente no escuro sob os números."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 10, "kicker": "QUANTO TEMPO SEGURA?", "titulo": ["Depende do", "consumo em watts"], "pos": "esq"},
-        {"de": 10.3, "ate": 27, "kicker": "ESTIMATIVA · CALCULADORA INTELBRAS", "grande": "~22 min", "sub": "8 câmeras · 55 W", "selo": "ESTIMATIVA", "pos": "esq"},
-        {"de": 27.3, "ate": 44, "kicker": "COMPARAÇÃO ILUSTRATIVA · NÃO É MEDIÇÃO", "grande": "~23 min", "sub": "6 câmeras · 52 W", "selo": "ILUSTRATIVO", "pos": "esq"},
-        {"de": 44.3, "ate": 60, "kicker": "O QUE MANDA", "titulo": ["O consumo", "do conjunto"], "sub": "Gravador, fonte, switch e roteador", "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 10,
+          "kicker": "QUANTO TEMPO SEGURA?",
+          "titulo": [
+            "Depende do",
+            "consumo em watts"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 10.3,
+          "ate": 27,
+          "kicker": "ESTIMATIVA · CALCULADORA INTELBRAS",
+          "grande": "~22 min",
+          "sub": "8 câmeras · 55 W",
+          "selo": "ESTIMATIVA",
+          "pos": "esq"
+        },
+        {
+          "de": 27.3,
+          "ate": 44,
+          "kicker": "COMPARAÇÃO ILUSTRATIVA · NÃO É MEDIÇÃO",
+          "grande": "~23 min",
+          "sub": "6 câmeras · 52 W",
+          "selo": "ILUSTRATIVO",
+          "pos": "esq"
+        },
+        {
+          "de": 44.3,
+          "ate": 60,
+          "kicker": "O QUE MANDA",
+          "titulo": [
+            "O consumo",
+            "do conjunto"
+          ],
+          "sub": "Gravador, fonte, switch e roteador",
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[conversando] E quanto tempo ele segura? Depende do consumo total, em watts. Na calculadora da Intelbras, a estimativa padrão para um sistema com oito câmeras consumindo cinquenta e cinco watts é de cerca de vinte e dois minutos. Agora uma comparação ilustrativa: com seis câmeras e cinquenta e dois watts, a estimativa sobe só pra uns vinte e três minutos. Repara: tirar duas câmeras quase não mudou o tempo. O que manda é o consumo do conjunto todo: gravador, fonte, switch e roteador. Por isso, antes de confiar num número, descubra o consumo do seu sistema.", "legenda": "E quanto tempo ele segura? Depende do consumo total, em watts. Na calculadora da Intelbras, a estimativa padrão para um sistema com 8 câmeras consumindo 55 W é de cerca de 22 minutos. Agora uma comparação ilustrativa: com 6 câmeras e 52 W, a estimativa sobe só pra uns 23 minutos. Repara: tirar duas câmeras quase não mudou o tempo. O que manda é o consumo do conjunto todo: gravador, fonte, switch e roteador. Por isso, antes de confiar num número, descubra o consumo do seu sistema."}]
+      "narracao": [
+        {
+          "texto": "[conversando] E quanto tempo ele segura? Depende do consumo total, em watts. Na calculadora da Intelbras, a estimativa padrão para um sistema com oito câmeras consumindo cinquenta e cinco watts é de cerca de vinte e dois minutos. Agora uma comparação ilustrativa: com seis câmeras e cinquenta e dois watts, a estimativa sobe só pra uns vinte e três minutos. Repara: tirar duas câmeras quase não mudou o tempo. O que manda é o consumo do conjunto todo: gravador, fonte, switch e roteador. Por isso, antes de confiar num número, descubra o consumo do seu sistema.",
+          "legenda": "E quanto tempo ele segura? Depende do consumo total, em watts. Na calculadora da Intelbras, a estimativa padrão para um sistema com 8 câmeras consumindo 55 W é de cerca de 22 minutos. Agora uma comparação ilustrativa: com 6 câmeras e 52 W, a estimativa sobe só pra uns 23 minutos. Repara: tirar duas câmeras quase não mudou o tempo. O que manda é o consumo do conjunto todo: gravador, fonte, switch e roteador. Por isso, antes de confiar num número, descubra o consumo do seu sistema."
+        }
+      ]
     },
     {
-      "id": "C13", "categoria": "take-bancada", "dur": 70,
+      "id": "C13",
+      "categoria": "take-bancada",
+      "dur": 70,
       "titulo": "Como descobrir o consumo do seu sistema",
       "status": "falta filmar (demonstração do método; sem resultado de teste)",
       "enquadramento": "Plano médio da bancada com luz baixa e quente; detalhe do visor do medidor de energia de tomada; mão ligando a régua no medidor. Sem cronômetro e sem resultado de autonomia.",
       "planos": [
-        {"dur": 20, "quadro": "Mão liga o medidor na tomada e a régua no medidor."},
-        {"dur": 25, "quadro": "Macro do visor do medidor mostrando a leitura em W (o valor aparece como está, sem virar autonomia)."},
-        {"dur": 25, "quadro": "Plano médio da bancada com as câmeras à noite (infravermelho ligado)."}
+        {
+          "dur": 20,
+          "quadro": "Mão liga o medidor na tomada e a régua no medidor."
+        },
+        {
+          "dur": 25,
+          "quadro": "Macro do visor do medidor mostrando a leitura em W (o valor aparece como está, sem virar autonomia)."
+        },
+        {
+          "dur": 25,
+          "quadro": "Plano médio da bancada com as câmeras à noite (infravermelho ligado)."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 35, "kicker": "COMO MEDIR O SEU", "titulo": ["Medidor de energia", "de tomada"], "pos": "esq"},
-        {"de": 35.3, "ate": 70, "kicker": "DEIXE FOLGA", "titulo": ["Longe dos", "300 W"], "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 35,
+          "kicker": "COMO MEDIR O SEU",
+          "titulo": [
+            "Medidor de energia",
+            "de tomada"
+          ],
+          "pos": "esq"
+        },
+        {
+          "de": 35.3,
+          "ate": 70,
+          "kicker": "DEIXE FOLGA",
+          "titulo": [
+            "Longe dos",
+            "300 W"
+          ],
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[explicando] E como saber o consumo do seu? O jeito mais simples é um medidor de energia de tomada. Ligue o medidor na tomada e a régua nele, com o sistema todo funcionando, de preferência à noite, com o infravermelho das câmeras ligado. O número em watts que aparecer é o que você coloca na calculadora. E deixe folga: não trabalhe colado no limite de trezentos watts.", "legenda": "E como saber o consumo do seu? O jeito mais simples é um medidor de energia de tomada. Ligue o medidor na tomada e a régua nele, com o sistema todo funcionando, de preferência à noite, com o infravermelho das câmeras ligado. O número em watts que aparecer é o que você coloca na calculadora. E deixe folga: não trabalhe colado no limite de 300 W."}]
+      "narracao": [
+        {
+          "texto": "[explicando] E como saber o consumo do seu? O jeito mais simples é um medidor de energia de tomada. Ligue o medidor na tomada e a régua nele, com o sistema todo funcionando, de preferência à noite, com o infravermelho das câmeras ligado. O número em watts que aparecer é o que você coloca na calculadora. E deixe folga: não trabalhe colado no limite de trezentos watts.",
+          "legenda": "E como saber o consumo do seu? O jeito mais simples é um medidor de energia de tomada. Ligue o medidor na tomada e a régua nele, com o sistema todo funcionando, de preferência à noite, com o infravermelho das câmeras ligado. O número em watts que aparecer é o que você coloca na calculadora. E deixe folga: não trabalhe colado no limite de 300 W."
+        }
+      ]
     },
     {
-      "id": "C14", "categoria": "fotos-reais", "dur": 35,
+      "id": "C14",
+      "categoria": "fotos-reais",
+      "dur": 35,
       "titulo": "Onde instalar",
       "enquadramento": "Lateral com as grades de ventilação em plano grande, depois macro da grade.",
       "planos": [
-        {"foto": "09-lateral-2.jpeg", "dur": 17, "foco": [420, 760], "zoom": [1.5, 1.6], "alvo": [[1280, 560], [1250, 560]], "quadro": "Lateral com as grades."},
-        {"foto": "09-lateral-2.jpeg", "dur": 18, "foco": [380, 700], "zoom": [2.5, 2.7], "alvo": [[1240, 540], [1260, 580]], "quadro": "Macro da grade de ventilação."}
+        {
+          "foto": "09-lateral-2.jpeg",
+          "dur": 17,
+          "foco": [
+            420,
+            760
+          ],
+          "zoom": [
+            1.5,
+            1.6
+          ],
+          "alvo": [
+            [
+              1280,
+              560
+            ],
+            [
+              1250,
+              560
+            ]
+          ],
+          "quadro": "Lateral com as grades."
+        },
+        {
+          "foto": "09-lateral-2.jpeg",
+          "dur": 18,
+          "foco": [
+            380,
+            700
+          ],
+          "zoom": [
+            2.5,
+            2.7
+          ],
+          "alvo": [
+            [
+              1240,
+              540
+            ],
+            [
+              1260,
+              580
+            ]
+          ],
+          "quadro": "Macro da grade de ventilação."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 17, "kicker": "ONDE INSTALAR", "titulo": ["Ventilado,", "grades livres"], "sub": "Ficha: 0 a 40 °C, umidade sem condensação", "pos": "esq"},
-        {"de": 17.3, "ate": 35, "kicker": "O QUE LIGAR", "titulo": ["Gravador, fonte", "e roteador"], "sub": "Nada de motor, laser ou fonte PFC", "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 17,
+          "kicker": "ONDE INSTALAR",
+          "titulo": [
+            "Ventilado,",
+            "grades livres"
+          ],
+          "sub": "Ficha: 0 a 40 °C, umidade sem condensação",
+          "pos": "esq"
+        },
+        {
+          "de": 17.3,
+          "ate": 35,
+          "kicker": "O QUE LIGAR",
+          "titulo": [
+            "Gravador, fonte",
+            "e roteador"
+          ],
+          "sub": "Nada de motor, laser ou fonte PFC",
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[conversando] Na hora de instalar: deixe o nobreak num lugar ventilado, com as grades das laterais livres. A ficha pede temperatura entre zero e quarenta graus e umidade sem condensação. E ligue nele só o que importa pro sistema: gravador, fonte ou switch das câmeras e o roteador.", "legenda": "Na hora de instalar: deixe o nobreak num lugar ventilado, com as grades das laterais livres. A ficha pede temperatura entre 0 e 40 °C e umidade sem condensação. E ligue nele só o que importa pro sistema: gravador, fonte ou switch das câmeras e o roteador."}]
+      "narracao": [
+        {
+          "texto": "[conversando] Na hora de instalar: deixe o nobreak num lugar ventilado, com as grades das laterais livres. A ficha pede temperatura entre zero e quarenta graus e umidade sem condensação. E ligue nele só o que importa pro sistema: gravador, fonte ou switch das câmeras e o roteador.",
+          "legenda": "Na hora de instalar: deixe o nobreak num lugar ventilado, com as grades das laterais livres. A ficha pede temperatura entre 0 e 40 °C e umidade sem condensação. E ligue nele só o que importa pro sistema: gravador, fonte ou switch das câmeras e o roteador."
+        }
+      ]
     },
     {
-      "id": "C15", "categoria": "fotos-reais", "dur": 35,
+      "id": "C15",
+      "categoria": "fotos-reais",
+      "dur": 35,
       "titulo": "Resumo e chamada",
       "enquadramento": "Frente em plano grande com push-in; resumo curto; chamada para comentar e cftvclube.com.br.",
       "planos": [
-        {"foto": "05-frente-diagonal.jpeg", "dur": 20, "foco": [380, 750], "zoom": [1.5, 1.66], "alvo": [[1300, 560], [1260, 560]], "quadro": "Diagonal, push-in."},
-        {"foto": "06-frente.jpeg", "dur": 15, "foco": [360, 740], "zoom": [1.62, 1.75], "alvo": [[1280, 560], [1270, 560]], "quadro": "Frente, push-in final."}
+        {
+          "foto": "05-frente-diagonal.jpeg",
+          "dur": 20,
+          "foco": [
+            380,
+            750
+          ],
+          "zoom": [
+            1.5,
+            1.66
+          ],
+          "alvo": [
+            [
+              1300,
+              560
+            ],
+            [
+              1260,
+              560
+            ]
+          ],
+          "quadro": "Diagonal, push-in."
+        },
+        {
+          "foto": "06-frente.jpeg",
+          "dur": 15,
+          "foco": [
+            360,
+            740
+          ],
+          "zoom": [
+            1.62,
+            1.75
+          ],
+          "alvo": [
+            [
+              1280,
+              560
+            ],
+            [
+              1270,
+              560
+            ]
+          ],
+          "quadro": "Frente, push-in final."
+        }
       ],
       "tela": [
-        {"de": 0.5, "ate": 20, "kicker": "RESUMINDO", "titulo": ["Calcule, meça", "e deixe folga."], "sub": "O tempo depende do consumo", "pos": "esq"},
-        {"de": 20.3, "ate": 35, "kicker": "COMENTA AQUI EMBAIXO", "titulo": ["Quanto tempo", "as suas aguentam?"], "sub": "cftvclube.com.br", "pos": "esq"}
+        {
+          "de": 0.5,
+          "ate": 20,
+          "kicker": "RESUMINDO",
+          "titulo": [
+            "Calcule, meça",
+            "e deixe folga."
+          ],
+          "sub": "O tempo depende do consumo",
+          "pos": "esq"
+        },
+        {
+          "de": 20.3,
+          "ate": 35,
+          "kicker": "COMENTA AQUI EMBAIXO",
+          "titulo": [
+            "Quanto tempo",
+            "as suas aguentam?"
+          ],
+          "sub": "cftvclube.com.br",
+          "pos": "esq"
+        }
       ],
-      "narracao": [{"texto": "[animado] Resumindo: o nobreak segura o sistema gravando quando a luz cai, e o tempo depende do consumo. Use a calculadora, meça o seu e deixe folga. E aí, quanto tempo as câmeras da sua casa ou da sua empresa aguentam sem luz? Comenta aqui embaixo. Mais dicas em cftvclube ponto com ponto br.", "legenda": "Resumindo: o nobreak segura o sistema gravando quando a luz cai, e o tempo depende do consumo. Use a calculadora, meça o seu e deixe folga. E aí, quanto tempo as câmeras da sua casa ou da sua empresa aguentam sem luz? Comenta aqui embaixo. Mais dicas em cftvclube.com.br."}]
+      "narracao": [
+        {
+          "texto": "[animado] Resumindo: o nobreak segura o sistema gravando quando a luz cai, e o tempo depende do consumo. Use a calculadora, meça o seu e deixe folga. E aí, quanto tempo as câmeras da sua casa ou da sua empresa aguentam sem luz? Comenta aqui embaixo. Mais dicas em cftvclube ponto com ponto br.",
+          "legenda": "Resumindo: o nobreak segura o sistema gravando quando a luz cai, e o tempo depende do consumo. Use a calculadora, meça o seu e deixe folga. E aí, quanto tempo as câmeras da sua casa ou da sua empresa aguentam sem luz? Comenta aqui embaixo. Mais dicas em cftvclube.com.br."
+        }
+      ]
     }
   ],
   "pedidos_chatgpt": [
     {
-      "ordem": 1, "cena": "C09", "dur_take": 8,
+      "ordem": 1,
+      "cena": "C09",
+      "dur_take": 8,
       "resumo": "Vista explodida 3D do ATTIV 600 VA BI com os componentes reais",
-      "referencias": ["05-frente-diagonal.jpeg", "06-frente.jpeg", "16-aberto-de-cima.jpeg", "15-aberto-geral.jpeg", "18-aberto-placa-e-bateria.jpeg", "20-aberto-bateria-conectores.jpeg", "21-aberto-transformador.jpeg", "19-aberto-placa-close.jpeg"]
+      "referencias": [
+        "05-frente-diagonal.jpeg",
+        "06-frente.jpeg",
+        "16-aberto-de-cima.jpeg",
+        "15-aberto-geral.jpeg",
+        "18-aberto-placa-e-bateria.jpeg",
+        "20-aberto-bateria-conectores.jpeg",
+        "21-aberto-transformador.jpeg",
+        "19-aberto-placa-close.jpeg"
+      ],
+      "status": "entregue em 02/12 (C09-ATTIV-600VA-vista-explodida.mp4)"
     },
-    {"ordem": 2, "cena": "C04", "dur_take": 8, "resumo": "Sala à noite: gravador e roteador com LEDs acesos apagam na queda de energia"}
+    {
+      "ordem": 2,
+      "cena": "C04",
+      "dur_take": 8,
+      "resumo": "Sala à noite: gravador e roteador com LEDs acesos apagam na queda de energia"
+    }
   ]
 }
