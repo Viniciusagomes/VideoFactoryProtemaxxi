@@ -18,6 +18,7 @@ Fábrica de vídeos 2D da Protemaxxi: personagens, roteiros e vozes (ElevenLabs)
   - `svg/` — loja (interior e painel de demonstração), estoque/expedição, fachada, casa da Fernanda, casa do Seu Antônio, campo do instalador e central de suporte.
   - `folha.html` — revisão de todos os cenários.
 - `ferramentas/gerar_cenarios.py` — gera os cenários e a folha.
+- `produtos/` — fotos reais e ficha de cada produto (uma pasta por produto, com `produto.json` e `fotos/`).
 - `assets/marca/` — ícone e logotipo da Protemaxxi usados nos uniformes.
 - `ferramentas/video.py` — motor dos vídeos: rasteriza cenários e personagens no Chrome, anima boca (pelo áudio) e piscadas, move a câmera virtual, desenha legendas e cartões e codifica o MP4.
 - `ferramentas/fabrica.py` — fábrica por roteiro declarativo: a partir do vídeo 03, um vídeo é só o `roteiro.json` (cenas, falas, câmera e cartões) e um `montagem.py` curto. Instruções no topo do arquivo.
