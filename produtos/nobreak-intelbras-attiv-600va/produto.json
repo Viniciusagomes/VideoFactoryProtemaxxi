@@ -1,0 +1,37 @@
+{
+  "slug": "nobreak-intelbras-attiv-600va",
+  "nome": "Nobreak Intelbras Attiv 600 VA Bivolt",
+  "categoria": "nobreak",
+  "fabricante": "Intelbras",
+  "modelo_na_etiqueta": "ATTIV 600VA BIVOLT",
+  "observacoes": [
+    "Unidade da loja fotografada em 02/12/2026.",
+    "A etiqueta traseira diz ATTIV 600VA BIVOLT. Confirmar se é a versão ATTIV SEG BI+ antes de citar esse nome no vídeo.",
+    "Dados técnicos (potência em W, bateria, autonomia) só da ficha técnica oficial ou de medição nossa: nada de valor inventado.",
+    "As fotos 15 a 22 mostram o aparelho aberto e servem de referência fiel para vista explodida ou diagrama. No vídeo, deixar claro que foi aberto desligado da tomada."
+  ],
+  "fotos": [
+    {"arquivo": "fotos/01-traseira-tomadas.jpeg", "descricao": "Traseira: tomadas de saída, cabo e botão"},
+    {"arquivo": "fotos/02-traseira-tomadas-etiqueta.jpeg", "descricao": "Traseira com a etiqueta do modelo"},
+    {"arquivo": "fotos/03-traseira-diagonal.jpeg", "descricao": "Traseira em diagonal"},
+    {"arquivo": "fotos/04-traseira-topo-etiqueta.jpeg", "descricao": "Topo e traseira com a etiqueta e o botão"},
+    {"arquivo": "fotos/05-frente-diagonal.jpeg", "descricao": "Frente em diagonal"},
+    {"arquivo": "fotos/06-frente.jpeg", "descricao": "Frente"},
+    {"arquivo": "fotos/07-frente-diagonal-2.jpeg", "descricao": "Frente em diagonal, outro lado"},
+    {"arquivo": "fotos/08-lateral-1.jpeg", "descricao": "Lateral com a ventilação"},
+    {"arquivo": "fotos/09-lateral-2.jpeg", "descricao": "Lateral"},
+    {"arquivo": "fotos/10-lateral-3.jpeg", "descricao": "Lateral"},
+    {"arquivo": "fotos/11-lateral-4.jpeg", "descricao": "Lateral"},
+    {"arquivo": "fotos/12-lateral-5.jpeg", "descricao": "Lateral"},
+    {"arquivo": "fotos/13-lateral-traseira.jpeg", "descricao": "Lateral puxando para a traseira"},
+    {"arquivo": "fotos/14-lateral-frente.jpeg", "descricao": "Lateral puxando para a frente"},
+    {"arquivo": "fotos/15-aberto-geral.jpeg", "descricao": "Aberto: visão geral de bateria, transformador e placa"},
+    {"arquivo": "fotos/16-aberto-de-cima.jpeg", "descricao": "Aberto, visto de cima"},
+    {"arquivo": "fotos/17-aberto-de-cima-2.jpeg", "descricao": "Aberto, visto de cima (2)"},
+    {"arquivo": "fotos/18-aberto-placa-e-bateria.jpeg", "descricao": "Aberto: placa de controle e bateria"},
+    {"arquivo": "fotos/19-aberto-placa-close.jpeg", "descricao": "Aberto: close da placa"},
+    {"arquivo": "fotos/20-aberto-bateria-conectores.jpeg", "descricao": "Aberto: bateria e conectores"},
+    {"arquivo": "fotos/21-aberto-transformador.jpeg", "descricao": "Aberto: transformador"},
+    {"arquivo": "fotos/22-aberto-fiacao-close.jpeg", "descricao": "Aberto: close da fiação"}
+  ]
+}
