@@ -1,7 +1,7 @@
 {
   "slug": "longo-01-acabou-a-luz",
   "formato": "longo-16x9",
-  "versao": 3,
+  "versao": 4,
   "titulo": "Acabou a luz: suas câmeras continuam gravando?",
   "subtitulo": "Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura",
   "produto": "nobreak-intelbras-attiv-600va",
@@ -13,7 +13,8 @@
       "Foto grande em tela, luz cinematográfica, produto real em destaque.",
       "Verde da marca #00D884 sobre fundo verde-petróleo escuro; logo CFTV Clube no canto.",
       "Texto curto sobre a cena: sobretítulo verde, título branco + verde, uma linha de apoio.",
-      "Sem divisórias, sem cards de apresentação, sem imagens miúdas."
+      "Sem divisórias, sem cards de apresentação, sem imagens miúdas.",
+      "Cenas explicativas em animação 2D própria (ferramentas/longo_anim.py): diagramas em traço branco e verde sobre o fundo verde-petróleo, sincronizados com a fala. Fotos reais e o take do ChatGPT entram como complemento."
     ]
   },
   "regras": [
@@ -63,7 +64,8 @@
     "chatgpt": "Take que o Vinícius produz no ChatGPT e devolve. Selo SIMULAÇÃO ou ILUSTRAÇÃO fixo.",
     "fotos-reais": "Sai das 22 fotos reais do PR #21 (frente, traseira, macros, aberto).",
     "take-bancada": "Falta filmar na bancada (demonstração, sem resultado de teste).",
-    "grafico": "Texto e números do motor sobre foto real, só para explicar."
+    "grafico": "Texto e números do motor sobre foto real, só para explicar.",
+    "animacao": "Diagrama 2D desenhado em código (longo_anim.py), sincronizado com a narração. Sem medição: só dados da ficha e as estimativas da calculadora."
   },
   "capitulos": [
     {
@@ -94,36 +96,27 @@
   "clipes": [
     {
       "id": "C01",
-      "categoria": "chatgpt",
-      "selo": "SIMULAÇÃO",
+      "categoria": "animacao",
       "dur": 10.467,
       "titulo": "Apagão sem nobreak",
-      "arquivo": "C02-apagao-simulacao-chatgpt.mp4",
-      "status": "pronto (ChatGPT, 6 s; último quadro segurado 1 s)",
-      "enquadramento": "Clipe do ChatGPT: mesa com monitor mostrando 4 câmeras e gravador; a energia cai e o monitor apaga. Câmera parada.",
+      "status": "pronto (animação 2D própria; substitui o take do ChatGPT na abertura)",
+      "enquadramento": "Animação 2D: monitor com 4 câmeras e REC; na queda de energia a tela pisca e apaga, o gravador para e o relógio do REC congela.",
       "planos": [
         {
-          "dur": 4.486,
-          "quadro": "Monitor com as 4 câmeras ao vivo."
-        },
-        {
-          "dur": 4.486,
-          "quadro": "A energia cai: o monitor apaga."
-        },
-        {
-          "dur": 1.495,
-          "quadro": "Último quadro segurado enquanto termina a fala."
+          "dur": 10.467,
+          "quadro": "Monitor desenhado com as 4 câmeras; a luz cai e tudo apaga."
         }
       ],
       "tela": [
         {
-          "de": 3.6,
-          "ate": 7,
+          "pos": "topo",
+          "de": "Faltou luz",
+          "ate": 10.467,
           "kicker": "FALTOU LUZ",
           "titulo": [
-            "Tudo apagou."
-          ],
-          "pos": "esq"
+            "Tudo",
+            "apagou."
+          ]
         }
       ],
       "narracao": [
@@ -131,18 +124,16 @@
           "texto": "[sério, baixo] Faltou luz. O monitor apaga, o gravador para... e, daquele momento em diante, nada fica gravado."
         }
       ],
-      "enquadrar": {
-        "escala": [
-          1.15,
-          1.18
-        ],
-        "ancora": [
-          960,
-          800
-        ],
-        "motivo": "empurra o selo SIMULAÇÃO gravado no take para fora do quadro; fica só o selo da edição, sem cobrir o logo"
-      },
-      "entrada": 0.8
+      "entrada": 0.8,
+      "anim": {
+        "tipo": "apagao",
+        "fundo": "06-frente.jpeg",
+        "marcas": {
+          "apaga": "O monitor apaga",
+          "grav": "o gravador para",
+          "nada": "nada fica gravado"
+        }
+      }
     },
     {
       "id": "C02",
@@ -250,8 +241,8 @@
       "selo": "SIMULAÇÃO",
       "dur": 24.167,
       "titulo": "Casa à noite: gravador e roteador apagam",
-      "status": "pronto: adaptado do take de apagão do ChatGPT (recortes no gravador), selo SIMULAÇÃO único",
-      "enquadramento": "Mesmo take de apagão do C01, em outros recortes: primeiro monitor e gravador ligados (take em câmera lenta), depois close no gravador e o LED apagando. O selo SIMULAÇÃO gravado no take fica fora do quadro; só o selo da edição aparece.",
+      "status": "take do ChatGPT (complemento) até \"Para a fonte\"; depois animação 2D própria",
+      "enquadramento": "Abre no take de apagão (monitor e gravador; o LED do gravador apaga com a fala). Corte seco para a animação: câmera, gravador, fonte/switch e roteador apagam um a um, e o resultado: sem gravação e sem acesso remoto.",
       "planos": [
         {
           "dur": 6.23,
@@ -265,13 +256,23 @@
       "tela": [
         {
           "de": 7.33,
-          "ate": 24.167,
+          "ate": "Para a fonte",
           "kicker": "SEM ENERGIA",
           "titulo": [
             "Para tudo."
           ],
           "pos": "esq",
           "sub": "Gravador, câmeras e internet"
+        },
+        {
+          "pos": "topo",
+          "de": "Para a fonte",
+          "ate": 24.167,
+          "kicker": "O QUE APAGA",
+          "titulo": [
+            "Não é só",
+            "a câmera."
+          ]
         }
       ],
       "narracao": [
@@ -314,70 +315,72 @@
           "quadro": "Close no gravador: o LED apaga quando a energia cai; último quadro segurado."
         }
       ],
-      "entrada": 1.8
+      "entrada": 1.8,
+      "anim": {
+        "tipo": "sistema_apaga",
+        "de": "Para a fonte",
+        "fundo": "06-frente.jpeg",
+        "marcas": {
+          "fonte": "Para a fonte",
+          "roteador": "E para o roteador",
+          "resultado": "Resultado",
+          "sem_grav": "sem gravação",
+          "sem_acesso": "sem acesso remoto"
+        }
+      }
     },
     {
       "id": "C05",
-      "categoria": "grafico",
+      "categoria": "animacao",
       "dur": 30.467,
       "titulo": "A corrente do sistema",
-      "enquadramento": "Foto 07 escurecida em tela cheia; palavras grandes entram uma a uma sobre a cena.",
+      "enquadramento": "Animação 2D: o sistema desenhado como corrente (câmera, fonte, gravador, roteador, internet, celular). Um elo quebra e tudo apaga; o nobreak entra por baixo e religa; sem energia no roteador, o celular fica sem imagem e o gravador segue gravando.",
       "planos": [
         {
-          "foto": "07-frente-diagonal-2.jpeg",
           "dur": 30.467,
-          "foco": [
-            440,
-            760
-          ],
-          "zoom": [
-            1.45,
-            1.6
-          ],
-          "alvo": [
-            [
-              1300,
-              560
-            ],
-            [
-              1260,
-              560
-            ]
-          ],
-          "escuro": 0.35,
-          "quadro": "Diagonal do ATTIV no escuro, enquanto o texto conta a corrente."
+          "quadro": "Corrente animada."
         }
       ],
       "tela": [
         {
+          "pos": "topo",
           "de": 0.4,
-          "ate": 6.52,
+          "ate": "Se um elo apaga",
           "kicker": "PENSA NUMA CORRENTE",
           "titulo": [
-            "Câmera → fonte",
-            "→ gravador"
-          ],
-          "pos": "esq"
+            "Cada elo",
+            "depende do outro."
+          ]
         },
         {
-          "de": 6.57,
-          "ate": 13.4,
-          "kicker": "PRA VER DE LONGE",
+          "pos": "topo",
+          "de": "Se um elo apaga",
+          "ate": "O papel do nobreak",
+          "kicker": "UM ELO APAGA",
           "titulo": [
-            "Roteador",
-            "e internet"
-          ],
-          "pos": "esq"
+            "A corrente",
+            "inteira para."
+          ]
         },
         {
-          "de": 13.45,
-          "ate": 30.467,
+          "pos": "topo",
+          "de": "O papel do nobreak",
+          "ate": "E tem um detalhe",
           "kicker": "O PAPEL DO NOBREAK",
           "titulo": [
-            "Segurar a corrente",
-            "funcionando."
-          ],
-          "pos": "esq"
+            "Segurar",
+            "a corrente."
+          ]
+        },
+        {
+          "pos": "topo",
+          "de": "E tem um detalhe",
+          "ate": 30.467,
+          "kicker": "E O ROTEADOR?",
+          "titulo": [
+            "Sem ele,",
+            "nada no celular."
+          ]
         }
       ],
       "narracao": [
@@ -385,7 +388,20 @@
           "texto": "[didático] Pensa no sistema como uma corrente. A câmera depende da fonte. A imagem depende do gravador. E pra você ver de longe, depende do roteador e da internet. Se um elo apaga, a corrente inteira para. O papel do nobreak é segurar essa corrente funcionando enquanto a luz não volta. E tem um detalhe que pouca gente lembra: se o roteador também ficar sem energia, você não vê nada pelo celular, mesmo com o gravador ligado."
         }
       ],
-      "entrada": 0.6
+      "entrada": 0.6,
+      "anim": {
+        "tipo": "corrente",
+        "fundo": "07-frente-diagonal-2.jpeg",
+        "marcas": {
+          "camera": "A câmera depende",
+          "gravador": "A imagem depende",
+          "roteador": "depende do roteador",
+          "elo": "Se um elo apaga",
+          "nobreak": "O papel do nobreak",
+          "sem_rot": "se o roteador também",
+          "gravando": "mesmo com o gravador ligado"
+        }
+      }
     },
     {
       "id": "C06",
@@ -641,68 +657,56 @@
     },
     {
       "id": "C08",
-      "categoria": "grafico",
+      "categoria": "animacao",
       "dur": 37.667,
       "titulo": "VA não é watt",
-      "enquadramento": "Foto 05 escurecida; a conta 600 VA × 0,5 = 300 W em letras grandes, depois o que não ligar.",
+      "enquadramento": "Animação 2D: a conta 600 VA × 0,5 = 300 W e a barra até o limite com folga; onda senoidal (tomada) × semissenoidal (bateria); usos previstos com ✓; motor, impressora laser e fonte PFC com ✕.",
       "planos": [
         {
-          "foto": "05-frente-diagonal.jpeg",
           "dur": 37.667,
-          "foco": [
-            380,
-            750
-          ],
-          "zoom": [
-            1.5,
-            1.58
-          ],
-          "alvo": [
-            [
-              1320,
-              560
-            ],
-            [
-              1290,
-              560
-            ]
-          ],
-          "escuro": 0.35,
-          "quadro": "Diagonal no escuro sob a conta."
+          "quadro": "Conta, ondas e usos animados."
         }
       ],
       "tela": [
         {
+          "pos": "topo",
           "de": 0.4,
-          "ate": 17.57,
+          "ate": "Outro detalhe",
           "kicker": "A PEGADINHA",
           "titulo": [
-            "600 VA × 0,5",
-            "= 300 W"
-          ],
-          "sub": "Some os watts e fique abaixo disso",
-          "pos": "esq"
+            "VA não é",
+            "watt."
+          ]
         },
         {
-          "de": 17.62,
-          "ate": 29.16,
-          "kicker": "NO MODO BATERIA",
+          "pos": "topo",
+          "de": "Outro detalhe",
+          "ate": "Câmera, gravador",
+          "kicker": "NO MODO BATERIA · NA FICHA",
           "titulo": [
             "Onda",
             "semissenoidal"
-          ],
-          "sub": "Diferente da tomada",
-          "pos": "esq"
+          ]
         },
         {
-          "de": 29.21,
+          "pos": "topo",
+          "de": "Câmera, gravador",
+          "ate": "Mas a própria ficha",
+          "kicker": "USOS PREVISTOS NA FICHA",
+          "titulo": [
+            "Pode",
+            "ligar"
+          ]
+        },
+        {
+          "pos": "topo",
+          "de": "Mas a própria ficha",
           "ate": 37.667,
           "kicker": "A FICHA AVISA",
           "titulo": [
-            "Não ligue:",
-            "motor, laser, PFC"
-          ],
-          "pos": "esq"
+            "Não ligue",
+            "nele"
+          ]
         }
       ],
       "narracao": [
@@ -711,7 +715,29 @@
           "legenda": "Aqui tem uma pegadinha. 600 VA não são 600 W. Com fator de potência 0,5, ele entrega no máximo 300 W. Então a regra é: some o consumo em watts de tudo que vai ligado nele e fique bem abaixo disso. Outro detalhe da ficha: no modo bateria, a forma de onda é semissenoidal, diferente da tomada. Câmera, gravador, roteador e switch estão entre os usos previstos. Mas a própria ficha avisa: nada de motor, impressora laser ou fonte com PFC ligados nele."
         }
       ],
-      "entrada": 0.6
+      "entrada": 0.6,
+      "anim": {
+        "tipo": "va",
+        "fundo": "05-frente-diagonal.jpeg",
+        "marcas": {
+          "va": "Seiscentos vê-á não",
+          "nao": "não são",
+          "fator": "Com fator",
+          "w300": "trezentos watts",
+          "some": "some o consumo",
+          "abaixo": "fique bem abaixo",
+          "onda": "Outro detalhe",
+          "semi": "semissenoidal",
+          "usos": "Câmera, gravador",
+          "gravador_u": "gravador, roteador",
+          "roteador_u": "roteador e switch",
+          "switch_u": "switch estão",
+          "avisa": "Mas a própria ficha",
+          "motor": "nada de motor",
+          "laser": "impressora laser",
+          "pfc": "fonte com PFC"
+        }
+      }
     },
     {
       "id": "C09",
@@ -1006,67 +1032,46 @@
     },
     {
       "id": "C11",
-      "categoria": "grafico",
+      "categoria": "animacao",
       "dur": 31.8,
       "titulo": "Modo rede, modo bateria e a volta da luz",
-      "enquadramento": "Foto 19 (placa) escurecida em tela cheia; três momentos de texto.",
+      "enquadramento": "Animação 2D: rede elétrica → nobreak → sistema, com a bateria embaixo. Modo rede (carrega), a luz cai (modo bateria em < 8 ms), a luz volta (religa e recarrega, até 10 h).",
       "planos": [
         {
-          "foto": "19-aberto-placa-close.jpeg",
           "dur": 31.8,
-          "foco": [
-            640,
-            360
-          ],
-          "zoom": [
-            0.95,
-            1.05
-          ],
-          "alvo": [
-            [
-              1300,
-              560
-            ],
-            [
-              1240,
-              560
-            ]
-          ],
-          "escuro": 0.4,
-          "quadro": "Close da placa no escuro."
+          "quadro": "Fluxo de energia animado."
         }
       ],
       "tela": [
         {
+          "pos": "topo",
           "de": 0.4,
-          "ate": 6.91,
+          "ate": "Se a luz cai",
           "kicker": "MODO REDE",
           "titulo": [
-            "Carrega a bateria",
-            "e regula a tensão"
-          ],
-          "pos": "esq"
+            "Carrega",
+            "e regula"
+          ]
         },
         {
-          "de": 6.96,
-          "ate": 18.12,
+          "pos": "topo",
+          "de": "Se a luz cai",
+          "ate": "Quando a energia volta",
           "kicker": "A LUZ CAIU",
           "titulo": [
-            "Modo bateria",
-            "em menos de 8 ms"
-          ],
-          "pos": "esq"
+            "Modo",
+            "bateria"
+          ]
         },
         {
-          "de": 18.17,
+          "pos": "topo",
+          "de": "Quando a energia volta",
           "ate": 31.8,
           "kicker": "A LUZ VOLTOU",
           "titulo": [
             "Religa sozinho",
             "e recarrega"
-          ],
-          "sub": "Recarga completa: até 10 h",
-          "pos": "esq"
+          ]
         }
       ],
       "narracao": [
@@ -1075,7 +1080,17 @@
           "legenda": "Enquanto tem energia, ele trabalha no modo rede: carrega a bateria e segura a tensão na faixa certa. Se a luz cai, ou se a tensão sobe ou desce demais, ele passa pro modo bateria em menos de 8 milissegundos: rápido o bastante pra câmera e o gravador seguirem ligados. Quando a energia volta, ele religa sozinho e começa a recarregar. Só que a recarga completa pode levar até 10 horas: se a luz cair de novo logo depois, o tempo vai ser menor."
         }
       ],
-      "entrada": 0.6
+      "entrada": 0.6,
+      "anim": {
+        "tipo": "modos",
+        "fundo": "19-aberto-placa-close.jpeg",
+        "marcas": {
+          "cai": "Se a luz cai",
+          "ms": "em menos de oito",
+          "volta": "Quando a energia volta",
+          "dezh": "até dez horas"
+        }
+      }
     },
     {
       "id": "C11B",
@@ -1177,75 +1192,58 @@
     },
     {
       "id": "C12",
-      "categoria": "grafico",
+      "categoria": "animacao",
       "dur": 40.2,
       "titulo": "A conta: estimativa e comparação ilustrativa",
-      "enquadramento": "Foto 06 escurecida; número grande da estimativa padrão e depois a comparação ilustrativa, cada uma com o rótulo certo.",
+      "enquadramento": "Animação 2D: consumo → tempo; barras das estimativas da calculadora (8 câmeras · 55 W ≈ 22 min, ESTIMATIVA; 6 câmeras · 52 W ≈ 23 min, ILUSTRATIVO); o consumo do conjunto.",
       "planos": [
         {
-          "foto": "06-frente.jpeg",
           "dur": 40.2,
-          "foco": [
-            360,
-            740
-          ],
-          "zoom": [
-            1.5,
-            1.62
-          ],
-          "alvo": [
-            [
-              1320,
-              560
-            ],
-            [
-              1260,
-              560
-            ]
-          ],
-          "escuro": 0.35,
-          "quadro": "Frente no escuro sob os números."
+          "quadro": "Gráfico de barras animado."
         }
       ],
       "tela": [
         {
+          "pos": "topo",
           "de": 0.4,
-          "ate": 5.66,
+          "ate": "Na calculadora",
           "kicker": "QUANTO TEMPO SEGURA?",
           "titulo": [
             "Depende do",
-            "consumo em watts"
+            "consumo"
+          ]
+        },
+        {
+          "pos": "topo",
+          "de": "Na calculadora",
+          "ate": "Agora uma comparação",
+          "kicker": "CALCULADORA INTELBRAS",
+          "titulo": [
+            "Estimativa,",
+            "não medição"
           ],
-          "pos": "esq"
+          "selo": "ESTIMATIVA"
         },
         {
-          "de": 5.71,
-          "ate": 15.9,
-          "kicker": "ESTIMATIVA · CALCULADORA INTELBRAS",
-          "grande": "~22 min",
-          "sub": "8 câmeras · 55 W",
-          "selo": "ESTIMATIVA",
-          "pos": "esq"
+          "pos": "topo",
+          "de": "Agora uma comparação",
+          "ate": "O que manda",
+          "kicker": "COMPARAÇÃO ILUSTRATIVA",
+          "titulo": [
+            "Não é",
+            "medição"
+          ],
+          "selo": "ILUSTRATIVO"
         },
         {
-          "de": 15.95,
-          "ate": 27.94,
-          "kicker": "COMPARAÇÃO ILUSTRATIVA · NÃO É MEDIÇÃO",
-          "grande": "~23 min",
-          "sub": "6 câmeras · 52 W",
-          "selo": "ILUSTRATIVO",
-          "pos": "esq"
-        },
-        {
-          "de": 27.99,
+          "pos": "topo",
+          "de": "O que manda",
           "ate": 40.2,
           "kicker": "O QUE MANDA",
           "titulo": [
             "O consumo",
             "do conjunto"
-          ],
-          "sub": "Gravador, fonte, switch e roteador",
-          "pos": "esq"
+          ]
         }
       ],
       "narracao": [
@@ -1254,7 +1252,19 @@
           "legenda": "E quanto tempo ele segura? Depende do consumo total, em watts. Na calculadora da Intelbras, a estimativa padrão para um sistema com 8 câmeras consumindo 55 W é de cerca de 22 minutos. Agora uma comparação ilustrativa: com 6 câmeras e 52 W, a estimativa sobe só pra uns 23 minutos. Repara: tirar duas câmeras quase não mudou o tempo. O que manda é o consumo do conjunto todo: gravador, fonte, switch e roteador. Por isso, antes de confiar num número, descubra o consumo do seu sistema."
         }
       ],
-      "entrada": 1.8
+      "entrada": 1.8,
+      "anim": {
+        "tipo": "autonomia",
+        "fundo": "06-frente.jpeg",
+        "marcas": {
+          "consumo": "Depende do consumo",
+          "padrao": "Na calculadora",
+          "comp": "Agora uma comparação",
+          "repara": "Repara",
+          "manda": "O que manda",
+          "meca": "descubra o consumo"
+        }
+      }
     },
     {
       "id": "C12B",
@@ -1354,149 +1364,77 @@
     },
     {
       "id": "C13",
-      "categoria": "grafico",
+      "categoria": "animacao",
       "dur": 39.733,
       "titulo": "Como descobrir o consumo do seu sistema",
       "status": "guia visual (sem filmagem, sem leitura e sem resultado de teste)",
-      "enquadramento": "Guia passo a passo sobre as fotos reais da traseira (tomadas e cabo). Nenhum valor de medidor na tela: só o método.",
+      "enquadramento": "Animação 2D (guia, sem leitura): medidor de tomada; tomada → medidor → régua com gravador, switch e roteador; à noite com o infravermelho; ler o visor (sem valor); calculadora; folga até 300 W.",
       "planos": [
         {
-          "foto": "01-traseira-tomadas.jpeg",
-          "dur": 13.06,
-          "foco": [
-            330,
-            990
-          ],
-          "zoom": [
-            2.0,
-            2.2
-          ],
-          "alvo": [
-            [
-              1300,
-              600
-            ],
-            [
-              1260,
-              560
-            ]
-          ],
-          "escuro": 0.3,
-          "quadro": "Base traseira com o cabo de força: ligar na tomada da parede."
-        },
-        {
-          "foto": "02-traseira-tomadas-etiqueta.jpeg",
-          "dur": 14.87,
-          "foco": [
-            420,
-            880
-          ],
-          "zoom": [
-            2.2,
-            2.4
-          ],
-          "alvo": [
-            [
-              1280,
-              540
-            ],
-            [
-              1260,
-              580
-            ]
-          ],
-          "escuro": 0.3,
-          "quadro": "Macro das tomadas de saída: onde entra o sistema."
-        },
-        {
-          "foto": "02-traseira-tomadas-etiqueta.jpeg",
-          "dur": 11.803,
-          "foco": [
-            350,
-            760
-          ],
-          "zoom": [
-            1.5,
-            1.62
-          ],
-          "alvo": [
-            [
-              1300,
-              560
-            ],
-            [
-              1260,
-              560
-            ]
-          ],
-          "escuro": 0.3,
-          "quadro": "Traseira inteira sob a conta e a folga."
+          "dur": 39.733,
+          "quadro": "Guia animado."
         }
       ],
       "tela": [
         {
+          "pos": "topo",
           "de": 0.4,
-          "ate": 9.84,
+          "ate": "Passo um",
           "kicker": "COMO MEDIR O SEU · GUIA",
           "titulo": [
-            "Medidor de energia",
+            "Medidor",
             "de tomada"
-          ],
-          "sub": "Fica entre a tomada e o aparelho",
-          "pos": "esq"
+          ]
         },
         {
-          "de": 9.89,
-          "ate": 13.06,
+          "pos": "topo",
+          "de": "Passo um",
+          "ate": "Passo dois",
           "kicker": "PASSO 1",
           "titulo": [
-            "Medidor na",
-            "tomada da parede"
-          ],
-          "pos": "esq"
+            "Na tomada",
+            "da parede"
+          ]
         },
         {
-          "de": 13.11,
-          "ate": 19.64,
+          "pos": "topo",
+          "de": "Passo dois",
+          "ate": "Passo três",
           "kicker": "PASSO 2",
           "titulo": [
-            "Sistema todo",
-            "ligado no medidor"
-          ],
-          "sub": "Gravador, fonte ou switch e roteador",
-          "pos": "esq"
+            "O sistema",
+            "no medidor"
+          ]
         },
         {
-          "de": 19.69,
-          "ate": 27.93,
+          "pos": "topo",
+          "de": "Passo três",
+          "ate": "Passo quatro",
           "kicker": "PASSO 3",
           "titulo": [
-            "Leia os watts",
-            "à noite"
-          ],
-          "sub": "Com o infravermelho das câmeras ligado",
-          "pos": "esq"
+            "Leia à noite,",
+            "com IR ligado"
+          ]
         },
         {
-          "de": 27.98,
-          "ate": 33.21,
+          "pos": "topo",
+          "de": "Passo quatro",
+          "ate": "E deixe folga",
           "kicker": "PASSO 4",
           "titulo": [
             "Watts na",
             "calculadora"
-          ],
-          "sub": "Calculadora de autonomia do fabricante",
-          "pos": "esq"
+          ]
         },
         {
-          "de": 33.26,
+          "pos": "topo",
+          "de": "E deixe folga",
           "ate": 39.733,
           "kicker": "DEIXE FOLGA",
           "titulo": [
             "Longe dos",
             "300 W"
-          ],
-          "pos": "esq"
+          ]
         }
       ],
       "narracao": [
@@ -1506,7 +1444,24 @@
         }
       ],
       "selo": "GUIA",
-      "entrada": 0.6
+      "entrada": 0.6,
+      "anim": {
+        "tipo": "medir",
+        "fundo": "02-traseira-tomadas-etiqueta.jpeg",
+        "marcas": {
+          "entre": "entre a tomada",
+          "p1": "Passo um",
+          "p2": "Passo dois",
+          "gravador": "gravador, fonte",
+          "switch": "fonte ou switch",
+          "roteador": "e roteador",
+          "p3": "Passo três",
+          "noite": "à noite",
+          "ir": "infravermelho",
+          "p4": "Passo quatro",
+          "folga": "E deixe folga"
+        }
+      }
     },
     {
       "id": "C14",
@@ -1795,5 +1750,6 @@
     "flow": "0clgpDgh7stnCqmcFnRk",
     "arquivos": "saida/longo-01-acabou-a-luz/audio-v3/<id>.mp3 (originais) e audio-v3-ritmo/<id>.wav (pausas entre frases +0,35 s)",
     "creditos": 6934
-  }
+  },
+  "audio_sync": "audio-v3-ritmo"
 }

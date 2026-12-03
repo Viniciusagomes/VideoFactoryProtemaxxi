@@ -19,6 +19,9 @@ Roteiro: videos/<slug>/roteiro.json. Categorias de clipe:
   grafico      -> igual, com a foto mais escura e o texto como protagonista
   chatgpt      -> take do ChatGPT em saida/<slug>/clipes/<arquivo>; selo fixo (SIMULAÇÃO ou ILUSTRAÇÃO)
   take-bancada -> espaço marcado até o take ser filmado
+  animacao     -> diagrama 2D próprio desenhado em código (ferramentas/longo_anim.py)
+Qualquer clipe pode ter "anim" (diagrama a partir de "de"); marcas, "de" e os tempos da tela aceitam um trecho
+da narração no lugar do segundo: vira o instante em que a voz diz aquilo (áudio de "audio_sync" no roteiro).
 Clipes ainda sem material viram espaço marcado (sobre a cena escura, sem divisórias).
 """
 from __future__ import annotations
@@ -34,6 +37,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from video import FFMPEG, fonte, suave, texto_quebrado  # noqa: E402
+import longo_anim  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 W, H, FPS = 1920, 1080, 30
@@ -46,8 +50,10 @@ VERMELHO = (226, 59, 48)
 LOGO = RAIZ / "assets" / "marca" / "cftvclube-logo-branco.png"
 BAHN = "C:/Windows/Fonts/bahnschrift.ttf"
 
-COR_CAT = {"take-bancada": (242, 140, 40), "chatgpt": (124, 77, 190), "grafico": (43, 123, 185), "fotos-reais": (31, 174, 90)}
-NOME_CAT = {"take-bancada": "TAKE DE BANCADA", "chatgpt": "TAKE DO CHATGPT", "grafico": "GRÁFICO DO MOTOR", "fotos-reais": "FOTOS REAIS"}
+COR_CAT = {"take-bancada": (242, 140, 40), "chatgpt": (124, 77, 190), "grafico": (43, 123, 185), "fotos-reais": (31, 174, 90),
+           "animacao": (0, 170, 160)}
+NOME_CAT = {"take-bancada": "TAKE DE BANCADA", "chatgpt": "TAKE DO CHATGPT", "grafico": "GRÁFICO DO MOTOR", "fotos-reais": "FOTOS REAIS",
+            "animacao": "ANIMAÇÃO 2D"}
 
 _FONTES: dict = {}
 
@@ -149,6 +155,62 @@ class Projeto:
         self.total = t
         self._cache: dict = {}
         self.logo = Image.open(LOGO).convert("RGBA") if LOGO.exists() else None
+        self.sincronizar()
+
+    # ------------------------------------------------------------ sincronia com a narração
+    def trechos_fala(self, c: dict) -> tuple[list, float] | None:
+        """Trechos com voz (início, fim) do áudio do clipe, pelo silencedetect."""
+        pasta = self.saida / self.r.get("audio_sync", "")
+        arq = next((pasta / f"{c['id']}{e}" for e in (".wav", ".mp3") if (pasta / f"{c['id']}{e}").exists()), None)
+        if not self.r.get("audio_sync") or arq is None:
+            return None
+        out = subprocess.run([FFMPEG, "-hide_banner", "-i", str(arq), "-af", "silencedetect=noise=-42dB:d=0.25", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        dur = re.search(r"Duration: (\d+):(\d+):([\d.]+)", out)
+        total = int(dur[1]) * 3600 + int(dur[2]) * 60 + float(dur[3])
+        ini = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", out)]
+        fim = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]
+        fala, t = [], 0.0
+        for a, b in zip(ini, fim + [total] * (len(ini) - len(fim))):
+            if a > t + 0.05:
+                fala.append((t, a))
+            t = b
+        if total > t + 0.05:
+            fala.append((t, total))
+        return fala, total
+
+    def t_frase(self, c: dict, frase: str) -> float:
+        """Segundo do clipe em que a voz diz a frase: posição no texto distribuída só sobre os trechos com voz."""
+        txt = " ".join(limpar(n["texto"]) for n in c.get("narracao", []))
+        i = txt.lower().find(frase.lower())
+        if i < 0:
+            raise SystemExit(f"{c['id']}: trecho não encontrado na narração: {frase!r}")
+        k = ("fala", c["id"])
+        if k not in self._cache:
+            self._cache[k] = self.trechos_fala(c)
+        tf = self._cache[k]
+        ent = c.get("entrada", 0.6)
+        if not tf:
+            return ent + i / CHARS_POR_S
+        fala, _ = tf
+        alvo = i / len(txt) * sum(b - a for a, b in fala)
+        for a, b in fala:
+            if alvo <= b - a:
+                # no começo de uma frase, encosta no início da fala (depois da pausa)
+                return ent + (a if alvo < 0.45 else a + alvo)
+            alvo -= b - a
+        return ent + fala[-1][1]
+
+    def sincronizar(self):
+        for c in self.r["clipes"]:
+            res = lambda v, c=c, d=0.0: v if isinstance(v, (int, float)) else max(self.t_frase(c, v) + d, 0.0)
+            if c.get("anim"):
+                a = c["anim"]
+                a["_de"] = res(a.get("de", 0))
+                a["_m"] = {k: res(v) for k, v in a.get("marcas", {}).items()}
+            for it in c.get("tela", []):
+                it["de"] = round(res(it["de"], d=-0.15), 2)
+                it["ate"] = round(min(res(it["ate"], d=-0.1), c["dur"]), 2)
 
     # ------------------------------------------------------------ cache de imagens
     def foto(self, nome: str) -> Image.Image:
@@ -260,6 +322,22 @@ class Projeto:
         camada = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(camada)
         x = 110
+        if it.get("pos") == "topo":  # diagrama na cena: texto compacto embaixo do logo
+            sobe = round((1 - suave((t - it["de"]) / 0.6)) * 18)
+            y = 196 + sobe
+            if it.get("kicker"):
+                d.text((x, y), it["kicker"], font=bahn(30, "SemiBold"), fill=VERDE)
+                y += 46
+            xx = x
+            for i, s in enumerate(it.get("titulo", [])):
+                f = bahn(66)
+                d.text((xx, y), s, font=f, fill=BRANCO if i == 0 else VERDE)
+                xx += f.getlength(s + " ")
+            if it.get("selo"):
+                self.selo(d, it["selo"], VERDE, contorno=True)
+            camada.putalpha(camada.getchannel("A").point(lambda v: round(v * a)))
+            im.alpha_composite(camada)
+            return
         sobe = round((1 - suave((t - it["de"]) / 0.6)) * 28)
         tit = it.get("titulo", [])
         f_tit = bahn(104 if all(len(s) <= 16 for s in tit) else 82)
@@ -327,7 +405,10 @@ class Projeto:
         im = None
         no_take = False
         fotos = [p for p in c.get("planos", []) if "foto" in p]
-        if c.get("arquivo") and c.get("segmentos"):
+        an = c.get("anim")
+        if an and t >= an["_de"]:
+            im = self.animacao(c, t)
+        elif c.get("arquivo") and c.get("segmentos"):
             qs = self._cache.setdefault(("arq", c["id"]), self.quadros_arquivo(c))
             if qs:  # recortes do mesmo take (fração da duração do clipe; trecho do take; push-in próprio)
                 no_take = True
@@ -374,6 +455,30 @@ class Projeto:
         if self.debug:
             self.regua(im, c, t)
         return im.convert("RGB")
+
+    def fundo_anim(self, c: dict) -> Image.Image:
+        """Fundo das cenas animadas (2x): a foto do produto desfocada e escura, com luz no centro do diagrama."""
+        nome = c["anim"].get("fundo", "06-frente.jpeg")
+        k = ("fundo_anim", nome)
+        if k not in self._cache:
+            base = self.fundo(nome).copy()
+            base.alpha_composite(Image.new("RGBA", (W, H), PETROLEO + (150,)))
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            d = np.sqrt(((xx - W * 0.55) / (W * 0.55)) ** 2 + ((yy - H * 0.55) / (H * 0.6)) ** 2)
+            luz = np.zeros((H, W, 4), np.uint8)
+            luz[..., :3] = (20, 70, 66)
+            luz[..., 3] = (np.clip(1 - d, 0, 1) ** 1.6 * 120).astype(np.uint8)
+            base.alpha_composite(Image.fromarray(luz, "RGBA"))
+            base.alpha_composite(self._sombra_texto())
+            self._cache[k] = base.convert("RGB").resize((W * longo_anim.S, H * longo_anim.S), Image.BILINEAR)
+        return self._cache[k]
+
+    def animacao(self, c: dict, t: float) -> Image.Image:
+        a = c["anim"]
+        big = self.fundo_anim(c).copy()
+        d = longo_anim.D(big, bahn)
+        longo_anim.CENAS[a["tipo"]](d, t, a["_m"], c)
+        return big.reduce(longo_anim.S).convert("RGBA")
 
     def _sombra_texto(self) -> Image.Image:
         k = "sombra_texto"
