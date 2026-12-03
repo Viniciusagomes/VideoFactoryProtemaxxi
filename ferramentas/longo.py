@@ -11,6 +11,7 @@ Uso:
     python ferramentas/longo.py <slug> --trecho 0,29         # só esse trecho: saida/<slug>/amostra-v<N>-0-29.mp4
     python ferramentas/longo.py <slug> --quadros 5,30        # só os quadros desses segundos (PNG)
     python ferramentas/longo.py <slug> --texto               # só roteiro.md e timeline.png
+    python ferramentas/longo.py <slug> --audio audio-v3      # longa inteira + narração de saida/<slug>/audio-v3/<id>.mp3
     --debug                                                  # régua de tempo e status por cima (revisão)
 
 Roteiro: videos/<slug>/roteiro.json. Categorias de clipe:
@@ -326,7 +327,26 @@ class Projeto:
         im = None
         no_take = False
         fotos = [p for p in c.get("planos", []) if "foto" in p]
-        if c.get("arquivo"):
+        if c.get("arquivo") and c.get("segmentos"):
+            qs = self._cache.setdefault(("arq", c["id"]), self.quadros_arquivo(c))
+            if qs:  # recortes do mesmo take (fração da duração do clipe; trecho do take; push-in próprio)
+                no_take = True
+                acc, seg, p = 0.0, c["segmentos"][-1], 1.0
+                for sg in c["segmentos"]:
+                    if t < (acc + sg["dur"]) * c["dur"]:
+                        seg, p = sg, (t - acc * c["dur"]) / (sg["dur"] * c["dur"])
+                        break
+                    acc += sg["dur"]
+                tt = lerp(seg["take"][0], seg["take"][1], p)
+                im = Image.open(qs[min(int(tt * FPS), len(qs) - 1)]).convert("RGBA")
+                s_ = lerp(seg["escala"][0], seg["escala"][1], suave(p))
+                cx, cy = seg["centro"]  # recorte centrado num ponto do take, sem sair da imagem
+                cw, ch = W / s_, H / s_
+                x0, y0 = min(max(cx - cw / 2, 0), W - cw), min(max(cy - ch / 2, 0), H - ch)
+                im = im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+                if c.get("tela"):
+                    im.alpha_composite(self._sombra_texto())
+        elif c.get("arquivo"):
             qs = self._cache.setdefault(("arq", c["id"]), self.quadros_arquivo(c))
             dur_arq = c.get("arquivo_dur", c["dur"])
             if qs and (t < dur_arq or not fotos):  # depois do take, segue nos macros das fotos (se houver)
@@ -346,6 +366,8 @@ class Projeto:
         if c["categoria"] == "chatgpt" and c.get("selo") and (no_take or not material):
             simul = c["selo"].startswith("SIMULA")
             self.selo(d, c["selo"], VERMELHO if simul else VERDE, contorno=not simul)
+        elif c["categoria"] != "chatgpt" and c.get("selo") and material:
+            self.selo(d, c["selo"], VERDE, contorno=True)  # p.ex. GUIA: método, não teste
         if material:
             for it in c.get("tela", []):
                 self.texto(im, it, t)
@@ -477,6 +499,28 @@ class Projeto:
         return out
 
 
+def mixar(pr: "Projeto", video: Path, pasta_audio: Path, entrada: float = 0.6) -> Path:
+    """Narração por clipe (pasta_audio/<id>.mp3) posicionada no início de cada clipe + entrada; AAC 48 kHz, -16 LUFS."""
+    out = video.with_name(video.stem + "-final.mp4")
+    k = 2
+    while out.exists():
+        out = video.with_name(video.stem + f"-final-r{k}.mp4")
+        k += 1
+    cmd, filtros, rot = [FFMPEG, "-y", "-v", "error", "-i", str(video)], [], []
+    faixas = [(c, next((pasta_audio / f"{c['id']}{e}" for e in (".wav", ".mp3") if (pasta_audio / f"{c['id']}{e}").exists()), None)) for c in pr.r["clipes"]]
+    for i, (c, arq) in enumerate([x for x in faixas if x[1]]):
+        cmd += ["-i", str(arq)]
+        ms = round((c["_ini"] + c.get("entrada", entrada)) * 1000)
+        filtros.append(f"[{i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[a{i}]")
+        rot.append(f"[a{i}]")
+    filtros.append(f"{''.join(rot)}amix=inputs={len(rot)}:normalize=0:dropout_transition=0,"
+                   f"apad,atrim=0:{pr.total:.3f},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]")
+    cmd += ["-filter_complex", ";".join(filtros), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True)
+    return out
+
+
 def main():
     args = sys.argv[1:]
     slug = args[0]
@@ -495,7 +539,10 @@ def main():
         a, b = (float(x) for x in args[args.index("--trecho") + 1].split(","))
         print("amostra:", pr.render(a, b))
         return
-    print("corte-base:", pr.render())
+    v = pr.render()
+    print("corte-base:", v)
+    if "--audio" in args:
+        print("final:", mixar(pr, v, pr.saida / args[args.index("--audio") + 1]))
 
 
 if __name__ == "__main__":
