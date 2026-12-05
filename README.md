@@ -22,6 +22,7 @@ Fábrica de vídeos 2D da Protemaxxi: personagens, roteiros e vozes (ElevenLabs)
 - `assets/marca/` — ícone e logotipo da Protemaxxi usados nos uniformes.
 - `ferramentas/video.py` — motor dos vídeos: rasteriza cenários e personagens no Chrome, anima boca (pelo áudio) e piscadas, move a câmera virtual, desenha legendas e cartões e codifica o MP4.
 - `ferramentas/fabrica.py` — fábrica por roteiro declarativo: a partir do vídeo 03, um vídeo é só o `roteiro.json` (cenas, falas, câmera e cartões) e um `montagem.py` curto. Instruções no topo do arquivo.
+- `ferramentas/curto_real.py` — cenas reais nos Shorts (a partir do 38): foto grande do produto, take pronto ou animação 2D vertical (`longo_anim.py`), com o texto na linguagem verde do carrossel.
 - `ferramentas/longo.py` — vídeos longos horizontais (16:9), separado do motor dos Shorts: lê `videos/<slug>/roteiro.json` (clipes por categoria: take de bancada, clipe ChatGPT marcado como simulação, fotos reais e gráfico) e gera o corte-base com espaços marcados (`saida/<slug>/corte-base.mp4`), a `timeline.png` e o `roteiro.md` de leitura. Com `--audio <pasta>` (falas por clipe em `saida/<slug>/<pasta>/<id>.wav|mp3`) mixa a narração e gera o MP4 final 1080p H.264/AAC (`corte-base-vN-final.mp4`).
 - `videos/<slug>/` — um vídeo por pasta:
   - `roteiro.json` — falas (personagem, cena e texto com a direção de tom para o `eleven_v4`).
@@ -74,6 +75,8 @@ Precisa de Google Chrome, Python com `pillow`, `numpy` e `imageio-ffmpeg` (`pip 
 | `35-cartao-ou-gravador` | Câmera com cartão de memória ou com gravador? (cliente) | ~1 min |
 | `36-camera-pet` | Câmera para ficar de olho no pet (cliente) | ~1 min |
 | `37-camera-com-sirene` | Câmera com sirene e luz que espanta (cliente) | ~1 min |
+| `38-acabou-a-luz-ainda-grava` | Acabou a luz: a câmera ainda grava? Fotos reais do ATTIV 600 VA (cliente) | ~52 s |
+| `39-erro-roteador-fora-do-nobreak` | Erro de instalador #17: roteador fora do nobreak (instalador) | ~46 s |
 
 Todo vídeo termina com uma **chamada para interação**: o personagem faz uma pergunta e pede para comentar (cartão `comenta` no roteiro), e o cartão final mostra "Comenta aqui embaixo!" e o site **cftvclube.com.br**.
 

@@ -700,3 +700,80 @@ def cena_medir(d: D, t, m, c):
 
 CENAS = {"apagao": cena_apagao, "sistema_apaga": cena_sistema_apaga, "corrente": cena_corrente, "va": cena_va,
          "modos": cena_modos, "autonomia": cena_autonomia, "medir": cena_medir}
+
+
+# ------------------------------------------------------------------ cenas verticais (Shorts 1080x1920)
+INF = 1e9
+
+
+def cena_v_apaga(d: D, t, m, c):
+    """Short: gravador, fonte das câmeras (e as câmeras) e roteador apagam; sem gravar e sem celular."""
+    g, f, r, res = m.get("gravador", INF), m.get("fonte", INF), m.get("roteador", INF), m.get("resultado", INF)
+    itens = [("camera", "Câmeras", 290, 760, f), ("gravador", "Gravador", 790, 760, g),
+             ("switch", "Fonte / switch", 290, 1010, f), ("roteador", "Roteador", 790, 1010, r)]
+    for nome, rot, x, y, off in itens:
+        lig = 1 - ap(t, off + 0.15, 0.35)
+        no(d, nome, x, y, lig, 1.0, 1.25, rot.upper(), dy_rot=122)
+        d.xis(x + 120, y - 30, 20, VERMELHO, ap(t, off + 0.35, 0.3), 8)
+    a = ap(t, res, 0.4)
+    d.txt(540, 1240, "SEM GRAVAR · SEM CELULAR", 54, VERMELHO, a)
+
+
+def cena_v_roteador(d: D, t, m, c):
+    """Short: falta luz, o nobreak segura câmeras e gravador, o roteador está direto na tomada e cai;
+    a gravação segue no HD, mas o celular fica sem imagem. Corrigido: roteador também no nobreak."""
+    cai, cons = m.get("cai", INF), m.get("conserta", INF)
+    sem_luz = ap(t, cai, 0.3)
+    ok = ap(t, cons, 0.6)
+    rot_on = max(1 - sem_luz, ok)
+    yl, yp = 950, 1200
+    xc, xg, xr = 175, 455, 830
+    # celular em cima do roteador
+    cel = mix(TELA, (30, 110, 90), rot_on)
+    no(d, "celular", xr, 690, rot_on, 1.0, 1.05, "CELULAR", dy_rot=-100, tela=cel)
+    if rot_on > 0.5:
+        for i in range(4):
+            x0 = xr - 24 + (i % 2) * 25
+            y0 = 690 - 48 + (i // 2) * 30
+            d.rr([x0, y0, x0 + 22, y0 + 26], 2, None, rot_on, fill=(60, 160, 120))
+    d.xis(xr, 685, 22, VERMELHO, ap(t, m.get("celular", cai + 0.6), 0.3) * (1 - ok), 8)
+    d.fluxo((xr, yl - 50), (xr, 690 + 80), t, VERDE, 1.0, ativo=rot_on > 0.5, vel=90)
+    # linha câmera - gravador - roteador
+    d.elos(xc + 75, xg - 98, yl, VERDE, 1.0)
+    d.elos(xg + 98, xr - 88, yl, mix(APAGADO, VERDE, rot_on), 1.0)
+    no(d, "camera", xc, yl, 1.0, 1.0, 1.0, "CÂMERAS", dy_rot=-100)
+    no(d, "gravador", xg, yl, 1.0, 1.0, 1.1, "GRAVADOR", dy_rot=-100)
+    no(d, "roteador", xr, yl, rot_on, 1.0, 1.1, "ROTEADOR", dy_rot=-110)
+    # gravando no HD
+    gv = ap(t, m.get("gravando", cai + 0.5), 0.3)
+    blink = VERMELHO if int(t * 2) % 2 == 0 else (120, 40, 36)
+    d.circ(xg - 70, yl + 62, 9, None, gv, fill=blink)
+    d.txt(xg - 52, yl + 62, "GRAVANDO", 26, BRANCO, gv, "SemiBold", "lm")
+    hd = ap(t, m.get("hd", INF), 0.4)
+    d.circ(xg, yl, 120, VERDE, hd * (0.5 + 0.5 * math.sin(t * 5)), 6)
+    d.txt(xg, yl + 150, "NO HD", 34, VERDE, hd)
+    # energia: nobreak alimenta câmeras e gravador (e o roteador, depois da correção)
+    xn = 315
+    no(d, "nobreak", xn, yp, 1.0, 1.0, 0.85, "", halo=True)
+    d.txt(xn + 64, yp + 40, "NOBREAK", 30, VERDE, 1.0, "SemiBold", "lm")
+    bus = yl + 110
+    d.fluxo((xn, yp - 72), (xn, bus), t, VERDE, 1.0)
+    d.fluxo((xn, bus), (xc, bus), t, VERDE, 1.0)
+    d.fluxo((xn, bus), (xg, bus), t, VERDE, 1.0)
+    d.fluxo((xc, bus), (xc, yl + 66), t, VERDE, 1.0)
+    d.fluxo((xg, bus), (xg, yl + 36), t, VERDE, 1.0)
+    if ok > 0.01:
+        d.fluxo((xg, bus), (xr, bus), t, VERDE, ok)
+        d.fluxo((xr, bus), (xr, yl + 42), t, VERDE, ok)
+    # roteador direto na tomada (antes da correção)
+    tom = 1 - ok
+    ic_tomada(d, xr, yp + 10, mix(APAGADO, BRANCO, 1 - sem_luz), tom, 0.75)
+    d.xis(xr, yp + 10, 40, VERMELHO, tom * sem_luz, 9)
+    d.fluxo((xr, yp - 42), (xr, yl + 42), t, VERDE, tom, ativo=sem_luz < 0.5)
+    to = ap(t, m.get("tomada", INF), 0.4) * tom
+    d.circ(xr, yp + 10, 78, VERMELHO, to * (0.5 + 0.5 * math.sin(t * 5)), 6)
+    d.txt(xr, yp + 92, "DIRETO NA TOMADA", 28, VERMELHO, to, "Bold")
+    d.check(xr + 90, yl - 70, 22, VERDE, ok, 8)
+
+
+CENAS.update({"v_apaga": cena_v_apaga, "v_roteador": cena_v_roteador})
