@@ -51,9 +51,9 @@ LOGO = RAIZ / "assets" / "marca" / "cftvclube-logo-branco.png"
 BAHN = "C:/Windows/Fonts/bahnschrift.ttf"
 
 COR_CAT = {"take-bancada": (242, 140, 40), "chatgpt": (124, 77, 190), "grafico": (43, 123, 185), "fotos-reais": (31, 174, 90),
-           "animacao": (0, 170, 160)}
+           "animacao": (0, 170, 160), "video-real": (200, 60, 60)}
 NOME_CAT = {"take-bancada": "TAKE DE BANCADA", "chatgpt": "TAKE DO CHATGPT", "grafico": "GRÁFICO DO MOTOR", "fotos-reais": "FOTOS REAIS",
-            "animacao": "ANIMAÇÃO 2D"}
+            "animacao": "ANIMAÇÃO 2D", "video-real": "VÍDEO REAL"}
 
 _FONTES: dict = {}
 

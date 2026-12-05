@@ -1,0 +1,623 @@
+1
+00:00:00,800 --> 00:00:04,793
+Faltou luz. O monitor
+apaga, o gravador para...
+
+2
+00:00:04,833 --> 00:00:09,140
+e, daquele momento em
+diante, nada fica gravado.
+
+3
+00:00:11,067 --> 00:00:14,629
+Acabou a luz: suas câmeras
+continuam gravando?
+
+4
+00:00:14,669 --> 00:00:17,368
+Na maioria das casas e
+empresas, a resposta é não.
+
+5
+00:00:17,408 --> 00:00:21,905
+E é justamente nessa hora, com tudo
+escuro, que muita coisa acontece.
+
+6
+00:00:21,945 --> 00:00:26,955
+Hoje eu vou te mostrar um nobreak por
+fora, por dentro e, principalmente, quanto
+
+7
+00:00:26,995 --> 00:00:30,327
+tempo ele consegue segurar
+o seu sistema funcionando.
+
+8
+00:00:32,534 --> 00:00:34,571
+Pra você ter uma ideia:
+
+9
+00:00:34,611 --> 00:00:39,328
+pela calculadora da Intelbras, um sistema
+com 8 câmeras, consumindo 55 W, fica cerca
+
+10
+00:00:39,368 --> 00:00:41,621
+de 22 minutos no ar com esse aqui.
+
+11
+00:00:41,661 --> 00:00:44,381
+É uma estimativa, não uma medição.
+
+12
+00:00:44,421 --> 00:00:49,880
+E até o final do vídeo você vai entender
+de onde vem esse número, e como calcular o
+
+13
+00:00:49,920 --> 00:00:50,354
+seu.
+
+14
+00:00:53,734 --> 00:00:58,104
+Mas primeiro: o que exatamente
+apaga quando falta luz?
+
+15
+00:00:58,144 --> 00:00:59,946
+Não é só a câmera.
+
+16
+00:00:59,986 --> 00:01:02,818
+Para o gravador, que guarda as imagens.
+
+17
+00:01:02,858 --> 00:01:05,903
+Para a fonte ou o switch,
+que alimenta as câmeras.
+
+18
+00:01:05,943 --> 00:01:09,755
+E para o roteador, que leva
+a imagem até o seu celular.
+
+19
+00:01:09,795 --> 00:01:14,524
+Resultado: você fica sem gravação e
+sem acesso remoto, ao mesmo tempo.
+
+20
+00:01:16,701 --> 00:01:18,590
+Pensa no sistema como uma corrente.
+
+21
+00:01:18,630 --> 00:01:20,722
+A câmera depende da fonte.
+
+22
+00:01:20,762 --> 00:01:23,082
+A imagem depende do gravador.
+
+23
+00:01:23,122 --> 00:01:27,111
+E pra você ver de longe, depende
+do roteador e da internet.
+
+24
+00:01:27,151 --> 00:01:30,174
+Se um elo apaga, a corrente inteira para.
+
+25
+00:01:30,214 --> 00:01:35,322
+O papel do nobreak é segurar essa corrente
+funcionando enquanto a luz não volta.
+
+26
+00:01:35,362 --> 00:01:39,134
+E tem um detalhe que pouca gente lembra:
+
+27
+00:01:39,174 --> 00:01:43,583
+se o roteador também ficar sem energia,
+você não vê nada pelo celular, mesmo com o
+
+28
+00:01:43,623 --> 00:01:44,690
+gravador ligado.
+
+29
+00:01:48,368 --> 00:01:50,874
+Esse é o ATTIV 600VA Bivolt, da Intelbras.
+
+30
+00:01:50,914 --> 00:01:56,502
+Um nobreak interativo e compacto, com pouco
+mais de 6 kg, que cabe numa prateleira
+
+31
+00:01:56,542 --> 00:01:57,745
+ao lado do gravador.
+
+32
+00:01:57,785 --> 00:02:02,456
+Ele foi pensado pra eletrônicos como
+câmeras, gravador, roteador e switch:
+
+33
+00:02:02,496 --> 00:02:06,750
+a própria ficha técnica lista
+sistema de CFTV entre os usos.
+
+34
+00:02:06,790 --> 00:02:10,141
+A entrada é bivolt automático:
+
+35
+00:02:10,181 --> 00:02:13,575
+pode ligar em 120 ou em 220
+V, que ele se ajusta sozinho.
+
+36
+00:02:13,615 --> 00:02:16,441
+E interativo quer dizer o seguinte:
+
+37
+00:02:16,481 --> 00:02:22,412
+com energia na rede, ele também corrige a
+tensão quando ela sobe ou desce um pouco,
+
+38
+00:02:22,452 --> 00:02:25,326
+e mantém a saída dentro
+de uma faixa de ±10%.
+
+39
+00:02:27,835 --> 00:02:32,635
+Atrás ficam as 4 tomadas de saída, de 10
+A, no padrão brasileiro de três pinos.
+
+40
+00:02:32,675 --> 00:02:35,667
+Quatro tomadas dão conta do básico:
+
+41
+00:02:35,707 --> 00:02:41,211
+gravador, fonte ou switch das câmeras
+e roteador, e ainda sobra uma.
+
+42
+00:02:41,251 --> 00:02:44,236
+Mesmo com entrada bivolt,
+a saída é sempre 120 V:
+
+43
+00:02:44,276 --> 00:02:49,697
+confira se o gravador, a fonte e
+o roteador aceitam essa tensão.
+
+44
+00:02:49,737 --> 00:02:54,141
+Muita fonte é bivolt, mas vale
+olhar a etiqueta de cada uma.
+
+45
+00:02:54,181 --> 00:02:57,408
+Na etiqueta do nobreak estão
+os números que importam:
+
+46
+00:02:57,448 --> 00:03:03,185
+600 VA e 300 W. E o cabo de força tem 1
+metro, então planeje uma tomada perto.
+
+47
+00:03:05,368 --> 00:03:07,588
+Aqui tem uma pegadinha.
+
+48
+00:03:07,628 --> 00:03:08,982
+600 VA não são 600 W.
+
+49
+00:03:09,022 --> 00:03:13,286
+Com fator de potência 0,5,
+ele entrega no máximo 300 W.
+
+50
+00:03:13,326 --> 00:03:14,363
+Então a regra é:
+
+51
+00:03:14,403 --> 00:03:20,783
+some o consumo em watts de tudo que vai
+ligado nele e fique bem abaixo disso.
+
+52
+00:03:20,823 --> 00:03:23,194
+Outro detalhe da ficha:
+
+53
+00:03:23,234 --> 00:03:28,480
+no modo bateria, a forma de onda é
+semissenoidal, diferente da tomada.
+
+54
+00:03:28,520 --> 00:03:33,601
+Câmera, gravador, roteador e switch
+estão entre os usos previstos.
+
+55
+00:03:33,641 --> 00:03:36,390
+Mas a própria ficha avisa:
+
+56
+00:03:36,430 --> 00:03:40,568
+nada de motor, impressora laser
+ou fonte com PFC ligados nele.
+
+57
+00:03:44,835 --> 00:03:45,912
+Agora, por dentro.
+
+58
+00:03:45,952 --> 00:03:48,453
+São quatro partes principais:
+
+59
+00:03:48,493 --> 00:03:53,531
+a bateria, o transformador, a placa de
+controle e as ligações das tomadas.
+
+60
+00:03:53,571 --> 00:03:57,215
+Vamos ver cada uma de
+perto, nas fotos reais.
+
+61
+00:04:00,602 --> 00:04:02,076
+Essas são as fotos reais:
+
+62
+00:04:02,116 --> 00:04:07,224
+abrimos o aparelho desligado e
+fora da tomada, só pra mostrar.
+
+63
+00:04:07,264 --> 00:04:11,393
+Não abra o seu: tem
+risco e perde a garantia.
+
+64
+00:04:11,433 --> 00:04:14,654
+Essa é a bateria: selada, de
+chumbo-ácido, 12 V e 7 Ah.
+
+65
+00:04:14,694 --> 00:04:17,204
+Esse bloco é o transformador.
+
+66
+00:04:17,244 --> 00:04:19,775
+Essa placa verde é o controle:
+
+67
+00:04:19,815 --> 00:04:24,103
+é ela que percebe a queda de
+energia e passa tudo pra bateria.
+
+68
+00:04:24,143 --> 00:04:27,852
+E aqui chegam as ligações
+das tomadas de saída.
+
+69
+00:04:30,035 --> 00:04:32,667
+Enquanto tem energia, ele
+trabalha no modo rede:
+
+70
+00:04:32,707 --> 00:04:37,076
+carrega a bateria e segura
+a tensão na faixa certa.
+
+71
+00:04:37,116 --> 00:04:42,194
+Se a luz cai, ou se a tensão sobe ou desce
+demais, ele passa pro modo bateria em
+
+72
+00:04:42,234 --> 00:04:43,611
+menos de 8 milissegundos:
+
+73
+00:04:43,651 --> 00:04:47,617
+rápido o bastante pra câmera
+e o gravador seguirem ligados.
+
+74
+00:04:47,657 --> 00:04:52,807
+Quando a energia volta, ele religa
+sozinho e começa a recarregar.
+
+75
+00:04:52,847 --> 00:04:56,297
+Só que a recarga completa
+pode levar até 10 horas:
+
+76
+00:04:56,337 --> 00:04:59,655
+se a luz cair de novo logo
+depois, o tempo vai ser menor.
+
+77
+00:05:01,835 --> 00:05:03,135
+E isso não é só teoria.
+
+78
+00:05:03,175 --> 00:05:06,806
+Essas são imagens reais, gravadas
+durante uma chuva forte.
+
+79
+00:05:06,846 --> 00:05:09,178
+A energia da rua já tinha caído...
+
+80
+00:05:09,218 --> 00:05:14,205
+mas o sistema estava ligado no nobreak,
+e as câmeras continuaram gravando.
+
+81
+00:05:17,635 --> 00:05:19,001
+Olha essa outra câmera:
+
+82
+00:05:19,041 --> 00:05:20,877
+vento, chuva, sujeira voando...
+
+83
+00:05:20,917 --> 00:05:22,504
+e a gravação seguiu.
+
+84
+00:05:22,544 --> 00:05:25,917
+É exatamente pra esse
+momento que o nobreak existe:
+
+85
+00:05:25,957 --> 00:05:29,080
+quando falta luz, o
+sistema continua de pé.
+
+86
+00:05:33,235 --> 00:05:37,188
+E ele também se protege, e
+protege o que está ligado nele.
+
+87
+00:05:37,228 --> 00:05:42,049
+Se a tensão da rede sobe ou desce além da
+faixa, ele passa pro modo bateria, em vez
+
+88
+00:05:42,089 --> 00:05:44,196
+de repassar o problema.
+
+89
+00:05:44,236 --> 00:05:48,851
+Quando a bateria vai se esgotando, ele
+desliga perto de 10,2 V, pra não acabar com a
+
+90
+00:05:48,891 --> 00:05:54,243
+bateria. E se você ligar coisa demais,
+tem proteção contra sobrecarga:
+
+91
+00:05:54,283 --> 00:05:58,765
+na rede, com um fusível rearmável, e na
+bateria, com um limitador de corrente.
+
+92
+00:06:02,168 --> 00:06:04,497
+E quanto tempo ele segura?
+
+93
+00:06:04,537 --> 00:06:07,435
+Depende do consumo total, em watts.
+
+94
+00:06:07,475 --> 00:06:12,102
+Na calculadora da Intelbras, a estimativa
+padrão para um sistema com 8 câmeras
+
+95
+00:06:12,142 --> 00:06:14,870
+consumindo 55 W é de cerca de 22 minutos.
+
+96
+00:06:14,910 --> 00:06:18,522
+Agora uma comparação ilustrativa:
+
+97
+00:06:18,562 --> 00:06:22,506
+com 6 câmeras e 52 W, a estimativa
+sobe só pra uns 23 minutos.
+
+98
+00:06:22,546 --> 00:06:27,039
+Repara: tirar duas câmeras
+quase não mudou o tempo.
+
+99
+00:06:27,079 --> 00:06:30,250
+O que manda é o consumo do conjunto todo:
+
+100
+00:06:30,290 --> 00:06:33,033
+gravador, fonte, switch e roteador.
+
+101
+00:06:33,073 --> 00:06:38,679
+Por isso, antes de confiar num número,
+descubra o consumo do seu sistema.
+
+102
+00:06:41,168 --> 00:06:44,212
+E se 20 e poucos minutos não
+forem suficientes pra você?
+
+103
+00:06:44,252 --> 00:06:46,367
+Tem três caminhos.
+
+104
+00:06:46,407 --> 00:06:50,027
+Primeiro: ligue no nobreak só
+o que é essencial pro sistema.
+
+105
+00:06:50,067 --> 00:06:52,923
+Nada de televisão ou computador junto.
+
+106
+00:06:52,963 --> 00:06:54,129
+Segundo:
+
+107
+00:06:54,169 --> 00:06:58,891
+lembre que menos consumo é mais tempo,
+então o número que vale é o do seu sistema,
+
+108
+00:06:58,931 --> 00:07:00,697
+medido. E terceiro:
+
+109
+00:07:00,737 --> 00:07:04,436
+esse modelo não tem conector
+pra bateria externa.
+
+110
+00:07:04,476 --> 00:07:08,761
+Se você precisa de muito mais tempo,
+o caminho é um nobreak maior.
+
+111
+00:07:08,801 --> 00:07:10,167
+E não esquece da recarga:
+
+112
+00:07:10,207 --> 00:07:11,878
+até 10 horas pra completar.
+
+113
+00:07:14,068 --> 00:07:17,036
+E como saber o consumo do seu sistema?
+
+114
+00:07:17,076 --> 00:07:21,486
+O jeito mais simples é um medidor de
+energia de tomada, aquele que fica entre a
+
+115
+00:07:21,526 --> 00:07:24,270
+tomada e o aparelho.
+
+116
+00:07:24,310 --> 00:07:28,403
+Passo 1: ligue o medidor
+na tomada da parede.
+
+117
+00:07:28,443 --> 00:07:31,462
+Passo 2: ligue no medidor a
+régua com tudo do sistema:
+
+118
+00:07:31,502 --> 00:07:34,387
+gravador, fonte ou switch e roteador.
+
+119
+00:07:34,427 --> 00:07:34,888
+Passo 3:
+
+120
+00:07:34,928 --> 00:07:39,903
+com tudo funcionando, de preferência à
+noite, com o infravermelho das câmeras
+
+121
+00:07:39,943 --> 00:07:42,615
+ligado, leia o valor em watts.
+
+122
+00:07:42,655 --> 00:07:48,096
+Passo 4: coloque esse número na
+calculadora de autonomia do fabricante.
+
+123
+00:07:48,136 --> 00:07:51,618
+E deixe folga: não trabalhe
+colado no limite de 300 W.
+
+124
+00:07:55,001 --> 00:07:56,467
+Na hora de instalar:
+
+125
+00:07:56,507 --> 00:08:01,150
+deixe o nobreak num lugar ventilado,
+com as grades das laterais livres.
+
+126
+00:08:01,190 --> 00:08:04,881
+A ficha pede temperatura entre 0
+e 40 °C e umidade sem condensação.
+
+127
+00:08:04,921 --> 00:08:09,353
+Coloque perto do gravador,
+já que o cabo tem 1 metro.
+
+128
+00:08:09,393 --> 00:08:12,401
+E ligue nele só o que importa pro sistema:
+
+129
+00:08:12,441 --> 00:08:15,254
+gravador, fonte ou switch
+das câmeras e o roteador.
+
+130
+00:08:15,294 --> 00:08:20,321
+Quando a luz voltar, ele religa sozinho,
+sem precisar de ninguém no local.
+
+131
+00:08:22,501 --> 00:08:23,800
+Resumindo:
+
+132
+00:08:23,840 --> 00:08:29,555
+o nobreak segura o sistema gravando quando
+a luz cai, e o tempo depende do consumo.
+
+133
+00:08:29,595 --> 00:08:33,042
+Use a calculadora, meça
+o seu e deixe folga.
+
+134
+00:08:33,082 --> 00:08:39,377
+E aí: quanto tempo as câmeras da sua
+casa ou da sua empresa aguentam sem luz?
+
+135
+00:08:39,417 --> 00:08:40,686
+Comenta aqui embaixo.
+
+136
+00:08:40,726 --> 00:08:42,781
+Mais dicas em cftvclube.com.br.

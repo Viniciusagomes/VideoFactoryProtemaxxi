@@ -393,7 +393,7 @@ def cena_sistema_apaga(d: D, t, m, c):
     t0 = c["anim"]["_de"]
     xs = [330, 750, 1170, 1590]
     nomes = [("camera", "Câmera"), ("gravador", "Gravador"), ("switch", "Fonte / switch"), ("roteador", "Roteador")]
-    desliga = [t0 - 10, t0 - 10, m["fonte"] + 0.3, m["roteador"] + 0.4]
+    desliga = [m.get("camera", t0 - 10), m.get("gravador", t0 - 10), m["fonte"] + 0.3, m["roteador"] + 0.4]
     y = 560
     for i, ((nome, rot), x) in enumerate(zip(nomes, xs)):
         a = ap(t, t0 + i * 0.12, 0.45)

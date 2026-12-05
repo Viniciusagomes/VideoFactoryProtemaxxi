@@ -23,6 +23,7 @@ Fábrica de vídeos 2D da Protemaxxi: personagens, roteiros e vozes (ElevenLabs)
 - `ferramentas/video.py` — motor dos vídeos: rasteriza cenários e personagens no Chrome, anima boca (pelo áudio) e piscadas, move a câmera virtual, desenha legendas e cartões e codifica o MP4.
 - `ferramentas/fabrica.py` — fábrica por roteiro declarativo: a partir do vídeo 03, um vídeo é só o `roteiro.json` (cenas, falas, câmera e cartões) e um `montagem.py` curto. Instruções no topo do arquivo.
 - `ferramentas/curto_real.py` — cenas reais nos Shorts (a partir do 38): foto grande do produto, take pronto ou animação 2D vertical (`longo_anim.py`), com o texto na linguagem verde do carrossel.
+- `ferramentas/longo2d.py` — versão 2D do vídeo longo (padrão dos Shorts): cenário 2D, Vinícius apresentando e o produto recortado de `produtos/<produto>/recortes/`. `--audio <pasta>` gera `corte-2d-vN-final.mp4`.
 - `ferramentas/longo.py` — vídeos longos horizontais (16:9), separado do motor dos Shorts: lê `videos/<slug>/roteiro.json` (clipes por categoria: take de bancada, clipe ChatGPT marcado como simulação, fotos reais e gráfico) e gera o corte-base com espaços marcados (`saida/<slug>/corte-base.mp4`), a `timeline.png` e o `roteiro.md` de leitura. Com `--audio <pasta>` (falas por clipe em `saida/<slug>/<pasta>/<id>.wav|mp3`) mixa a narração e gera o MP4 final 1080p H.264/AAC (`corte-base-vN-final.mp4`).
 - `videos/<slug>/` — um vídeo por pasta:
   - `roteiro.json` — falas (personagem, cena e texto com a direção de tom para o `eleven_v4`).
