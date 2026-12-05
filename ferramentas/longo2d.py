@@ -164,6 +164,23 @@ class Projeto2D(longo.Projeto):
         d.rounded_rectangle([lx, y - 62, lx + w, y - 16], 23, fill=PETROLEO + (240,))
         d.text((lx + 20, y - 55), txt, font=f, fill=VERDE)
 
+    def video_real(self, im: Image.Image, c: dict, t: float):
+        """Gravação real de câmera numa moldura branca grande."""
+        qs = self._cache.setdefault(("arq", c["id"]), self.quadros_arquivo(c))
+        fr = Image.open(qs[min(int((c.get("trecho_ini", 0) + t) * FPS), len(qs) - 1)]).convert("RGBA")
+        cw, ch = 1500, 844
+        fr = fr.resize((cw, ch), Image.BICUBIC)
+        mask = Image.new("L", (cw, ch), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw - 1, ch - 1], 22, fill=255)
+        quadro = Image.new("RGBA", (cw + 24, ch + 24), (0, 0, 0, 0))
+        ImageDraw.Draw(quadro).rounded_rectangle([0, 0, cw + 23, ch + 23], 32, fill=(255, 255, 255, 255))
+        quadro.paste(fr, (12, 12), mask)
+        x, y = (W - quadro.width) // 2, 172
+        som = Image.new("RGBA", (quadro.width + 80, quadro.height + 80), (0, 0, 0, 0))
+        ImageDraw.Draw(som).rounded_rectangle([40, 50, quadro.width + 40, quadro.height + 60], 40, fill=(0, 0, 0, 120))
+        im.alpha_composite(som.filter(ImageFilter.GaussianBlur(20)), (x - 40, y - 40))
+        im.alpha_composite(quadro, (x, y))
+
     def fundo_anim(self, c: dict) -> Image.Image:
         k = ("fundo_anim2d",)
         if k not in self._cache:
@@ -205,7 +222,8 @@ class Projeto2D(longo.Projeto):
         sobe = round((1 - suave((t - it["de"]) / 0.45)) * 24)
         if a < 0.99:
             card.putalpha(card.getchannel("A").point(lambda v: round(v * a)))
-        im.alpha_composite(card, (70, 170 + sobe))
+        y0 = H - card.height - 24 if it.get("pos") == "baixo" else 170
+        im.alpha_composite(card, (70, y0 + sobe))
         if it.get("selo"):
             self.selo(ImageDraw.Draw(im), it["selo"], VERDE, contorno=True)
 
@@ -220,6 +238,14 @@ class Projeto2D(longo.Projeto):
                 self.texto(im, it, t)
             if c["categoria"] != "chatgpt" and c.get("selo"):
                 self.selo(ImageDraw.Draw(im), c["selo"], VERDE, contorno=True)
+            return im.convert("RGB")
+        if c["categoria"] == "video-real":
+            im = self.cenario("loja-painel", escuro=0.6, desfoque=14).copy()
+            self.video_real(im, c, t)
+            self.marca(im)
+            for it in c.get("tela", []):
+                self.cartao(im, it, t)
+            self.selo(ImageDraw.Draw(im), c["selo"], (232, 64, 52), contorno=False)
             return im.convert("RGB")
         fotos = [p for p in c.get("planos", []) if "foto" in p]
         pl, p = self.plano_em({"planos": fotos}, t) if fotos else (None, 0)
@@ -270,6 +296,36 @@ def _colar(base: Image.Image, im: Image.Image, x: int, y: int):
         base.alpha_composite(im.crop((sx, sy, ex, ey)), (x + sx, y + sy))
 
 
+def mixar_musica(pr: "Projeto2D", video: Path, pasta_audio: Path, musica: Path, volume: float = 0.20) -> Path:
+    """Narração por clipe + música de fundo em loop, que abaixa sozinha quando a voz entra (sidechain)."""
+    out = video.with_name(video.stem + "-musica.mp4")
+    k = 2
+    while out.exists():
+        out = video.with_name(video.stem + f"-musica-r{k}.mp4")
+        k += 1
+    cmd, filtros, rot = [V.FFMPEG, "-y", "-v", "error", "-i", str(video)], [], []
+    faixas = [(c, next((pasta_audio / f"{c['id']}{e}" for e in (".wav", ".mp3") if (pasta_audio / f"{c['id']}{e}").exists()), None))
+              for c in pr.r["clipes"]]
+    faixas = [x for x in faixas if x[1]]
+    for i, (c, arq) in enumerate(faixas):
+        cmd += ["-i", str(arq)]
+        ms = round((c["_ini"] + c.get("entrada", 0.6)) * 1000)
+        filtros.append(f"[{i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[a{i}]")
+        rot.append(f"[a{i}]")
+    n = len(faixas) + 1
+    total = pr.total
+    cmd += ["-stream_loop", "-1", "-i", str(musica)]
+    filtros.append(f"{''.join(rot)}amix=inputs={len(rot)}:normalize=0:dropout_transition=0,apad,atrim=0:{total:.3f},asplit=2[voz][chave]")
+    filtros.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},volume={volume},"
+                   f"afade=t=in:d=2,afade=t=out:st={total - 5:.3f}:d=5[mus]")
+    filtros.append("[mus][chave]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=600:makeup=1[musduck]")
+    filtros.append("[voz][musduck]amix=inputs=2:normalize=0:dropout_transition=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]")
+    cmd += ["-filter_complex", ";".join(filtros), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True)
+    return out
+
+
 def main():
     args = sys.argv[1:]
     pr = Projeto2D(args[0])
@@ -282,6 +338,10 @@ def main():
     if "--trecho" in args:
         a, b = (float(x) for x in args[args.index("--trecho") + 1].split(","))
         print("amostra:", pr.render(a, b))
+        return
+    if "--mixar" in args:  # só refaz o áudio: --mixar <video_sem_som> --audio <pasta> --musica <arquivo>
+        v = Path(args[args.index("--mixar") + 1])
+        print("final:", mixar_musica(pr, v, pr.saida / args[args.index("--audio") + 1], Path(args[args.index("--musica") + 1])))
         return
     v = pr.render()
     print("corte:", v)

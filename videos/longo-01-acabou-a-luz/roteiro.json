@@ -1,7 +1,7 @@
 {
   "slug": "longo-01-acabou-a-luz",
   "formato": "longo-16x9",
-  "versao": 6,
+  "versao": 7,
   "titulo": "Acabou a luz: suas câmeras continuam gravando?",
   "subtitulo": "Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura",
   "produto": "nobreak-intelbras-attiv-600va",
@@ -16,7 +16,8 @@
       "Sem divisórias, sem cards de apresentação, sem imagens miúdas.",
       "Cenas explicativas em animação 2D própria (ferramentas/longo_anim.py): diagramas em traço branco e verde sobre o fundo verde-petróleo, sincronizados com a fala. Fotos reais e o take do ChatGPT entram como complemento.",
       "v5 (05/12): padrão 2D dos Shorts (ferramentas/longo2d.py): cenário 2D, Vinícius em 2D apresentando, ATTIV recortado sem o fundo da loja; fotos por dentro numa moldura FOTO REAL; sem o take do ChatGPT.",
-      "v6 (05/12): fotos do ATTIV sem fundo enviadas pelo Vinícius (recortes/v2); closes internos em moldura FOTO REAL."
+      "v6 (05/12): fotos do ATTIV sem fundo enviadas pelo Vinícius (recortes/v2); closes internos em moldura FOTO REAL.",
+      "v7 (05/12): imagens reais de câmera durante chuva forte com a energia caída e o sistema no nobreak (vídeos enviados pelo Vinícius), depois do modo bateria."
     ]
   },
   "regras": [
@@ -67,7 +68,8 @@
     "fotos-reais": "Sai das 22 fotos reais do PR #21 (frente, traseira, macros, aberto).",
     "take-bancada": "Falta filmar na bancada (demonstração, sem resultado de teste).",
     "grafico": "Texto e números do motor sobre foto real, só para explicar.",
-    "animacao": "Diagrama 2D desenhado em código (longo_anim.py), sincronizado com a narração. Sem medição: só dados da ficha e as estimativas da calculadora."
+    "animacao": "Diagrama 2D desenhado em código (longo_anim.py), sincronizado com a narração. Sem medição: só dados da ficha e as estimativas da calculadora.",
+    "video-real": "Gravação real de câmera enviada pelo Vinícius, numa moldura com o selo IMAGEM REAL."
   },
   "capitulos": [
     {
@@ -85,6 +87,14 @@
     {
       "ini": "C09",
       "titulo": "Por dentro"
+    },
+    {
+      "ini": "C11R1",
+      "titulo": "Na prática: a chuva"
+    },
+    {
+      "ini": "C11B",
+      "titulo": "Proteções"
     },
     {
       "ini": "C12",
@@ -1086,6 +1096,64 @@
       }
     },
     {
+      "id": "C11R1",
+      "categoria": "video-real",
+      "titulo": "Na prática: chuva forte (câmera 1)",
+      "dur": 15.8,
+      "entrada": 0.6,
+      "arquivo": "chuva-cam1-real.mp4",
+      "trecho_ini": 4.0,
+      "selo": "IMAGEM REAL",
+      "status": "pronto (vídeo real do Vinícius)",
+      "enquadramento": "Gravação real da câmera 1 durante a chuva forte, numa moldura grande; a energia da rua já tinha caído e o sistema seguia no nobreak.",
+      "narracao": [
+        {
+          "texto": "[sério] E isso não é só teoria. Essas são imagens reais, gravadas durante uma chuva forte. A energia da rua já tinha caído... mas o sistema estava ligado no nobreak, e as câmeras continuaram gravando."
+        }
+      ],
+      "tela": [
+        {
+          "de": 0.6,
+          "ate": 15.8,
+          "kicker": "IMAGEM REAL · CHUVA FORTE",
+          "titulo": [
+            "Sem energia na rua,",
+            "gravando no nobreak"
+          ],
+          "pos": "baixo"
+        }
+      ]
+    },
+    {
+      "id": "C11R2",
+      "categoria": "video-real",
+      "titulo": "Na prática: chuva forte (câmera 3)",
+      "dur": 15.6,
+      "entrada": 0.6,
+      "arquivo": "chuva-cam3-real.mp4",
+      "trecho_ini": 6.0,
+      "selo": "IMAGEM REAL",
+      "status": "pronto (vídeo real do Vinícius)",
+      "enquadramento": "Gravação real da câmera 3 na mesma chuva: vento, chuva e sujeira voando, e a gravação seguindo.",
+      "narracao": [
+        {
+          "texto": "[explicando] Olha essa outra câmera: vento, chuva, sujeira voando... e a gravação seguiu. É exatamente pra esse momento que o nobreak existe: quando falta luz, o sistema continua de pé."
+        }
+      ],
+      "tela": [
+        {
+          "de": 0.6,
+          "ate": 15.6,
+          "kicker": "A GRAVAÇÃO SEGUIU",
+          "titulo": [
+            "Quando falta luz,",
+            "o sistema fica de pé"
+          ],
+          "pos": "baixo"
+        }
+      ]
+    },
+    {
       "id": "C11B",
       "categoria": "fotos-reais",
       "dur": 27.733,
@@ -1742,7 +1810,14 @@
     "modelo": "eleven_v4",
     "flow": "0clgpDgh7stnCqmcFnRk",
     "arquivos": "saida/longo-01-acabou-a-luz/audio-v3/<id>.mp3 (originais) e audio-v3-ritmo/<id>.wav (pausas entre frases +0,35 s)",
-    "creditos": 6934
+    "creditos": 6934,
+    "extras": "C11R1 e C11R2 (05/12): 385 créditos"
   },
-  "audio_sync": "audio-v3-ritmo"
+  "audio_sync": "audio-v3-ritmo",
+  "musica": {
+    "fonte": "ElevenLabs Music (eleven_music_v2_5), faixa instrumental original gerada em 05/12/2026",
+    "arquivo": "saida/longo-01-acabou-a-luz/musica/trilha-elevenlabs-01.mp3 (4:00, repetida com transições de 4 s)",
+    "creditos": 900,
+    "mixagem": "volume 0,20 com sidechain: abaixa quando a voz entra"
+  }
 }

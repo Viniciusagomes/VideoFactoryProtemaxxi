@@ -1,6 +1,6 @@
 # Acabou a luz: suas câmeras continuam gravando?
 
-_Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura_ · v6 · 8:15 · 16:9 · voz: vinicius-apresentador
+_Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura_ · v7 · 8:47 · 16:9 · voz: vinicius-apresentador
 
 **Status:** v3 final para postagem: narração com a voz clonada do Vinícius; C04 adaptado do take de apagão (simulação); C13 guia visual sem leitura
 
@@ -17,6 +17,7 @@ Referência: Carrossel 'Vai viajar?' (CriaFactory GPT/Em revisão/Vai viajar - C
 - Cenas explicativas em animação 2D própria (ferramentas/longo_anim.py): diagramas em traço branco e verde sobre o fundo verde-petróleo, sincronizados com a fala. Fotos reais e o take do ChatGPT entram como complemento.
 - v5 (05/12): padrão 2D dos Shorts (ferramentas/longo2d.py): cenário 2D, Vinícius em 2D apresentando, ATTIV recortado sem o fundo da loja; fotos por dentro numa moldura FOTO REAL; sem o take do ChatGPT.
 - v6 (05/12): fotos do ATTIV sem fundo enviadas pelo Vinícius (recortes/v2); closes internos em moldura FOTO REAL.
+- v7 (05/12): imagens reais de câmera durante chuva forte com a energia caída e o sistema no nobreak (vídeos enviados pelo Vinícius), depois do modo bateria.
 
 ## Regras
 
@@ -72,14 +73,16 @@ Referência: Carrossel 'Vai viajar?' (CriaFactory GPT/Em revisão/Vai viajar - C
 | C09 | 3:42 | 17.567 s | fotos-reais | Por dentro: corte limpo do fechado para o aberto | montado com fotos reais (corte seco do fechado para o aberto; sem abertura simulada) | ~11 s |
 | C10 | 4:00 | 29.433 s | fotos-reais | Aberto: as peças reais | pronto | ~24 s |
 | C11 | 4:29 | 31.8 s | animacao | Modo rede, modo bateria e a volta da luz |  | ~28 s |
-| C11B | 5:01 | 27.733 s | fotos-reais | As proteções que constam na ficha | pronto | ~26 s |
-| C12 | 5:28 | 40.2 s | animacao | A conta: estimativa e comparação ilustrativa |  | ~34 s |
-| C12B | 6:09 | 32.9 s | fotos-reais | E se precisar de mais tempo? | pronto | ~29 s |
-| C13 | 6:42 | 39.733 s | animacao | Como descobrir o consumo do seu sistema | guia visual (sem filmagem, sem leitura e sem resultado de teste) | ~34 s |
-| C14 | 7:21 | 28.7 s | fotos-reais | Onde instalar | pronto | ~25 s |
-| C15 | 7:50 | 25.167 s | fotos-reais | Resumo e chamada | pronto | ~18 s |
+| C11R1 | 5:01 | 15.8 s | video-real | Na prática: chuva forte (câmera 1) | pronto (vídeo real do Vinícius) | ~12 s |
+| C11R2 | 5:17 | 15.6 s | video-real | Na prática: chuva forte (câmera 3) | pronto (vídeo real do Vinícius) | ~11 s |
+| C11B | 5:32 | 27.733 s | fotos-reais | As proteções que constam na ficha | pronto | ~26 s |
+| C12 | 6:00 | 40.2 s | animacao | A conta: estimativa e comparação ilustrativa |  | ~34 s |
+| C12B | 6:40 | 32.9 s | fotos-reais | E se precisar de mais tempo? | pronto | ~29 s |
+| C13 | 7:13 | 39.733 s | animacao | Como descobrir o consumo do seu sistema | guia visual (sem filmagem, sem leitura e sem resultado de teste) | ~34 s |
+| C14 | 7:53 | 28.7 s | fotos-reais | Onde instalar | pronto | ~25 s |
+| C15 | 8:21 | 25.167 s | fotos-reais | Resumo e chamada | pronto | ~18 s |
 
-Narração: 6685 caracteres (~7.0 min de voz; créditos ElevenLabs estimados: 7700 com margem de regravação).
+Narração: 7049 caracteres (~7.3 min de voz; créditos ElevenLabs estimados: 8100 com margem de regravação).
 
 ## Abertura
 
@@ -227,7 +230,29 @@ Narração: 6685 caracteres (~7.0 min de voz; créditos ElevenLabs estimados: 77
 
 > [didático] Enquanto tem energia, ele trabalha no modo rede: carrega a bateria e segura a tensão na faixa certa. Se a luz cai, ou se a tensão sobe ou desce demais, ele passa pro modo bateria em menos de oito milissegundos: rápido o bastante pra câmera e o gravador seguirem ligados. Quando a energia volta, ele religa sozinho e começa a recarregar. Só que a recarga completa pode levar até dez horas: se a luz cair de novo logo depois, o tempo vai ser menor.
 
-### C11B · As proteções que constam na ficha (5:01, 27.733 s, fotos-reais)
+## Na prática: a chuva
+
+### C11R1 · Na prática: chuva forte (câmera 1) (5:01, 15.8 s, video-real)
+
+**Enquadramento:** Gravação real da câmera 1 durante a chuva forte, numa moldura grande; a energia da rua já tinha caído e o sistema seguia no nobreak.
+
+
+- Tela 0.6–15.8 s: IMAGEM REAL · CHUVA FORTE · Sem energia na rua, / gravando no nobreak
+
+> [sério] E isso não é só teoria. Essas são imagens reais, gravadas durante uma chuva forte. A energia da rua já tinha caído... mas o sistema estava ligado no nobreak, e as câmeras continuaram gravando.
+
+### C11R2 · Na prática: chuva forte (câmera 3) (5:17, 15.6 s, video-real)
+
+**Enquadramento:** Gravação real da câmera 3 na mesma chuva: vento, chuva e sujeira voando, e a gravação seguindo.
+
+
+- Tela 0.6–15.6 s: A GRAVAÇÃO SEGUIU · Quando falta luz, / o sistema fica de pé
+
+> [explicando] Olha essa outra câmera: vento, chuva, sujeira voando... e a gravação seguiu. É exatamente pra esse momento que o nobreak existe: quando falta luz, o sistema continua de pé.
+
+## Proteções
+
+### C11B · As proteções que constam na ficha (5:32, 27.733 s, fotos-reais)
 
 **Enquadramento:** Fotos reais do aparelho aberto (bateria e conectores, transformador), escurecidas sob o texto.
 
@@ -242,7 +267,7 @@ Narração: 6685 caracteres (~7.0 min de voz; créditos ElevenLabs estimados: 77
 
 ## Quanto tempo ele segura
 
-### C12 · A conta: estimativa e comparação ilustrativa (5:28, 40.2 s, animacao)
+### C12 · A conta: estimativa e comparação ilustrativa (6:00, 40.2 s, animacao)
 
 **Enquadramento:** Animação 2D: consumo → tempo; barras das estimativas da calculadora (8 câmeras · 55 W ≈ 22 min, ESTIMATIVA; 6 câmeras · 52 W ≈ 23 min, ILUSTRATIVO); o consumo do conjunto.
 
@@ -255,7 +280,7 @@ Narração: 6685 caracteres (~7.0 min de voz; créditos ElevenLabs estimados: 77
 
 > [conversando] E quanto tempo ele segura? Depende do consumo total, em watts. Na calculadora da Intelbras, a estimativa padrão para um sistema com oito câmeras consumindo cinquenta e cinco watts é de cerca de vinte e dois minutos. Agora uma comparação ilustrativa: com seis câmeras e cinquenta e dois watts, a estimativa sobe só pra uns vinte e três minutos. Repara: tirar duas câmeras quase não mudou o tempo. O que manda é o consumo do conjunto todo: gravador, fonte, switch e roteador. Por isso, antes de confiar num número, descubra o consumo do seu sistema.
 
-### C12B · E se precisar de mais tempo? (6:09, 32.9 s, fotos-reais)
+### C12B · E se precisar de mais tempo? (6:40, 32.9 s, fotos-reais)
 
 **Enquadramento:** Traseira em diagonal e topo com a etiqueta, grandes, sob o texto.
 
@@ -268,7 +293,7 @@ Narração: 6685 caracteres (~7.0 min de voz; créditos ElevenLabs estimados: 77
 
 > [conversando] E se vinte e poucos minutos não forem suficientes pra você? Tem três caminhos. Primeiro: ligue no nobreak só o que é essencial pro sistema. Nada de televisão ou computador junto. Segundo: lembre que menos consumo é mais tempo, então o número que vale é o do seu sistema, medido. E terceiro: esse modelo não tem conector pra bateria externa. Se você precisa de muito mais tempo, o caminho é um nobreak maior. E não esquece da recarga: até dez horas pra completar.
 
-### C13 · Como descobrir o consumo do seu sistema (6:42, 39.733 s, animacao)
+### C13 · Como descobrir o consumo do seu sistema (7:13, 39.733 s, animacao)
 
 **Enquadramento:** Animação 2D (guia, sem leitura): medidor de tomada; tomada → medidor → régua com gravador, switch e roteador; à noite com o infravermelho; ler o visor (sem valor); calculadora; folga até 300 W.
 
@@ -285,7 +310,7 @@ Narração: 6685 caracteres (~7.0 min de voz; créditos ElevenLabs estimados: 77
 
 ## Instalação e resumo
 
-### C14 · Onde instalar (7:21, 28.7 s, fotos-reais)
+### C14 · Onde instalar (7:53, 28.7 s, fotos-reais)
 
 **Enquadramento:** Lateral com as grades de ventilação em plano grande, depois macro da grade.
 
@@ -297,7 +322,7 @@ Narração: 6685 caracteres (~7.0 min de voz; créditos ElevenLabs estimados: 77
 
 > [conversando] Na hora de instalar: deixe o nobreak num lugar ventilado, com as grades das laterais livres. A ficha pede temperatura entre zero e quarenta graus e umidade sem condensação. Coloque perto do gravador, já que o cabo tem um metro. E ligue nele só o que importa pro sistema: gravador, fonte ou switch das câmeras e o roteador. Quando a luz voltar, ele religa sozinho, sem precisar de ninguém no local.
 
-### C15 · Resumo e chamada (7:50, 25.167 s, fotos-reais)
+### C15 · Resumo e chamada (8:21, 25.167 s, fotos-reais)
 
 **Enquadramento:** Frente em plano grande com push-in; resumo curto; chamada para comentar e cftvclube.com.br.
 
