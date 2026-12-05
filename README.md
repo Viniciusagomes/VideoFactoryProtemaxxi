@@ -77,6 +77,16 @@ Precisa de Google Chrome, Python com `pillow`, `numpy` e `imageio-ffmpeg` (`pip 
 | `37-camera-com-sirene` | Câmera com sirene e luz que espanta (cliente) | ~1 min |
 | `38-acabou-a-luz-ainda-grava` | Acabou a luz: a câmera ainda grava? Fotos reais do ATTIV 600 VA (cliente) | ~52 s |
 | `39-erro-roteador-fora-do-nobreak` | Erro de instalador #17: roteador fora do nobreak (instalador) | ~46 s |
+| `40-erro-sem-caixa-de-passagem` | Erro de instalador #18: emenda sem caixa de passagem (instalador) | ~40 s |
+| `41-camera-embacou-na-chuva` | Choveu e a câmera embaçou (cliente) | ~40 s |
+| `42-erro-gravador-no-armario` | Erro de instalador #19: gravador trancado no armário (instalador) | ~40 s |
+| `43-taparam-a-camera` | Taparam a câmera e eu nem soube (cliente) | ~40 s |
+| `44-erro-camera-filmando-o-vizinho` | Erro de instalador #20: câmera filmando o vizinho (instalador) | ~40 s |
+| `45-alerta-so-no-portao` | Alerta só quando alguém passa do portão (cliente) | ~40 s |
+| `46-cabo-passou-de-100-metros` | Cabo de rede passou de 100 metros (instalador) | ~40 s |
+| `47-escuro-so-o-primeiro-metro` | No escuro, só aparece o primeiro metro (cliente) | ~40 s |
+| `48-ler-a-placa-do-carro` | Dá pra ler a placa do carro? (instalador) | ~40 s |
+| `49-camera-2mp-ou-4mp` | Câmera de 2 MP ou de 4 MP: vale pagar mais? (cliente) | ~40 s |
 
 Todo vídeo termina com uma **chamada para interação**: o personagem faz uma pergunta e pede para comentar (cartão `comenta` no roteiro), e o cartão final mostra "Comenta aqui embaixo!" e o site **cftvclube.com.br**.
 

@@ -1,0 +1,178 @@
+{
+  "slug": "40-erro-sem-caixa-de-passagem",
+  "titulo": "Erro de instalador #18: emenda sem caixa de passagem",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #18",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Emenda de cabo com fita isolante solta na parede oxida, dá mau contato e fica à mão de qualquer um. Usar caixa de passagem vedada.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #18: puxaram o fio e a câmera apagou",
+    "legenda": "Bastou um puxão no fio pra câmera apagar 🔌\nO Marcão mostra o erro da emenda com fita isolante solta na parede e como fazer com caixa de passagem vedada, conector bem feito e cabo preso.\nVocê usa caixa de passagem em toda câmera? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #caixadepassagem #instalacao #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Puxaram o fio e a câmera apagou: use caixa de passagem #Shorts",
+    "tiktok": "Emenda com fita na parede? Um puxão e a câmera apaga 🔌 #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_m": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    },
+    "campo_a": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "seu-antonio-cliente": {
+          "x": 1200,
+          "pe": 1010,
+          "altura": 540
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "campo_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[bravo, voz rouca] Marcão! Um moleque puxou o fio na parede e a câmera apagou na hora!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "PUXARAM O FIO",
+            "E A CÂMERA APAGOU"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[sério] Deixa eu ver... Pois é, emenda com fita isolante, solta na parede.",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.0
+        }
+      ],
+      "id": "f02"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[explicando] Assim a emenda pega chuva, oxida e começa a falhar. E fica na mão de qualquer um.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Câmera 2 sem sinal",
+          "sub": "Mau contato na emenda",
+          "icone": "!",
+          "y": 330,
+          "de": 0.5
+        }
+      ],
+      "id": "f03"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[didático] O certo é colocar uma caixa de passagem vedada, com as conexões lá dentro.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "EMENDA CERTA",
+          "itens": [
+            [
+              "1",
+              "Caixa de passagem vedada",
+              "f04"
+            ],
+            [
+              "2",
+              "Conector bem feito",
+              "f05"
+            ],
+            [
+              "3",
+              "Cabo preso na parede",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ],
+      "id": "f04"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[didático] Conector bem feito, nada de fio torcido com fita.",
+      "id": "f05"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[didático] E o cabo preso na parede, sem ponta solta pra ninguém puxar.",
+      "id": "f06"
+    },
+    {
+      "cena": "campo_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[desconfiado, depois satisfeito] Agora sim, ficou com cara de serviço bem feito.",
+      "acao": "pulo",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Câmera 2 online",
+          "sub": "Conexão protegida",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ],
+      "id": "f07"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[curioso, animado] E você, usa caixa de passagem em toda câmera? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Usa caixa de passagem sempre?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "EMENDA SOLTA",
+      "APAGA A CÂMERA."
+    ],
+    "sub": "Caixa vedada • conector bem feito • cabo preso",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

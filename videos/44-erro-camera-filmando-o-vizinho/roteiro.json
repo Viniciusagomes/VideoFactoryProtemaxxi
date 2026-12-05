@@ -1,0 +1,168 @@
+{
+  "slug": "44-erro-camera-filmando-o-vizinho",
+  "titulo": "Erro de instalador #20: câmera filmando o vizinho",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #20",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Câmera apontada para o imóvel do vizinho gera conflito. Ajustar o ângulo para o próprio imóvel e usar máscara de privacidade no que sobrar.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #20: o vizinho veio reclamar da câmera",
+    "legenda": "O vizinho bateu na porta da Fernanda: a câmera estava filmando a janela dele 👀\nO Marcão mostra como corrigir: ângulo virado para o seu imóvel e máscara de privacidade no que sobrar da casa do vizinho.\nJá teve problema com câmera e vizinho? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #privacidade #vizinho #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "O vizinho veio reclamar da câmera: como resolver #Shorts",
+    "tiktok": "Sua câmera filma o vizinho? 👀 Dá pra resolver assim #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "casa_f": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        620,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "casa_fm": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[preocupada] Marcão, o vizinho bateu aqui reclamando. Disse que a câmera filma a janela dele!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "O VIZINHO VEIO",
+            "RECLAMAR DA CÂMERA"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "casa_fm",
+      "personagem": "marcao-instalador",
+      "texto": "[sério] E ele tem razão. Ficou apontada pra casa dele, e isso dá dor de cabeça.",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.4
+        }
+      ],
+      "id": "f02"
+    },
+    {
+      "cena": "casa_fm",
+      "personagem": "marcao-instalador",
+      "texto": "[explicando] Primeiro, eu viro a câmera pro seu portão e pro seu quintal. É isso que importa.",
+      "id": "f03"
+    },
+    {
+      "cena": "casa_fm",
+      "personagem": "marcao-instalador",
+      "texto": "[explicando] O que ainda aparecer da casa dele, eu cubro com a máscara de privacidade no gravador.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Máscara de privacidade",
+          "sub": "Área coberta na imagem",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ],
+      "id": "f04"
+    },
+    {
+      "cena": "casa_fm",
+      "personagem": "marcao-instalador",
+      "texto": "[didático] Fica uma área preta na imagem: ali não aparece nada, nem na gravação.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "CÂMERA SEM BRIGA",
+          "itens": [
+            [
+              "1",
+              "Ângulo no seu imóvel",
+              "f03"
+            ],
+            [
+              "2",
+              "Máscara de privacidade",
+              "f04"
+            ],
+            [
+              "3",
+              "Mostra pro vizinho",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f08"
+        }
+      ],
+      "id": "f05"
+    },
+    {
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[aliviada] Vou chamar ele pra ver como ficou.",
+      "id": "f06"
+    },
+    {
+      "cena": "casa_fm",
+      "personagem": "marcao-instalador",
+      "texto": "[animado] Isso! Mostra a imagem. Vizinho tranquilo, câmera no lugar certo.",
+      "acao": "pulo",
+      "id": "f07"
+    },
+    {
+      "cena": "casa_fm",
+      "personagem": "marcao-instalador",
+      "texto": "[curioso, animado] E você, já teve problema de câmera com vizinho? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já teve problema com vizinho?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CÂMERA NO SEU",
+      "IMÓVEL, NÃO NO DELE."
+    ],
+    "sub": "Ângulo certo • máscara de privacidade",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

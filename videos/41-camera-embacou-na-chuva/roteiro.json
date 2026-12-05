@@ -1,0 +1,226 @@
+{
+  "slug": "41-camera-embacou-na-chuva",
+  "titulo": "Choveu e a câmera embaçou",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Câmera externa precisa ser própria para área externa (com vedação, como IP66), conectores protegidos e, se der, embaixo de um beiral.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Choveu e a câmera embaçou: o que fazer?",
+    "legenda": "Depois da chuva, a câmera só mostrava névoa 🌧️\nO Rodrigo explica pra Fernanda: lá fora precisa de câmera própria pra área externa, com vedação, conexões protegidas e, se der, embaixo de um beiral.\nSua câmera já embaçou na chuva? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #areaexterna #chuva #seguranca #protemaxxi",
+    "titulo_youtube": "Choveu e a câmera embaçou? Veja o que fazer #Shorts",
+    "tiktok": "Choveu e a câmera virou névoa? 🌧️ Veja o porquê #cftv #seguranca #protemaxxi"
+  },
+  "cenas": {
+    "casa_f": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        620,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "loja_f": {
+      "cenario": "loja-interior",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "atores": {
+        "rodrigo-vendedor": {
+          "x": 790,
+          "pe": 1010,
+          "altura": 600
+        },
+        "fernanda-cliente": {
+          "x": 1075,
+          "pe": 1010,
+          "altura": 590
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[frustrada] Rodrigo, choveu ontem e a câmera do quintal só mostra névoa!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "CHOVEU E A CÂMERA",
+            "EMBAÇOU?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[tranquilo] Fernanda, deixa eu adivinhar: é uma câmera de dentro de casa, colocada lá fora?",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "id": "f02"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[sem graça] Era a que eu tinha sobrando...",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "id": "f03"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[explicando] Pois é. Câmera interna não tem vedação: a umidade entra e embaça a lente por dentro.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f06",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "INTERNA",
+            "cor": "azul_escuro",
+            "itens": [
+              [
+                "ok",
+                "Sala, loja, corredor"
+              ],
+              [
+                "x",
+                "Sem vedação pra chuva"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "EXTERNA",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Vedada contra água e pó"
+              ],
+              [
+                "ok",
+                "Aguenta sol e chuva"
+              ]
+            ]
+          }
+        }
+      ],
+      "id": "f04"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[didático] Pra área externa, procura câmera com vedação, tipo I P sessenta e seis, que aparece na ficha.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "legenda": "Pra área externa, procura câmera com vedação, tipo IP66, que aparece na ficha.",
+      "id": "f05"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[didático] Protege as conexões numa caixa vedada e, se der, instala embaixo de um beiral.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "LÁ FORA",
+          "itens": [
+            [
+              "1",
+              "Câmera para área externa",
+              "f05"
+            ],
+            [
+              "2",
+              "Conexões vedadas",
+              "f06"
+            ],
+            [
+              "3",
+              "Embaixo do beiral",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f08"
+        }
+      ],
+      "id": "f06"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[aliviada] Então vou trocar pela certa. Dessa vez, sem improviso!",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "id": "f07"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[animado, convidando] E a sua câmera, já embaçou na chuva? Comenta aqui embaixo!",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Sua câmera já embaçou?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "LÁ FORA, CÂMERA",
+      "DE ÁREA EXTERNA."
+    ],
+    "sub": "Vedação na ficha • conexões protegidas • beiral",
+    "cta": "Manda pra quem tem câmera no quintal"
+  }
+}

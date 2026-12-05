@@ -1,0 +1,173 @@
+{
+  "slug": "46-cabo-passou-de-100-metros",
+  "titulo": "Cabo de rede passou de 100 metros",
+  "publico": "instalador",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Cabo de rede tem limite de 100 m por trecho. Passou disso, a câmera cai ou reinicia. Usar switch no caminho, extensor PoE ou fibra.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "A câmera do fundo do galpão some e volta",
+    "legenda": "A câmera do fundo do galpão sumia e voltava o dia todo 📶\nO Caio explica: cabo de rede tem limite de 100 metros por trecho. Passou disso, coloca um switch no caminho, um extensor PoE ou, se for longe mesmo, fibra.\nQual foi o cabo mais longo que você já passou? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #cabodered #poe #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Câmera some e volta? O cabo passou de 100 metros #Shorts",
+    "tiktok": "Câmera do fundo some e volta? Mede o cabo 📶 #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_m": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[confuso] Caio, a câmera do fundo do galpão some e volta o dia inteiro. Já troquei até a câmera!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "A CÂMERA SOME",
+            "E VOLTA?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso] Marcão, quanto de cabo tem até ela?",
+      "id": "f02"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[pensando] Uns cento e trinta metros, mais ou menos.",
+      "legenda": "Uns 130 metros, mais ou menos.",
+      "id": "f03"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[sério] Achei. Cabo de rede tem limite de cem metros por trecho. Passou disso, o sinal e o PoE não chegam firmes.",
+      "legenda": "Achei. Cabo de rede tem limite de 100 metros por trecho. Passou disso, o sinal e o PoE não chegam firmes.",
+      "cartoes": [
+        {
+          "tipo": "numero",
+          "valor": "100 m",
+          "sub": "limite por trecho de cabo de rede",
+          "cor": "vermelho",
+          "y": 380,
+          "de": 1.0
+        }
+      ],
+      "id": "f04"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Pra ir mais longe: coloca um switch no meio do caminho, ou usa um extensor PoE.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "PASSOU DE 100 m",
+          "itens": [
+            [
+              "1",
+              "Switch no caminho",
+              "f05"
+            ],
+            [
+              "2",
+              "Extensor PoE",
+              "f05"
+            ],
+            [
+              "3",
+              "Muito longe: fibra",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f08"
+        }
+      ],
+      "id": "f05"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] E se for longe mesmo, aí o caminho é fibra óptica.",
+      "id": "f06"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[aliviado] Switch no meio, então. Dessa vez ela não some mais!",
+      "acao": "pulo",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Câmera Galpão online",
+          "sub": "Sinal estável",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ],
+      "id": "f07"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso, animado] Qual foi o cabo mais longo que você já passou? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Qual o cabo mais longo?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CABO DE REDE:",
+      "ATÉ 100 METROS."
+    ],
+    "sub": "Switch no caminho • extensor PoE • fibra",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}
