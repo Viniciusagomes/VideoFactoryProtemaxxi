@@ -1,6 +1,6 @@
 # Acabou a luz: suas câmeras continuam gravando?
 
-_Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura_ · v5 · 8:15 · 16:9 · voz: vinicius-apresentador
+_Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura_ · v6 · 8:15 · 16:9 · voz: vinicius-apresentador
 
 **Status:** v3 final para postagem: narração com a voz clonada do Vinícius; C04 adaptado do take de apagão (simulação); C13 guia visual sem leitura
 
@@ -16,6 +16,7 @@ Referência: Carrossel 'Vai viajar?' (CriaFactory GPT/Em revisão/Vai viajar - C
 - Sem divisórias, sem cards de apresentação, sem imagens miúdas.
 - Cenas explicativas em animação 2D própria (ferramentas/longo_anim.py): diagramas em traço branco e verde sobre o fundo verde-petróleo, sincronizados com a fala. Fotos reais e o take do ChatGPT entram como complemento.
 - v5 (05/12): padrão 2D dos Shorts (ferramentas/longo2d.py): cenário 2D, Vinícius em 2D apresentando, ATTIV recortado sem o fundo da loja; fotos por dentro numa moldura FOTO REAL; sem o take do ChatGPT.
+- v6 (05/12): fotos do ATTIV sem fundo enviadas pelo Vinícius (recortes/v2); closes internos em moldura FOTO REAL.
 
 ## Regras
 

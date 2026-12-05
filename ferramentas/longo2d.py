@@ -6,7 +6,7 @@ Usa o mesmo roteiro.json e a mesma narração do longo.py (as durações não mu
   - fotos por dentro   -> a foto real numa moldura (FOTO REAL), sobre o cenário
   - animações          -> os diagramas do longo_anim.py sobre o cenário escuro do suporte técnico
   - textos da tela     -> cartão branco com sobretítulo verde (padrão dos Shorts)
-Recortes do produto: produtos/<produto>/recortes/<foto>.png (fundo removido).
+Recortes do produto: produtos/<produto>/recortes/v2/*.png (fotos sem fundo enviadas pelo Vinícius).
 
 Uso:
     python ferramentas/longo2d.py <slug> --quadros 5,30
@@ -35,13 +35,28 @@ BALCAO_Y = 806          # topo do balcão do cenário loja-painel (unidades 1920
 PRODUTO_X = 1060
 VINI = {"x": 1560, "pe": 1068, "altura": 760}
 
-# foto do roteiro -> (recorte, espelhar)
-RECORTE = {"06-frente.jpeg": ("06-frente", False), "05-frente-diagonal.jpeg": ("05-frente-diagonal", False),
-           "07-frente-diagonal-2.jpeg": ("05-frente-diagonal", True)}
-for _n in ("01-traseira-tomadas", "02-traseira-tomadas-etiqueta", "03-traseira-diagonal", "04-traseira-topo-etiqueta"):
-    RECORTE[_n + ".jpeg"] = ("02-traseira-tomadas-etiqueta", False)
+# foto do roteiro -> recorte sem fundo (produtos/<produto>/recortes/v2, enviados pelo Vinícius em 05/12)
+VISTA = {"06-frente.jpeg": "06-frente", "05-frente-diagonal.jpeg": "07-frente-diagonal",
+         "07-frente-diagonal-2.jpeg": "04-frente-diagonal-dir", "01-traseira-tomadas.jpeg": "08-traseira",
+         "02-traseira-tomadas-etiqueta.jpeg": "08-traseira", "03-traseira-diagonal.jpeg": "05-traseira-diagonal",
+         "04-traseira-topo-etiqueta.jpeg": "08-traseira", "15-aberto-geral.jpeg": "11-aberto-cabo",
+         "16-aberto-de-cima.jpeg": "10-aberto-cabo-a", "17-aberto-de-cima-2.jpeg": "10-aberto-cabo-a",
+         "18-aberto-placa-e-bateria.jpeg": "12-aberto-diagonal"}
 for _n in ("08-lateral-1", "09-lateral-2", "10-lateral-3", "11-lateral-4", "12-lateral-5", "13-lateral-traseira", "14-lateral-frente"):
-    RECORTE[_n + ".jpeg"] = ("05-frente-diagonal", False)
+    VISTA[_n + ".jpeg"] = "03-lateral"
+# closes por dentro (foto real em moldura): pela foto ou pela palavra do plano
+CLOSE_FOTO = {"19-aberto-placa-close.jpeg": "15-close-placa", "20-aberto-bateria-conectores.jpeg": "14-close-bateria",
+              "21-aberto-transformador.jpeg": "17-close-transformador", "22-aberto-fiacao-close.jpeg": "16-close-fiacao"}
+PALAVRA_CLOSE = [("bateria", "14-close-bateria"), ("transformador", "17-close-transformador"), ("placa", "15-close-placa"),
+                 ("tomadas", "16-close-fiacao"), ("ligaç", "16-close-fiacao"), ("fiaç", "16-close-fiacao")]
+# ponto do recorte (fração da largura e da altura) que fica no centro do close, pela palavra do plano
+FOCO = [("etiqueta", (0.42, 0.62)), ("tomadas", (0.8, 0.74)), ("logo", (0.55, 0.52)), ("cabo", (0.5, 0.9)),
+        ("base", (0.5, 0.9)), ("grade", (0.5, 0.5))]
+
+
+def _por_palavra(texto: str, tabela, padrao):
+    t = texto.lower()
+    return next((v for k, v in tabela if k in t), padrao)
 
 
 class Projeto2D(longo.Projeto):
@@ -66,18 +81,10 @@ class Projeto2D(longo.Projeto):
             self._cache[k] = im.convert("RGBA")
         return self._cache[k]
 
-    def recorte(self, nome: str, espelho: bool) -> tuple[Image.Image, tuple[int, int]]:
-        """Recorte do produto e o deslocamento dele dentro da foto original (para mapear o 'foco' dos planos)."""
-        k = ("rec", nome, espelho)
+    def recorte(self, nome: str) -> Image.Image:
+        k = ("rec", nome)
         if k not in self._cache:
-            rec = Image.open(self.recortes / f"{nome}.png").convert("RGBA")
-            import cv2
-            orig = cv2.imread(str(self.fotos / f"{nome}.jpeg"))
-            tpl = cv2.cvtColor(np.asarray(rec.convert("RGB")), cv2.COLOR_RGB2BGR)
-            _, _, _, (ox, oy) = cv2.minMaxLoc(cv2.matchTemplate(orig, tpl, cv2.TM_CCOEFF_NORMED))
-            if espelho:
-                rec = rec.transpose(Image.FLIP_LEFT_RIGHT)
-            self._cache[k] = (rec, (ox, oy))
+            self._cache[k] = Image.open(self.recortes / "v2" / f"{nome}.png").convert("RGBA")
         return self._cache[k]
 
     def envelope(self, c: dict) -> np.ndarray | None:
@@ -105,63 +112,57 @@ class Projeto2D(longo.Projeto):
         im.alpha_composite(img, (round(x - img.width / 2), round(topo)))
 
     # ------------------------------------------------------------ cenas
-    def produto(self, im: Image.Image, pl: dict, p: float):
+    def produto(self, im: Image.Image, pl: dict, p: float, close: bool):
         """Produto recortado: no balcão (plano aberto) ou em close (zoom alto), com sombra."""
-        nome, esp = RECORTE[pl["foto"]]
-        rec, (ox, oy) = self.recorte(nome, esp)
+        rec = self.recorte(VISTA[pl["foto"]])
         z = lerp(pl["zoom"][0], pl["zoom"][1], suave(p))
-        close = pl["zoom"][0] >= 1.95
         if not close:
-            esc = 0.78 * H * z / 1280
+            esc = min(0.36 * H * z / rec.height, 780 / rec.width)
             r = rec.resize((round(rec.width * esc), round(rec.height * esc)), Image.LANCZOS)
             x0, y0 = PRODUTO_X - r.width / 2, BALCAO_Y + 6 - r.height
         else:
-            esc = H * z / 1280
+            esc = 0.47 * H * z / rec.height
             r = rec.resize((round(rec.width * esc), round(rec.height * esc)), Image.LANCZOS)
-            fx, fy = pl.get("foco", [360, 700])
-            if esp:
-                fx = 720 - fx
-            fx, fy = (fx - ox) * esc, (fy - oy) * esc
+            fx, fy = _por_palavra(pl.get("quadro", ""), FOCO, (0.5, 0.5))
             a0, a1 = pl["alvo"]
             ax, ay = lerp(a0[0], a1[0], suave(p)) - 230, lerp(a0[1], a1[1], suave(p))
-            x0, y0 = ax - fx, ay - fy
-        # sombra no balcão / no chão do close
+            x0, y0 = ax - fx * r.width, ay - fy * r.height
         som = Image.new("RGBA", (r.width + 160, 120), (0, 0, 0, 0))
         ImageDraw.Draw(som).ellipse([40, 30, som.width - 40, 90], fill=(0, 0, 0, 120))
         som = som.filter(ImageFilter.GaussianBlur(18))
         im.alpha_composite(som, (round(x0 - 80), round(y0 + r.height - 60)))
         _colar(im, r, round(x0), round(y0))
-        return close
 
-    def moldura(self, im: Image.Image, pl: dict, p: float):
-        """Foto real por dentro do aparelho, numa moldura branca (sem fingir que é desenho)."""
-        foto = self.foto(pl["foto"])
-        z = lerp(pl["zoom"][0], pl["zoom"][1], suave(p))
-        cw, ch = 980, 760
-        esc = ch * z / foto.height * 1.15
-        fx, fy = pl.get("foco", [foto.width / 2, foto.height / 2])
-        bw, bh = cw / esc, ch / esc
-        bx = min(max(fx - bw / 2, 0), max(foto.width - bw, 0))
-        by = min(max(fy - bh / 2 + (0.5 - p) * 30 / esc, 0), max(foto.height - bh, 0))
-        bw, bh = min(bw, foto.width), min(bh, foto.height)
-        crop = foto.resize((cw, ch), Image.BICUBIC, box=(bx, by, bx + bw, by + bh)).convert("RGBA")
+    def moldura(self, im: Image.Image, nome: str, p: float):
+        """Close real por dentro do aparelho (foto sem fundo), numa moldura branca com o aviso FOTO REAL."""
+        foto = self.recorte(nome)
+        fw, fh = foto.size
+        esc = min(1000 / fw, 800 / fh)
+        cw, ch = round(fw * esc), round(fh * esc)
+        z = 1.0 + 0.08 * suave(p)
+        bw, bh = fw / z, fh / z
+        bx, by = (fw - bw) / 2, (fh - bh) / 2 + (fh - bh) * 0.3 * (p - 0.5)
+        crop = foto.resize((cw, ch), Image.BICUBIC, box=(bx, by, bx + bw, by + bh))
+        fundo = Image.new("RGBA", (cw, ch), (24, 30, 32, 255))
+        fundo.alpha_composite(crop)
         mask = Image.new("L", (cw, ch), 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, cw - 1, ch - 1], 26, fill=255)
         quadro = Image.new("RGBA", (cw + 28, ch + 28), (0, 0, 0, 0))
         ImageDraw.Draw(quadro).rounded_rectangle([0, 0, cw + 27, ch + 27], 36, fill=(255, 255, 255, 255))
-        quadro.paste(crop, (14, 14), mask)
+        quadro.paste(fundo, (14, 14), mask)
         som = Image.new("RGBA", (quadro.width + 80, quadro.height + 80), (0, 0, 0, 0))
         ImageDraw.Draw(som).rounded_rectangle([40, 50, quadro.width + 40, quadro.height + 60], 40, fill=(0, 0, 0, 110))
         som = som.filter(ImageFilter.GaussianBlur(20))
-        x, y = 870, 170
+        x, y = 1860 - quadro.width, max((H - quadro.height) // 2 + 40, 150)
         im.alpha_composite(som, (x - 40, y - 40))
         im.alpha_composite(quadro, (x, y))
         d = ImageDraw.Draw(im)
         f = bahn(26, "SemiBold")
         txt = "FOTO REAL · ABERTO DESLIGADO DA TOMADA"
         w = f.getlength(txt) + 40
-        d.rounded_rectangle([x + 24, y + ch - 36, x + 24 + w, y + ch + 8], 22, fill=PETROLEO + (235,))
-        d.text((x + 44, y + ch - 30), txt, font=f, fill=VERDE)
+        lx = min(x, 1860 - w)
+        d.rounded_rectangle([lx, y - 62, lx + w, y - 16], 23, fill=PETROLEO + (240,))
+        d.text((lx + 20, y - 55), txt, font=f, fill=VERDE)
 
     def fundo_anim(self, c: dict) -> Image.Image:
         k = ("fundo_anim2d",)
@@ -222,16 +223,20 @@ class Projeto2D(longo.Projeto):
             return im.convert("RGB")
         fotos = [p for p in c.get("planos", []) if "foto" in p]
         pl, p = self.plano_em({"planos": fotos}, t) if fotos else (None, 0)
-        if pl and pl["foto"] in RECORTE:
-            close = pl["zoom"][0] >= 1.95
+        close = bool(pl) and pl["zoom"][0] >= 1.95
+        dentro = bool(pl) and pl["foto"][:2].isdigit() and int(pl["foto"][:2]) >= 15
+        if pl and (pl["foto"] in CLOSE_FOTO or (dentro and close)):
+            im = self.cenario("loja-painel", escuro=0.25, desfoque=8).copy()
+            nome = CLOSE_FOTO.get(pl["foto"]) or _por_palavra(pl.get("quadro", ""), PALAVRA_CLOSE, "15-close-placa")
+            self.moldura(im, nome, p)
+        elif pl and pl["foto"] in VISTA:
             im = self.cenario("loja-painel", escuro=0.35 if close else 0.0, desfoque=10 if close else 0).copy()
-            self.produto(im, pl, p)
+            self.produto(im, pl, p, close)
             if not close:
                 self.vinicius(im, c, t)
         else:
-            im = self.cenario("loja-painel", escuro=0.25, desfoque=8).copy()
-            if pl:
-                self.moldura(im, pl, p)
+            im = self.cenario("loja-painel").copy()
+            self.vinicius(im, c, t)
         self.marca(im)
         for it in c.get("tela", []):
             self.cartao(im, it, t)
