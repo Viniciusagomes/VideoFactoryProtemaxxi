@@ -1,7 +1,7 @@
 {
   "slug": "longo-01-acabou-a-luz",
   "formato": "longo-16x9",
-  "versao": 4,
+  "versao": 5,
   "titulo": "Acabou a luz: suas câmeras continuam gravando?",
   "subtitulo": "Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura",
   "produto": "nobreak-intelbras-attiv-600va",
@@ -14,7 +14,8 @@
       "Verde da marca #00D884 sobre fundo verde-petróleo escuro; logo CFTV Clube no canto.",
       "Texto curto sobre a cena: sobretítulo verde, título branco + verde, uma linha de apoio.",
       "Sem divisórias, sem cards de apresentação, sem imagens miúdas.",
-      "Cenas explicativas em animação 2D própria (ferramentas/longo_anim.py): diagramas em traço branco e verde sobre o fundo verde-petróleo, sincronizados com a fala. Fotos reais e o take do ChatGPT entram como complemento."
+      "Cenas explicativas em animação 2D própria (ferramentas/longo_anim.py): diagramas em traço branco e verde sobre o fundo verde-petróleo, sincronizados com a fala. Fotos reais e o take do ChatGPT entram como complemento.",
+      "v5 (05/12): padrão 2D dos Shorts (ferramentas/longo2d.py): cenário 2D, Vinícius em 2D apresentando, ATTIV recortado sem o fundo da loja; fotos por dentro numa moldura FOTO REAL; sem o take do ChatGPT."
     ]
   },
   "regras": [
@@ -237,11 +238,10 @@
     },
     {
       "id": "C04",
-      "categoria": "chatgpt",
-      "selo": "SIMULAÇÃO",
+      "categoria": "animacao",
       "dur": 24.167,
       "titulo": "Casa à noite: gravador e roteador apagam",
-      "status": "take do ChatGPT (complemento) até \"Para a fonte\"; depois animação 2D própria",
+      "status": "animação 2D própria (v5: sem o take do ChatGPT)",
       "enquadramento": "Abre no take de apagão (monitor e gravador; o LED do gravador apaga com a fala). Corte seco para a animação: câmera, gravador, fonte/switch e roteador apagam um a um, e o resultado: sem gravação e sem acesso remoto.",
       "planos": [
         {
@@ -255,24 +255,14 @@
       ],
       "tela": [
         {
-          "de": 7.33,
-          "ate": "Para a fonte",
-          "kicker": "SEM ENERGIA",
-          "titulo": [
-            "Para tudo."
-          ],
-          "pos": "esq",
-          "sub": "Gravador, câmeras e internet"
-        },
-        {
-          "pos": "topo",
-          "de": "Para a fonte",
+          "de": 0.4,
           "ate": 24.167,
           "kicker": "O QUE APAGA",
           "titulo": [
             "Não é só",
             "a câmera."
-          ]
+          ],
+          "pos": "topo"
         }
       ],
       "narracao": [
@@ -318,14 +308,16 @@
       "entrada": 1.8,
       "anim": {
         "tipo": "sistema_apaga",
-        "de": "Para a fonte",
+        "de": 0,
         "fundo": "06-frente.jpeg",
         "marcas": {
           "fonte": "Para a fonte",
           "roteador": "E para o roteador",
           "resultado": "Resultado",
           "sem_grav": "sem gravação",
-          "sem_acesso": "sem acesso remoto"
+          "sem_acesso": "sem acesso remoto",
+          "camera": "Não é só a câmera",
+          "gravador": "Para o gravador"
         }
       }
     },

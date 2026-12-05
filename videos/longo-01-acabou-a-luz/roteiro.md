@@ -1,6 +1,6 @@
 # Acabou a luz: suas câmeras continuam gravando?
 
-_Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura_ · v4 · 8:15 · 16:9 · voz: vinicius-apresentador
+_Nobreak Intelbras ATTIV 600 VA BI: por fora, por dentro e quanto tempo segura_ · v5 · 8:15 · 16:9 · voz: vinicius-apresentador
 
 **Status:** v3 final para postagem: narração com a voz clonada do Vinícius; C04 adaptado do take de apagão (simulação); C13 guia visual sem leitura
 
@@ -15,6 +15,7 @@ Referência: Carrossel 'Vai viajar?' (CriaFactory GPT/Em revisão/Vai viajar - C
 - Texto curto sobre a cena: sobretítulo verde, título branco + verde, uma linha de apoio.
 - Sem divisórias, sem cards de apresentação, sem imagens miúdas.
 - Cenas explicativas em animação 2D própria (ferramentas/longo_anim.py): diagramas em traço branco e verde sobre o fundo verde-petróleo, sincronizados com a fala. Fotos reais e o take do ChatGPT entram como complemento.
+- v5 (05/12): padrão 2D dos Shorts (ferramentas/longo2d.py): cenário 2D, Vinícius em 2D apresentando, ATTIV recortado sem o fundo da loja; fotos por dentro numa moldura FOTO REAL; sem o take do ChatGPT.
 
 ## Regras
 
@@ -62,7 +63,7 @@ Referência: Carrossel 'Vai viajar?' (CriaFactory GPT/Em revisão/Vai viajar - C
 | C01 | 0:00 | 10.467 s | animacao | Apagão sem nobreak | pronto (animação 2D própria; substitui o take do ChatGPT na abertura) | ~6 s |
 | C02 | 0:10 | 21.467 s | fotos-reais | Produto em destaque: a pergunta | pronto | ~19 s |
 | C03 | 0:31 | 20.0 s | fotos-reais | A estimativa da calculadora | pronto | ~19 s |
-| C04 | 0:51 | 24.167 s | chatgpt | Casa à noite: gravador e roteador apagam | take do ChatGPT (complemento) até "Para a fonte"; depois animação 2D própria | ~18 s |
+| C04 | 0:51 | 24.167 s | animacao | Casa à noite: gravador e roteador apagam | animação 2D própria (v5: sem o take do ChatGPT) | ~18 s |
 | C05 | 1:16 | 30.467 s | animacao | A corrente do sistema |  | ~26 s |
 | C06 | 1:46 | 40.667 s | fotos-reais | Por fora: frente e diagonais | pronto | ~38 s |
 | C07 | 2:27 | 37.533 s | fotos-reais | Por trás: tomadas, cabo e etiqueta | pronto | ~34 s |
@@ -113,15 +114,14 @@ Narração: 6685 caracteres (~7.0 min de voz; créditos ElevenLabs estimados: 77
 
 ## O que apaga quando falta luz
 
-### C04 · Casa à noite: gravador e roteador apagam (0:51, 24.167 s, chatgpt)
+### C04 · Casa à noite: gravador e roteador apagam (0:51, 24.167 s, animacao)
 
 **Enquadramento:** Abre no take de apagão (monitor e gravador; o LED do gravador apaga com a fala). Corte seco para a animação: câmera, gravador, fonte/switch e roteador apagam um a um, e o resultado: sem gravação e sem acesso remoto.
 
 - 6.23 s: Monitor com as 4 câmeras e o gravador ligados (take mais lento).
 - 17.937 s: Close no gravador: o LED apaga quando a energia cai; último quadro segurado.
 
-- Tela 7.33–10.65 s: SEM ENERGIA · Para tudo. · Gravador, câmeras e internet
-- Tela 10.6–24.17 s: O QUE APAGA · Não é só / a câmera.
+- Tela 0.4–24.17 s: O QUE APAGA · Não é só / a câmera.
 
 > [explicando] Mas primeiro: o que exatamente apaga quando falta luz? Não é só a câmera. Para o gravador, que guarda as imagens. Para a fonte ou o switch, que alimenta as câmeras. E para o roteador, que leva a imagem até o seu celular. Resultado: você fica sem gravação e sem acesso remoto, ao mesmo tempo.
 
