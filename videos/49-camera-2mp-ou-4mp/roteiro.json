@@ -1,0 +1,193 @@
+{
+  "slug": "49-camera-2mp-ou-4mp",
+  "titulo": "Câmera de 2 MP ou de 4 MP: vale pagar mais?",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Mais resolução dá mais detalhe para ampliar, mas ocupa mais HD e o gravador precisa suportar. Para área pequena e perto, 2 MP costuma resolver.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Câmera de 2 MP ou de 4 MP: vale pagar mais?",
+    "legenda": "Por que uma câmera custa quase o dobro da outra? 🤔\nO Rodrigo explica pra Fernanda: 4 MP mostra mais detalhe quando você amplia, mas ocupa mais HD e o gravador precisa aceitar. Pra área pequena e perto, 2 MP costuma resolver.\nVocê prefere 2 ou 4 MP? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #resolucao #4mp #seguranca #protemaxxi",
+    "titulo_youtube": "Câmera de 2 MP ou 4 MP: vale pagar mais? #Shorts",
+    "tiktok": "2 MP ou 4 MP: qual vale mais a pena? 🤔 #cftv #seguranca #protemaxxi"
+  },
+  "cenas": {
+    "loja_f": {
+      "cenario": "loja-interior",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "atores": {
+        "rodrigo-vendedor": {
+          "x": 790,
+          "pe": 1010,
+          "altura": 600
+        },
+        "fernanda-cliente": {
+          "x": 1075,
+          "pe": 1010,
+          "altura": 590
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[curiosa] Rodrigo, por que essa câmera custa quase o dobro daquela?",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "POR QUE CUSTA",
+            "QUASE O DOBRO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[explicando] Essa é de quatro megapixels, a outra de dois. A de quatro tem mais detalhe na imagem.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "legenda": "Essa é de 4 megapixels, a outra de 2. A de 4 tem mais detalhe na imagem.",
+      "id": "f02"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[didático] Faz diferença quando você precisa ampliar: um rosto ou uma coisa mais longe.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f06",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "2 MP",
+            "cor": "azul_escuro",
+            "itens": [
+              [
+                "ok",
+                "Área pequena e perto"
+              ],
+              [
+                "ok",
+                "Ocupa menos HD"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "4 MP",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Mais detalhe ao ampliar"
+              ],
+              [
+                "x",
+                "Mais HD e gravador que aceite"
+              ]
+            ]
+          }
+        }
+      ],
+      "id": "f03"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[explicando] Mas ela ocupa mais espaço no HD, e o gravador precisa aceitar essa resolução.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "id": "f04"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[pensando] E na minha sala, que é pequena?",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "id": "f05"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[tranquilo] Na sala, a de dois resolve. Na frente da casa, onde você quer ver mais longe, vale a de quatro.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "legenda": "Na sala, a de 2 resolve. Na frente da casa, onde você quer ver mais longe, vale a de 4.",
+      "id": "f06"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[satisfeita] Então uma de cada. Gostei!",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "id": "f07"
+    },
+    {
+      "cena": "loja_f",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[animado, convidando] E você, prefere dois ou quatro megapixels? Comenta aqui embaixo!",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "legenda": "E você, prefere 2 ou 4 MP? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Você prefere 2 ou 4 MP?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "MAIS MEGAPIXEL",
+      "ONDE PRECISA."
+    ],
+    "sub": "2 MP: perto • 4 MP: ampliar e ver longe",
+    "cta": "Manda pra quem vai comprar câmera"
+  }
+}

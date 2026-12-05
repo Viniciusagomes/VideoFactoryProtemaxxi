@@ -1,0 +1,215 @@
+{
+  "slug": "47-escuro-so-o-primeiro-metro",
+  "titulo": "No escuro, só aparece o primeiro metro",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "O infravermelho tem alcance limitado (informado na ficha de cada câmera). Escolher pelo tamanho da área, posicionar perto, ou usar luz/câmera colorida.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "De noite, o quintal vira um breu",
+    "legenda": "De noite, a câmera do Seu Antônio só mostrava o primeiro metro do quintal 🌙\nO Rodrigo explica: cada câmera tem um alcance de infravermelho, que vem na ficha. Escolhe pelo tamanho da área, posiciona mais perto ou usa luz e câmera colorida.\nSua câmera enxerga longe à noite? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #visaonoturna #infravermelho #seguranca #protemaxxi",
+    "titulo_youtube": "De noite o quintal vira um breu na câmera? #Shorts",
+    "tiktok": "De noite a câmera só vê o primeiro metro? 🌙 #cftv #seguranca #protemaxxi"
+  },
+  "cenas": {
+    "loja_a": {
+      "cenario": "loja-interior",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "atores": {
+        "rodrigo-vendedor": {
+          "x": 790,
+          "pe": 1010,
+          "altura": 600
+        },
+        "seu-antonio-cliente": {
+          "x": 1075,
+          "pe": 1010,
+          "altura": 580
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "loja_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[reclamando, voz rouca] Rodrigo, de noite a câmera só mostra o primeiro metro. O resto do quintal é um breu!",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "DE NOITE, SÓ",
+            "O PRIMEIRO METRO?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[tranquilo] Seu Antônio, qual o tamanho do quintal?",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "id": "f02"
+    },
+    {
+      "cena": "loja_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[orgulhoso] Grande! Vai até o muro dos fundos.",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "id": "f03"
+    },
+    {
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[explicando] Então é isso: cada câmera tem um alcance de infravermelho, que vem na ficha. Depois dele, fica escuro.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f06",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "ÁREA PEQUENA",
+            "cor": "azul_escuro",
+            "itens": [
+              [
+                "ok",
+                "Alcance menor resolve"
+              ],
+              [
+                "ok",
+                "Câmera perto da área"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "ÁREA GRANDE",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Alcance maior na ficha"
+              ],
+              [
+                "ok",
+                "Ou mais de uma câmera"
+              ]
+            ]
+          }
+        }
+      ],
+      "id": "f04"
+    },
+    {
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[didático] Escolhe a câmera pelo tamanho da área, ou coloca outra câmera mais perto do fundo.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "id": "f05"
+    },
+    {
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[didático] E se o quintal tiver uma luz acesa, uma câmera colorida pode mostrar ainda mais.",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "ENXERGAR NO ESCURO",
+          "itens": [
+            [
+              "1",
+              "Alcance certo na ficha",
+              "f04"
+            ],
+            [
+              "2",
+              "Câmera mais perto",
+              "f05"
+            ],
+            [
+              "3",
+              "Luz + câmera colorida",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f08"
+        }
+      ],
+      "id": "f06"
+    },
+    {
+      "cena": "loja_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[decidido] Então quero uma que chegue até o muro!",
+      "camera": [
+        1075,
+        640,
+        1.3
+      ],
+      "acao": "pulo",
+      "id": "f07"
+    },
+    {
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[animado, convidando] E a sua câmera, enxerga longe à noite? Comenta aqui embaixo!",
+      "camera": [
+        790,
+        640,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Enxerga longe à noite?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CADA CÂMERA TEM",
+      "UM ALCANCE."
+    ],
+    "sub": "Veja o alcance na ficha • câmera perto • luz",
+    "cta": "Manda pra quem tem quintal grande"
+  }
+}

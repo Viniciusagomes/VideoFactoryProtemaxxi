@@ -1,0 +1,166 @@
+{
+  "slug": "42-erro-gravador-no-armario",
+  "titulo": "Erro de instalador #19: gravador trancado no armário",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #19",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Gravador fechado em armário sem ventilação esquenta, trava e reinicia. Deixar em local arejado, com espaço nas saídas de ar, longe de sol e umidade.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #19: o gravador reinicia toda tarde",
+    "legenda": "Todo dia, no fim da tarde, o gravador reiniciava sozinho 🔥\nO Marcão achou o motivo: gravador trancado num armário sem ventilação. Ele esquenta, trava e o HD sofre. O lugar certo é arejado, com as saídas de ar livres.\nVocê já achou gravador escondido no armário? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #gravador #dvr #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "O gravador reinicia toda tarde? Olha onde ele estava #Shorts",
+    "tiktok": "Gravador reiniciando sozinho? Olha onde ele estava 🔥 #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "casa_a": {
+      "cenario": "casa-antonio",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "seu-antonio-cliente": {
+          "x": 1200,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "casa_am": {
+      "cenario": "casa-antonio",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1200,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[intrigado, voz rouca] Todo dia, lá pelas três da tarde, esse gravador reinicia sozinho!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "O GRAVADOR REINICIA",
+            "TODA TARDE?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "casa_am",
+      "personagem": "marcao-instalador",
+      "texto": "[curioso] Seu Antônio, onde é que ele está?",
+      "id": "f02"
+    },
+    {
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[orgulhoso] Escondidinho, trancado no armário. Ninguém acha!",
+      "id": "f03"
+    },
+    {
+      "cena": "casa_am",
+      "personagem": "marcao-instalador",
+      "texto": "[sério] Ninguém acha... e nem o ar. Fechado assim, o gravador esquenta, trava e reinicia.",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 1.2
+        },
+        {
+          "tipo": "notificacao",
+          "titulo": "Gravador reiniciado",
+          "sub": "Temperatura alta",
+          "icone": "!",
+          "y": 330,
+          "de": 2.0
+        }
+      ],
+      "id": "f04"
+    },
+    {
+      "cena": "casa_am",
+      "personagem": "marcao-instalador",
+      "texto": "[explicando] E o calor também castiga o HD, que é onde ficam as gravações.",
+      "id": "f05"
+    },
+    {
+      "cena": "casa_am",
+      "personagem": "marcao-instalador",
+      "texto": "[didático] O lugar certo é arejado, com as saídas de ar livres, longe do sol e da umidade.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "LUGAR DO GRAVADOR",
+          "itens": [
+            [
+              "1",
+              "Lugar arejado",
+              "f06"
+            ],
+            [
+              "2",
+              "Saídas de ar livres",
+              "f06"
+            ],
+            [
+              "3",
+              "Longe de sol e umidade",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f08"
+        }
+      ],
+      "id": "f06"
+    },
+    {
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[convencido] Tá bom, tá bom. Vou deixar ele respirar.",
+      "acao": "pulo",
+      "id": "f07"
+    },
+    {
+      "cena": "casa_am",
+      "personagem": "marcao-instalador",
+      "texto": "[curioso, animado] E você, já achou gravador trancado no armário? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já achou gravador no armário?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "GRAVADOR TAMBÉM",
+      "PRECISA RESPIRAR."
+    ],
+    "sub": "Lugar arejado • saídas de ar livres • longe do sol",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

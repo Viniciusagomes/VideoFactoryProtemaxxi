@@ -1,0 +1,161 @@
+{
+  "slug": "45-alerta-so-no-portao",
+  "titulo": "Alerta só quando alguém passa do portão",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Linha virtual (cruzamento de linha) e área de detecção para receber alerta só de quem entra, combinadas com detecção de pessoa.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Alerta só quando alguém passa do portão",
+    "legenda": "O celular da Fernanda apitava pra todo mundo que passava na calçada 📲\nO Caio mostra a linha virtual: você desenha uma linha no portão e só recebe alerta quando alguém cruza ela. Com detecção de pessoa, fica ainda melhor.\nVocê usa linha virtual nas suas câmeras? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #alerta #linhavirtual #seguranca #protemaxxi",
+    "titulo_youtube": "Alerta só de quem passa do portão: linha virtual #Shorts",
+    "tiktok": "Alerta de quem passa na calçada? Usa a linha virtual 📲 #cftv #seguranca #protemaxxi"
+  },
+  "cenas": {
+    "casa_f": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        620,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[cansada] Caio, eu só quero saber quando alguém entra. Não de quem passa na calçada!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "ALERTA DE QUEM",
+            "PASSA NA CALÇADA?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[animado] Fernanda, então você vai gostar da linha virtual.",
+      "id": "f02"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] No aplicativo, você desenha uma linha bem no portão. Só quem cruzar essa linha gera alerta.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Linha cruzada: Portão",
+          "sub": "Pessoa entrando • agora",
+          "icone": "!",
+          "y": 330,
+          "de": 1.6
+        }
+      ],
+      "id": "f03"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] Dá pra escolher o sentido: só de fora pra dentro, por exemplo.",
+      "id": "f04"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] E se a câmera tiver detecção de pessoa, liga junto. Carro e folha deixam de apitar.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "ALERTA CERTO",
+          "itens": [
+            [
+              "1",
+              "Linha no portão",
+              "f03"
+            ],
+            [
+              "2",
+              "Sentido de entrada",
+              "f04"
+            ],
+            [
+              "3",
+              "Detecção de pessoa",
+              "f05"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ],
+      "id": "f05"
+    },
+    {
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[surpresa] Então quem passa na calçada fica de fora?",
+      "id": "f06"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[confiante] Fica. O celular só toca quando alguém entra.",
+      "acao": "pulo",
+      "id": "f07"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso, animado] E você, já usa linha virtual nas suas câmeras? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já usa a linha virtual?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "ALERTA SÓ DE",
+      "QUEM ENTRA."
+    ],
+    "sub": "Linha no portão • sentido • detecção de pessoa",
+    "cta": "Manda pra quem não aguenta o celular apitando"
+  }
+}

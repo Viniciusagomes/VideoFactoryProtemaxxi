@@ -1,0 +1,186 @@
+{
+  "slug": "48-ler-a-placa-do-carro",
+  "titulo": "Dá pra ler a placa do carro?",
+  "publico": "instalador",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Câmera geral não lê placa. Para placa: câmera dedicada ao ponto de passagem, lente mais fechada (varifocal), placa grande na imagem, altura e ângulo baixos.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Gravou o carro, mas a placa virou borrão",
+    "legenda": "O cliente queria a placa do carro… e a câmera só mostrava um borrão 🚗\nO Caio explica: câmera que pega o quintal todo não lê placa. Pra isso, uma câmera só pro ponto de passagem, lente mais fechada e a placa grande na imagem.\nSeus clientes pedem câmera pra ler placa? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #placa #lentevarifocal #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Gravou o carro, mas a placa virou borrão #Shorts",
+    "tiktok": "A placa do carro virou borrão? Faz assim 🚗 #cftv #instalador #protemaxxi"
+  },
+  "cenas": {
+    "campo_m": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[frustrado] Caio, a câmera gravou o carro... mas a placa virou um borrão!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "GRAVOU O CARRO,",
+            "MAS E A PLACA?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] Marcão, essa câmera pega o quintal inteiro. A placa fica pequenininha na imagem.",
+      "id": "f02"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Pra ler placa, precisa de uma câmera só pra isso, apontada pro ponto onde o carro passa.",
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f05",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "CÂMERA GERAL",
+            "cor": "azul_escuro",
+            "itens": [
+              [
+                "ok",
+                "Mostra o quintal todo"
+              ],
+              [
+                "x",
+                "Placa pequena demais"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "CÂMERA DA PLACA",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Só o ponto de passagem"
+              ],
+              [
+                "ok",
+                "Placa grande na imagem"
+              ]
+            ]
+          }
+        }
+      ],
+      "id": "f03"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] Com lente mais fechada, tipo varifocal, a placa ocupa boa parte da imagem.",
+      "id": "f04"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] E instala baixa e de frente pro carro. Muito alta ou de lado, a placa distorce.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "CÂMERA DE PLACA",
+          "itens": [
+            [
+              "1",
+              "Só o ponto de passagem",
+              "f03"
+            ],
+            [
+              "2",
+              "Lente mais fechada",
+              "f04"
+            ],
+            [
+              "3",
+              "Baixa e de frente",
+              "f05"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ],
+      "id": "f05"
+    },
+    {
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[animado] Então uma pro quintal e outra só pro portão!",
+      "id": "f06"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[confiante] Isso! Cada câmera com a sua missão.",
+      "acao": "pulo",
+      "id": "f07"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso, animado] Seus clientes pedem câmera pra ler placa? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Cliente pede pra ler placa?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "PRA LER PLACA,",
+      "CÂMERA SÓ PRA ISSO."
+    ],
+    "sub": "Ponto de passagem • lente fechada • baixa e de frente",
+    "cta": "Salva e manda pro seu instalador"
+  }
+}

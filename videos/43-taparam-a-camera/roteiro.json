@@ -1,0 +1,183 @@
+{
+  "slug": "43-taparam-a-camera",
+  "titulo": "Taparam a câmera e eu nem soube",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~1 min",
+  "objetivo": "Ligar no gravador/app os alertas de câmera desconectada (perda de vídeo) e, se o modelo tiver, de câmera bloqueada, para receber aviso no celular.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Taparam a câmera e eu nem soube",
+    "legenda": "Cobriram a câmera com um saco… e o Seu Antônio só descobriu dias depois 😱\nO Caio mostra como ligar os alertas de câmera desconectada e, se o seu modelo tiver, de câmera bloqueada, pra receber o aviso na hora no celular.\nVocê recebe alerta quando uma câmera cai? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #cameradeseguranca #alerta #seguranca #comercio #protemaxxi",
+    "titulo_youtube": "Taparam a câmera e eu nem soube: ligue esse alerta #Shorts",
+    "tiktok": "Cobriram a câmera e ninguém avisou? 😱 Liga esse alerta #cftv #seguranca #protemaxxi"
+  },
+  "cenas": {
+    "casa_a": {
+      "cenario": "casa-antonio",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "seu-antonio-cliente": {
+          "x": 1200,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[indignado, voz rouca] Caio, cobriram a câmera da loja com um saco! E eu só vi três dias depois!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "TAPARAM A CÂMERA",
+            "E NINGUÉM AVISOU?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ],
+      "id": "f01"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[sério, compreensivo] Seu Antônio, o seu sistema pode te avisar disso. Só precisa ligar os alertas.",
+      "id": "f02"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] Primeiro, o alerta de câmera desconectada: se cortarem o cabo ou a câmera cair, chega no celular.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Câmera 3 desconectada",
+          "sub": "Perda de vídeo • agora",
+          "icone": "!",
+          "y": 330,
+          "de": 0.5,
+          "escuro": true
+        }
+      ],
+      "id": "f03"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] E, se o seu modelo tiver, o alerta de câmera bloqueada, pra quando taparem a lente.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Câmera 1 bloqueada",
+          "sub": "Imagem coberta • agora",
+          "icone": "!",
+          "y": 330,
+          "de": 0.5,
+          "escuro": true
+        }
+      ],
+      "id": "f04"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Liga no gravador, confere se as notificações do aplicativo estão ativas, e faz um teste.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "LIGA ESSES ALERTAS",
+          "itens": [
+            [
+              "1",
+              "Câmera desconectada",
+              "f03"
+            ],
+            [
+              "2",
+              "Câmera bloqueada",
+              "f04"
+            ],
+            [
+              "3",
+              "Teste no celular",
+              "f05"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07"
+        }
+      ],
+      "id": "f05"
+    },
+    {
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[desconfiado] E se eu tapar de propósito, pra ver se avisa?",
+      "id": "f06"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[rindo] É exatamente esse o teste, Seu Antônio!",
+      "acao": "pulo",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Alerta recebido",
+          "sub": "Teste concluído",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ],
+      "id": "f07"
+    },
+    {
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso, animado] E você, recebe alerta quando uma câmera cai? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Recebe alerta quando cai?",
+          "y": 330
+        }
+      ],
+      "id": "f08"
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CÂMERA CAIU?",
+      "O CELULAR AVISA."
+    ],
+    "sub": "Câmera desconectada • câmera bloqueada • teste",
+    "cta": "Manda pra quem tem loja"
+  }
+}
