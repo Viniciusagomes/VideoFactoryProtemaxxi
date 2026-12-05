@@ -1,0 +1,184 @@
+{
+  "slug": "39-erro-roteador-fora-do-nobreak",
+  "titulo": "Erro de instalador #17: roteador fora do nobreak",
+  "publico": "instalador",
+  "formato": "Reels vertical 1080x1920, 30 fps, fotos reais do produto",
+  "modelo_voz": "eleven_v4",
+  "produto": "nobreak-intelbras-attiv-600va",
+  "serie": "ERRO DE INSTALADOR #17",
+  "objetivo": "Faltou luz, o gravador seguiu gravando no nobreak, mas o roteador ficou na tomada: sem acesso no celular. Correção: roteador também no nobreak (4 tomadas do ATTIV, saída 120 V).",
+  "publicacao": {
+    "titulo": "Erro de instalador #17: grava no DVR, mas sumiu do celular",
+    "legenda": "Faltou luz, o gravador continuou gravando… mas o cliente não viu nada no celular 📵\nO nobreak segurou gravador e câmeras, mas o roteador ficou direto na tomada. A gravação estava no HD; o que caiu foi o acesso remoto.\nCorreção: roteador também no nobreak. O ATTIV 600 VA tem 4 tomadas atrás (saída 120 V: confira a fonte do roteador).\nJá pegou cliente reclamando disso? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #nobreak #intelbras #roteador #protemaxxi",
+    "titulo_youtube": "Grava no DVR, mas sumiu do celular: o erro do roteador #Shorts",
+    "tiktok": "Grava no DVR mas sumiu do celular? O erro é o roteador 📵 #cftv #instalador #nobreak"
+  },
+  "cenas": {
+    "anim_falha": {
+      "real": {
+        "tipo": "anim",
+        "cena": "v_roteador",
+        "fundo": "07-frente-diagonal-2.jpeg"
+      }
+    },
+    "foto_tomadas": {
+      "real": {
+        "tipo": "foto",
+        "foto": "02-traseira-tomadas-etiqueta.jpeg",
+        "zoom": [
+          1.25,
+          1.4
+        ],
+        "foco": [
+          420,
+          860
+        ]
+      }
+    },
+    "foto_etiqueta": {
+      "real": {
+        "tipo": "foto",
+        "foto": "04-traseira-topo-etiqueta.jpeg",
+        "zoom": [
+          1.1,
+          1.2
+        ],
+        "foco": [
+          360,
+          700
+        ]
+      }
+    },
+    "anim_ok": {
+      "real": {
+        "tipo": "anim",
+        "cena": "v_roteador",
+        "fundo": "07-frente-diagonal-2.jpeg"
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "anim_falha",
+      "personagem": "vinicius-apresentador",
+      "texto": "[intrigado] Faltou luz, o gravador continuou gravando... mas o cliente abriu o celular e não viu nada. Por quê?",
+      "tela": {
+        "kicker": "FALTOU LUZ",
+        "titulo": [
+          "Gravou, mas",
+          "sumiu do celular"
+        ]
+      },
+      "marcas": {
+        "cai": "Faltou luz",
+        "gravando": "continuou gravando",
+        "celular": "abriu o celular"
+      }
+    },
+    {
+      "id": "f02",
+      "cena": "anim_falha",
+      "personagem": "vinicius-apresentador",
+      "texto": "[explicando] O nobreak segurou o gravador e as câmeras, mas o roteador ficou ligado direto na tomada. Sem roteador, a imagem não sai pra internet.",
+      "tela": {
+        "kicker": "O ERRO",
+        "titulo": [
+          "Roteador",
+          "na tomada"
+        ]
+      },
+      "marcas": {
+        "cai": -9,
+        "gravando": -9,
+        "celular": -9,
+        "tomada": "direto na tomada"
+      }
+    },
+    {
+      "id": "f03",
+      "cena": "anim_falha",
+      "personagem": "vinicius-apresentador",
+      "texto": "[didático] A gravação está lá, no HD. O que caiu foi o acesso remoto.",
+      "tela": {
+        "kicker": "O QUE CAIU",
+        "titulo": [
+          "Só o",
+          "acesso remoto"
+        ]
+      },
+      "marcas": {
+        "cai": -9,
+        "gravando": -9,
+        "celular": -9,
+        "tomada": -9,
+        "hd": "no HD"
+      }
+    },
+    {
+      "id": "f04",
+      "cena": "foto_tomadas",
+      "personagem": "vinicius-apresentador",
+      "texto": "[firme] A correção é simples: o roteador também vai no nobreak. Esse Átiv seiscentos vê-á tem quatro tomadas atrás: gravador, fonte ou switch, roteador... e ainda sobra uma.",
+      "legenda": "A correção é simples: o roteador também vai no nobreak. Esse ATTIV 600 VA tem 4 tomadas atrás: gravador, fonte ou switch, roteador... e ainda sobra uma.",
+      "tela": {
+        "kicker": "A CORREÇÃO",
+        "titulo": [
+          "Roteador",
+          "no nobreak"
+        ],
+        "sub": "4 tomadas de 10 A"
+      }
+    },
+    {
+      "id": "f05",
+      "cena": "foto_etiqueta",
+      "personagem": "vinicius-apresentador",
+      "texto": "[explicando] Só lembra: a saída dele é cento e vinte volts. Confere se a fonte do roteador aceita.",
+      "legenda": "Só lembra: a saída dele é 120 V. Confere se a fonte do roteador aceita.",
+      "tela": {
+        "kicker": "NA FICHA",
+        "titulo": [
+          "Saída",
+          "120 V"
+        ],
+        "sub": "Confira a fonte do roteador"
+      }
+    },
+    {
+      "id": "f06",
+      "cena": "anim_ok",
+      "personagem": "vinicius-apresentador",
+      "texto": "[convidando] E aí, você já pegou cliente reclamando disso? Comenta aqui embaixo!",
+      "tela": {
+        "kicker": "CORRIGIDO",
+        "titulo": [
+          "Grava e",
+          "chega no celular"
+        ]
+      },
+      "marcas": {
+        "cai": -9,
+        "gravando": -9,
+        "conserta": 0.0
+      },
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já pegou cliente reclamando disso?",
+          "de": 0.3,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "ROTEADOR",
+      "NO NOBREAK."
+    ],
+    "sub": "Grava no HD e continua chegando no celular",
+    "cta": "Manda pro instalador da sua equipe"
+  }
+}

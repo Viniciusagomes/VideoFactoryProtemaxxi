@@ -19,6 +19,9 @@ Formato do roteiro (resumo; ver videos/03-* para um exemplo completo):
     "serie": "ERRO DE INSTALADOR #2"      (opcional: selo no topo durante a primeira cena)
     "final": {"linhas": ["...", "..."], "sub": "...", "cta": "..."}
 
+Cena real (fotos do produto, take pronto ou animação 2D vertical, sem personagens): ver ferramentas/curto_real.py.
+    "cenas": {"<nome>": {"real": {"tipo": "foto|take|anim", ...}}}; cada fala pode ter "tela" e "marcas".
+
 Tipos de cartão: banner, notificacao, lista, comparativo, numero, selo, celular, comenta (chamada para comentar), custom (função passada em extras).
 Tempo de um cartão: entra em INI(fala) + "de" (s) e fica até o início de "ate" (id de fala), ou "dur" segundos,
 ou o fim da fala (padrão).
@@ -351,7 +354,13 @@ class Video:
         print("Rasterizando cenários e personagens (com cache)...")
         self.cenas = {}
         self.atores = {}
+        self.real = None
+        if any(c.get("real") for c in self.r["cenas"].values()):
+            import curto_real
+            self.real = curto_real.Real(self.r.get("produto"), self.cache)
         for nome, c in self.r["cenas"].items():
+            if c.get("real"):
+                continue
             svg = gc.CENARIOS[c["cenario"]]()
             if "svg_extra" in self.extras and nome in self.extras["svg_extra"]:
                 svg = self.extras["svg_extra"][nome](svg)
@@ -368,6 +377,23 @@ class Video:
         self.serie = pilula_serie(self.r["serie"]) if self.r.get("serie") else None
         self._cameras()
         self._cartoes()
+        self._marcas()
+
+    def _marcas(self):
+        """Marcas das animações em segundos do vídeo: trecho da fala (posição no texto) ou segundos desde o início dela."""
+        for seg in self.segmentos:
+            m = {}
+            for i in seg["falas"]:
+                txt = sem_tags(self.falas[i]["texto"]).lower()
+                for k, v in self.falas[i].get("marcas", {}).items():
+                    if isinstance(v, (int, float)):  # número: só vale se uma fala anterior não marcou pelo texto
+                        m.setdefault(k, self.ini[i] + v)
+                    else:
+                        j = txt.find(v.lower())
+                        if j < 0:
+                            raise SystemExit(f"{self.falas[i]['id']}: marca não encontrada na fala: {v!r}")
+                        m[k] = self.ini[i] + self.durs[i] * j / len(txt)
+            seg["marcas"] = m
 
     def _cameras(self):
         """Lista de segmentos (início, fim, cena, chaves de câmera)."""
@@ -379,7 +405,7 @@ class Video:
                 if self.segmentos:
                     self.segmentos[-1]["fim"] = ini
                 self.segmentos.append({"ini": ini, "fim": 1e9, "cena": f["cena"], "falas": [],
-                                       "chaves": [(ini, Camera(*c["camera"]))]})
+                                       "chaves": [(ini, Camera(*c.get("camera", [960, 540, 1.0])))]})
             seg = self.segmentos[-1]
             seg["falas"].append(i)
             if "camera" in f:
@@ -440,7 +466,7 @@ class Video:
         c = self.r["cenas"][seg["cena"]]
         cam = V.interpolar_camera(seg["chaves"], t)
         atores = []
-        for slug, a in c["atores"].items():
+        for slug, a in c.get("atores", {}).items():
             ator = self.atores[(slug, a["altura"], a.get("flip", False))]
             lv, dx, dy = None, 0.0, 0.0
             for i in seg["falas"]:
@@ -484,11 +510,20 @@ class Video:
 
     def montar(self, t: float) -> Image.Image:
         seg, c, cam, atores = self.estado(t)
-        img = V.quadro(self.cenas[seg["cena"]], cam, atores, t)
+        if c.get("real"):
+            img = self.real.quadro(c["real"], t, seg["ini"], seg["fim"] if seg["fim"] < 1e8 else self.dur, seg["marcas"])
+            for i in seg["falas"]:
+                tela = self.falas[i].get("tela")
+                a, b = self.ini[i] - 0.15, self.fim_fala(i)
+                if tela and a <= t < b + 0.3:
+                    alfa = min(1.0, (t - a) / 0.35) * (1 - min(1.0, max(0.0, (t - b) / 0.3)))
+                    self.real.tela(img, tela, alfa, 300 if (self.serie is not None and seg is self.segmentos[0]) else 250)
+        else:
+            img = V.quadro(self.cenas[seg["cena"]], cam, atores, t)
         if c.get("filtro") == "noite":
             img.alpha_composite(Image.new("RGBA", img.size, (8, 16, 48, 115)))
         if self.serie is not None and t < self.segmentos[0]["fim"]:
-            colar(img, self.serie, LARG / 2, 110, pop(t / 0.3))
+            colar(img, self.serie, LARG / 2, 220 if c.get("real") else 110, pop(t / 0.3))
         for a, b, spec, im, y in self.cartoes:
             if a <= t < b:
                 if im is None:

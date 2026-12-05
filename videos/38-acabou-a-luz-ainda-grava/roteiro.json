@@ -1,0 +1,200 @@
+{
+  "slug": "38-acabou-a-luz-ainda-grava",
+  "titulo": "Acabou a luz: a câmera ainda grava?",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, fotos reais do produto",
+  "modelo_voz": "eleven_v4",
+  "produto": "nobreak-intelbras-attiv-600va",
+  "objetivo": "Mostrar com o ATTIV 600 VA real o que apaga sem nobreak, como ele segura o sistema e a estimativa da calculadora (sem apresentar como medição).",
+  "publicacao": {
+    "titulo": "Acabou a luz: a câmera ainda grava?",
+    "legenda": "Faltou luz e o gravador apagou? Então nada ficou gravado ⚡\nO Vinícius mostra o nobreak Intelbras ATTIV 600 VA por fora e por dentro: ele passa pra bateria em menos de 8 ms e segura gravador, câmeras e roteador.\nPela calculadora da Intelbras, 8 câmeras com 55 W ficam cerca de 22 min (estimativa, não medição).\nO seu sistema aguenta quanto tempo sem luz? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #nobreak #intelbras #cameradeseguranca #faltadeenergia #protemaxxi",
+    "titulo_youtube": "Acabou a luz: a câmera ainda grava? Nobreak ATTIV 600 VA #Shorts",
+    "tiktok": "Faltou luz, a câmera ainda grava? ⚡ Nobreak ATTIV 600 VA por dentro #cftv #nobreak #intelbras"
+  },
+  "cenas": {
+    "take_apagao": {
+      "real": {
+        "tipo": "take",
+        "arquivo": "saida/longo-01-acabou-a-luz/clipes/C02-apagao-simulacao-chatgpt.mp4",
+        "trecho": [
+          0.0,
+          6.0
+        ],
+        "centro": [
+          1250,
+          620
+        ],
+        "selo": "SIMULAÇÃO"
+      }
+    },
+    "anim_apaga": {
+      "real": {
+        "tipo": "anim",
+        "cena": "v_apaga",
+        "fundo": "06-frente.jpeg"
+      }
+    },
+    "foto_frente": {
+      "real": {
+        "tipo": "foto",
+        "foto": "06-frente.jpeg",
+        "zoom": [
+          1.12,
+          1.22
+        ],
+        "foco": [
+          360,
+          700
+        ]
+      }
+    },
+    "foto_aberto": {
+      "real": {
+        "tipo": "foto",
+        "foto": "16-aberto-de-cima.jpeg",
+        "zoom": [
+          1.05,
+          1.25
+        ],
+        "foco": [
+          330,
+          430
+        ]
+      }
+    },
+    "foto_diagonal": {
+      "real": {
+        "tipo": "foto",
+        "foto": "05-frente-diagonal.jpeg",
+        "zoom": [
+          1.1,
+          1.2
+        ],
+        "foco": [
+          380,
+          720
+        ]
+      }
+    },
+    "foto_final": {
+      "real": {
+        "tipo": "foto",
+        "foto": "07-frente-diagonal-2.jpeg",
+        "zoom": [
+          1.1,
+          1.22
+        ],
+        "foco": [
+          420,
+          740
+        ]
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "take_apagao",
+      "personagem": "vinicius-apresentador",
+      "texto": "[direto, sério] Acabou a luz. A sua câmera ainda grava?",
+      "tela": {
+        "kicker": "FALTOU LUZ",
+        "titulo": [
+          "A câmera",
+          "ainda grava?"
+        ]
+      }
+    },
+    {
+      "id": "f02",
+      "cena": "anim_apaga",
+      "personagem": "vinicius-apresentador",
+      "texto": "[explicando] Sem nobreak, não. Apaga o gravador, a fonte das câmeras e o roteador. Fica tudo sem gravar e sem imagem no celular.",
+      "tela": {
+        "kicker": "SEM NOBREAK",
+        "titulo": [
+          "Apaga",
+          "tudo."
+        ]
+      },
+      "marcas": {
+        "gravador": "o gravador",
+        "fonte": "a fonte",
+        "roteador": "o roteador",
+        "resultado": "Fica tudo"
+      }
+    },
+    {
+      "id": "f03",
+      "cena": "foto_frente",
+      "personagem": "vinicius-apresentador",
+      "texto": "[conversando] Esse aqui é o nobreak Átiv seiscentos vê-á, da Intelbras. Quando a luz cai, ele passa pra bateria em menos de oito milissegundos, e o sistema continua ligado.",
+      "legenda": "Esse aqui é o nobreak ATTIV 600 VA, da Intelbras. Quando a luz cai, ele passa pra bateria em menos de 8 milissegundos, e o sistema continua ligado.",
+      "tela": {
+        "kicker": "INTELBRAS ATTIV 600 VA",
+        "titulo": [
+          "Bateria em",
+          "menos de 8 ms"
+        ]
+      }
+    },
+    {
+      "id": "f04",
+      "cena": "foto_aberto",
+      "personagem": "vinicius-apresentador",
+      "texto": "[explicando] Por dentro, quem segura tudo é essa bateria de doze volts e sete ampère-hora.",
+      "legenda": "Por dentro, quem segura tudo é essa bateria de 12 V e 7 Ah.",
+      "tela": {
+        "kicker": "FOTO REAL · ABERTO DESLIGADO DA TOMADA",
+        "titulo": [
+          "Bateria",
+          "12 V · 7 Ah"
+        ]
+      }
+    },
+    {
+      "id": "f05",
+      "cena": "foto_diagonal",
+      "personagem": "vinicius-apresentador",
+      "texto": "[didático] E quanto tempo ele segura? Pela calculadora da Intelbras, oito câmeras consumindo cinquenta e cinco watts ficam cerca de vinte e dois minutos. É uma estimativa: o tempo do seu sistema depende do consumo.",
+      "legenda": "E quanto tempo ele segura? Pela calculadora da Intelbras, 8 câmeras consumindo 55 W ficam cerca de 22 minutos. É uma estimativa: o tempo do seu sistema depende do consumo.",
+      "tela": {
+        "kicker": "CALCULADORA INTELBRAS",
+        "grande": "~22 min",
+        "sub": "8 câmeras · 55 W",
+        "selo": "ESTIMATIVA"
+      }
+    },
+    {
+      "id": "f06",
+      "cena": "foto_final",
+      "personagem": "vinicius-apresentador",
+      "texto": "[animado] Liga nele só o essencial: gravador, fonte das câmeras e roteador. E aí, o seu sistema aguenta quanto tempo sem luz? Comenta aqui embaixo!",
+      "tela": {
+        "kicker": "LIGUE NELE",
+        "titulo": [
+          "Só o",
+          "essencial"
+        ]
+      },
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Quanto tempo o seu aguenta sem luz?",
+          "de": 3.2,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "NOBREAK SEGURA",
+      "A GRAVAÇÃO."
+    ],
+    "sub": "O tempo depende do consumo: confira o seu",
+    "cta": "Manda pra quem tem câmera em casa"
+  }
+}
