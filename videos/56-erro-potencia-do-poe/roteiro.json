@@ -1,0 +1,181 @@
+{
+  "slug": "56-erro-potencia-do-poe",
+  "titulo": "Erro de instalador #21: potência do switch PoE",
+  "publico": "instalador",
+  "serie": "ERRO DE INSTALADOR #21",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "Switch PoE tem limite de potência total, além do número de portas. Somar o consumo das câmeras com o infravermelho ligado e deixar folga.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Erro de instalador #21: liguei a 8ª câmera e as outras caíram",
+    "legenda": "Oito portas não quer dizer que aguenta oito câmeras ⚡\nO switch PoE tem um limite de potência total. O Caio ensina: soma o consumo das câmeras com o infravermelho ligado, compara com o total do switch e deixa folga.\nVocê soma os watts ou vai na fé? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #poe #switchpoe #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Liguei a 8ª câmera e as outras caíram! Erro no PoE #Shorts",
+    "tiktok": "Liguei a 8ª câmera e as outras caíram ⚡ O erro tá no PoE #cftv #instalador #poe"
+  },
+  "cenas": {
+    "campo_m": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[sem entender] Caio, liguei a oitava câmera... e começou a cair uma atrás da outra!",
+      "legenda": "Caio, liguei a 8ª câmera... e começou a cair uma atrás da outra!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "LIGUEI A 8ª CÂMERA",
+            "E AS OUTRAS CAÍRAM"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso] Marcão, quantos watts esse switch aguenta no total?"
+    },
+    {
+      "id": "f03",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[confuso] No total? Ué, ele tem oito portas!",
+      "legenda": "No total? Ué, ele tem 8 portas!",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "ERRO DE INSTALAÇÃO",
+          "de": 0.8
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] Porta é uma coisa, potência é outra. A soma das câmeras não pode passar do total do switch.",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "poe",
+          "y": 430,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] E faz a conta pensando na noite: com o infravermelho ligado, cada câmera puxa mais energia."
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Soma o consumo que está na ficha, compara com o total do switch e deixa uma folga.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "CONTA DO PoE",
+          "itens": [
+            [
+              "1",
+              "Some o consumo na ficha",
+              "f06"
+            ],
+            [
+              "2",
+              "Conte com o infravermelho",
+              "f06"
+            ],
+            [
+              "3",
+              "Deixe folga no switch",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[aliviado] Troquei por um de mais potência. Oito câmeras, e nenhuma cai!",
+      "acao": "pulo",
+      "legenda": "Troquei por um de mais potência. 8 câmeras, e nenhuma cai!",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "8 câmeras online",
+          "sub": "Potência com folga",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[brincando, animado] E você, soma os watts ou vai na fé? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Soma os watts ou vai na fé?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "PORTA NÃO É",
+      "POTÊNCIA."
+    ],
+    "sub": "Some os watts • conte o infravermelho • deixe folga",
+    "cta": "Salva e manda pro parceiro instalador"
+  }
+}

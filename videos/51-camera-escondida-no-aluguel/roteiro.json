@@ -1,0 +1,169 @@
+{
+  "slug": "51-camera-escondida-no-aluguel",
+  "titulo": "Tem câmera escondida no aluguel de férias?",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "Como procurar câmera escondida em hospedagem: lanterna no escuro, objetos virados para a cama e aplicativo de rede. Se achar, não mexer: registrar, avisar a plataforma e chamar a polícia.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Tem câmera escondida no aluguel de férias? Teste de 1 minuto",
+    "legenda": "A Fernanda chegou no aluguel de férias e desconfiou de um relógio virado pra cama 👀\nO Caio ensina um teste rápido: lanterna no escuro, atenção no que aponta pra cama e pro banheiro, e um aplicativo de rede. Nenhum teste é 100%, mas ajuda muito. Achou? Não mexe: tira foto, avisa a plataforma e chama a polícia.\nVocê olha isso quando chega? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cameraescondida #ferias #viagem #seguranca #aluguelportemporada #protemaxxi",
+    "titulo_youtube": "Câmera escondida no aluguel de férias? Teste de 1 minuto #Shorts",
+    "tiktok": "Chegou no aluguel? Faz esse teste antes de dormir 👀 #viagem #ferias #seguranca #cameraescondida"
+  },
+  "cenas": {
+    "aluguel_f": {
+      "cenario": "casa-antonio",
+      "filtro": "noite",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1200,
+          "pe": 1040,
+          "altura": 600
+        }
+      },
+      "filtro_forca": 48
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "aluguel_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[sussurrando, desconfiada] Caio, cheguei no aluguel de férias... e tem um relógio estranho virado pra cama!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "TEM CÂMERA ESCONDIDA",
+            "NO ALUGUEL?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[sério] Desconfiou certo, Fernanda. Faz um teste rápido, de um minuto."
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Apaga a luz e passa a lanterna do celular bem devagar. Lente de câmera devolve um brilhinho.",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "lanterna",
+          "y": 430,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Olha primeiro o que aponta pra cama e pro banheiro: relógio, tomada, detector de fumaça.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "OLHA PRIMEIRO",
+          "itens": [
+            [
+              "1",
+              "Relógio e carregador",
+              "f04"
+            ],
+            [
+              "2",
+              "Tomada e luminária",
+              "f04"
+            ],
+            [
+              "3",
+              "Detector de fumaça",
+              "f04"
+            ]
+          ],
+          "cor": "azul_escuro",
+          "ate": "f05",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] E um aplicativo de rede mostra o que está ligado no Wi-Fi. Nome estranho? Desconfia."
+    },
+    {
+      "id": "f06",
+      "cena": "aluguel_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[assustada] Achei uma lente! E agora, eu arranco?",
+      "acao": "tremor"
+    },
+    {
+      "id": "f07",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[firme] Não mexe! Tira foto, sai do quarto, avisa a plataforma e chama a polícia.",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "NÃO MEXE!",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso] Você olha isso quando chega? Comenta aqui embaixo, e manda pra quem vai alugar nas férias!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Você olha quando chega?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CHEGOU NO ALUGUEL?",
+      "OLHA ANTES DE DORMIR."
+    ],
+    "sub": "Lanterna • objetos • aplicativo de rede",
+    "cta": "Manda pra quem vai viajar"
+  }
+}

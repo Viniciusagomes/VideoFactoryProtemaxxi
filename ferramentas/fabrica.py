@@ -11,7 +11,7 @@ Uso:
     python ferramentas/fabrica.py falas <slug>       # lista as falas com o voice_id de cada personagem
 
 Formato do roteiro (resumo; ver videos/03-* para um exemplo completo):
-    "cenas": {"<nome>": {"cenario": "estoque-expedicao", "frente": ["moveis"], "filtro": "noite",
+    "cenas": {"<nome>": {"cenario": "estoque-expedicao", "frente": ["moveis"], "filtro": "noite", "filtro_forca": 115,
                          "camera": [cx, cy, zoom], "atores": {"<slug>": {"x": 800, "pe": 990, "altura": 640}}}}
     "falas": [{"id": "f01", "cena": "<nome>", "personagem": "<slug>", "texto": "[tom] fala",
                "legenda": "texto na tela (opcional)", "camera": [cx, cy, zoom], "acao": "pulo|tremor",
@@ -23,6 +23,8 @@ Cena real (fotos do produto, take pronto ou animação 2D vertical, sem personag
     "cenas": {"<nome>": {"real": {"tipo": "foto|take|anim", ...}}}; cada fala pode ter "tela" e "marcas".
 
 Tipos de cartão: banner, notificacao, lista, comparativo, numero, selo, celular, comenta (chamada para comentar), custom (função passada em extras).
+Demonstrações animadas prontas para o tipo custom: ferramentas/cartoes_demo.py.
+Fala com "sons": [{"tipo": "bipe", "de": 0.3, "vezes": 3, "cada": 0.4}] toca o bipe de gravador junto da voz.
 Tempo de um cartão: entra em INI(fala) + "de" (s) e fica até o início de "ate" (id de fala), ou "dur" segundos,
 ou o fim da fala (padrão).
 """
@@ -308,6 +310,14 @@ def pilula_serie(txt):
     return im
 
 
+def bipe_gravador(freq=2350, dur=0.16, vol=0.07) -> np.ndarray:
+    """Bipe agudo de gravador (onda quadrada suavizada, com entrada e saída rápidas)."""
+    t = np.arange(int(dur * SR)) / SR
+    onda = np.sin(2 * np.pi * freq * t) + np.sin(2 * np.pi * freq * 3 * t) / 3
+    env = np.minimum(1, np.minimum(t, dur - t) / 0.008)
+    return (vol * onda * env).astype(np.float32)
+
+
 # ------------------------------------------------------------------ o vídeo
 class Video:
     def __init__(self, pasta: Path, extras: dict | None = None):
@@ -521,7 +531,7 @@ class Video:
         else:
             img = V.quadro(self.cenas[seg["cena"]], cam, atores, t)
         if c.get("filtro") == "noite":
-            img.alpha_composite(Image.new("RGBA", img.size, (8, 16, 48, 115)))
+            img.alpha_composite(Image.new("RGBA", img.size, (8, 16, 48, c.get("filtro_forca", 115))))
         if self.serie is not None and t < self.segmentos[0]["fim"]:
             colar(img, self.serie, LARG / 2, 220 if c.get("real") else 110, pop(t / 0.3))
         for a, b, spec, im, y in self.cartoes:
@@ -560,6 +570,10 @@ class Video:
             por(V.whoosh(), t - 0.15)
         for a, *_ in self.cartoes:
             por(V.blip(), a)
+        for i, f in enumerate(self.falas):   # efeitos da fala: {"tipo": "bipe", "de": s, "vezes": n, "cada": s}
+            for s in f.get("sons", []):
+                for k in range(s.get("vezes", 1)):
+                    por(bipe_gravador(), max(0.0, self.ini[i] + s.get("de", 0.0) + k * s.get("cada", 0.4)))
         wav = self.saida / "audio_mix.wav"
         V.salvar_wav(total, wav)
         saida = self.saida / "video.mp4"

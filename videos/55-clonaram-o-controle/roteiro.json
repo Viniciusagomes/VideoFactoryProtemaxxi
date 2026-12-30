@@ -1,0 +1,208 @@
+{
+  "slug": "55-clonaram-o-controle",
+  "titulo": "Clonaram o controle do meu portão",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "Controle de código fixo repete sempre o mesmo código e pode ser copiado. Código rolante muda a cada aperto. Na maioria dos casos troca-se o receptor e os controles, não o motor.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Abriram o portão sem arrombar: controle clonado",
+    "legenda": "Abriram o portão do Seu Antônio de madrugada e ninguém arrombou nada 😨\nControle antigo manda sempre o mesmo código, e quem copia uma vez abre quando quiser. No código rolante, cada aperto manda um código novo. Na maioria dos casos, dá pra trocar só o receptor e os controles.\nO seu é fixo ou rolante? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#portaoeletronico #seguranca #rollingcode #casa #cftv #protemaxxi",
+    "titulo_youtube": "Abriram o portão sem arrombar? Controle clonado! #Shorts",
+    "tiktok": "Abriram o portão sem arrombar nada 😨 Pode ser controle clonado #portaoeletronico #seguranca"
+  },
+  "cenas": {
+    "campo_a_noite": {
+      "cenario": "campo-instalador",
+      "filtro": "noite",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "seu-antonio-cliente": {
+          "x": 1200,
+          "pe": 1010,
+          "altura": 540
+        }
+      }
+    },
+    "loja_a": {
+      "cenario": "loja-interior",
+      "camera": [
+        932,
+        560,
+        1.0
+      ],
+      "atores": {
+        "rodrigo-vendedor": {
+          "x": 790,
+          "pe": 1010,
+          "altura": 600
+        },
+        "seu-antonio-cliente": {
+          "x": 1075,
+          "pe": 1010,
+          "altura": 580
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_a_noite",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[assustado, voz rouca] Rodrigo, abriram o meu portão de madrugada... e ninguém arrombou nada!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "ABRIRAM O PORTÃO",
+            "SEM ARROMBAR?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[sério] Seu Antônio, podem ter clonado o seu controle.",
+      "camera": [
+        790,
+        590,
+        1.25
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[explicando] Controle antigo manda sempre o mesmo código. Quem copiar uma vez, abre quando quiser.",
+      "camera": [
+        790,
+        590,
+        1.25
+      ],
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "codigo_fixo",
+          "y": 420,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[explicando] No código rolante, cada aperto manda um código novo. O copiado não serve mais.",
+      "camera": [
+        790,
+        590,
+        1.25
+      ],
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "codigo_rolante",
+          "y": 420,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "loja_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[preocupado] E eu vou ter que trocar o motor inteiro?",
+      "camera": [
+        1075,
+        590,
+        1.25
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[tranquilo] Na maioria dos casos, não. Troca o receptor e os controles, e apaga os antigos da memória.",
+      "camera": [
+        790,
+        590,
+        1.25
+      ],
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "PORTÃO PROTEGIDO",
+          "itens": [
+            [
+              "1",
+              "Receptor de código rolante",
+              "f06"
+            ],
+            [
+              "2",
+              "Controles novos",
+              "f06"
+            ],
+            [
+              "3",
+              "Apagar os antigos",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "loja_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[decidido, rindo] Pode trocar! E esse aqui eu não empresto nem pro meu genro.",
+      "camera": [
+        1075,
+        590,
+        1.25
+      ],
+      "acao": "pulo"
+    },
+    {
+      "id": "f08",
+      "cena": "loja_a",
+      "personagem": "rodrigo-vendedor",
+      "texto": "[animado, convidando] E o seu portão: código fixo ou rolante? Comenta aqui embaixo!",
+      "camera": [
+        790,
+        590,
+        1.25
+      ],
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "O seu é fixo ou rolante?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CÓDIGO QUE MUDA,",
+      "PORTÃO MAIS SEGURO."
+    ],
+    "sub": "Receptor novo • controles novos • antigos apagados",
+    "cta": "Manda pra quem tem portão eletrônico"
+  }
+}

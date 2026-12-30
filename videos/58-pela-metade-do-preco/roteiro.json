@@ -1,0 +1,207 @@
+{
+  "slug": "58-pela-metade-do-preco",
+  "titulo": "\"O outro faz pela metade do preço\"",
+  "publico": "instalador",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "Quando o cliente só recebe o valor, ele só compara preço. Mandar proposta item por item, com garantia por escrito e fotos do serviço.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "\"O outro faz pela metade do preço\": o que responder?",
+    "legenda": "\"O outro faz pela metade do preço\" 😤 Quem nunca ouviu essa?\nO Vinícius mostra por que mandar só o valor vira leilão e como montar uma proposta que o cliente entende: item por item, garantia por escrito e foto do seu serviço.\nO que você responde quando ouve isso? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#instalador #cftv #orcamento #vendas #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "\"O outro faz pela metade do preço\": responde assim #Shorts",
+    "tiktok": "\"O outro faz pela metade do preço\" 😤 O que você responde? #instalador #cftv #vendas"
+  },
+  "cenas": {
+    "campo_vm": {
+      "cenario": "campo-instalador",
+      "camera": [
+        910,
+        560,
+        1.0
+      ],
+      "atores": {
+        "vinicius-apresentador": {
+          "x": 760,
+          "pe": 1010,
+          "altura": 560
+        },
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "texto": "[chateado] Vinícius, perdi o serviço. O cliente falou que o outro faz pela metade do preço!",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "\"O OUTRO FAZ PELA",
+            "METADE DO PREÇO\""
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "texto": "[calmo, conversando] E você mostrou pra ele o que está incluso no seu?",
+      "camera": [
+        760,
+        620,
+        1.3
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "texto": "[sem graça] Mandei só o valor no zap...",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "texto": "[direto] Aí vira leilão, Marcão! O cliente só compara o que ele enxerga.",
+      "camera": [
+        760,
+        620,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "SÓ O PREÇO = LEILÃO",
+          "de": 0.3
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "texto": "[explicando] Escreve item por item: cabo de cobre, caixa vedada, teste da gravação e garantia por escrito.",
+      "camera": [
+        760,
+        620,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f06",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "SÓ O VALOR",
+            "cor": "vermelho",
+            "itens": [
+              [
+                "x",
+                "Ninguém sabe o que vem"
+              ],
+              [
+                "x",
+                "Só dá pra comparar preço"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "PROPOSTA",
+            "cor": "verde",
+            "itens": [
+              [
+                "ok",
+                "Item por item"
+              ],
+              [
+                "ok",
+                "Garantia por escrito"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "texto": "[confiante] E manda foto de um serviço seu, bem acabado. Isso vende mais que desconto.",
+      "camera": [
+        760,
+        620,
+        1.3
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "campo_vm",
+      "personagem": "marcao-instalador",
+      "texto": "[empolgado] Mandei a proposta assim... e o homem fechou, sem chorar desconto!",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "acao": "pulo",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Proposta aprovada",
+          "sub": "\"Pode vir na segunda\"",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "campo_vm",
+      "personagem": "vinicius-apresentador",
+      "texto": "[curioso, animado] E você, o que responde quando o cliente fala isso? Comenta aqui embaixo!",
+      "camera": [
+        760,
+        620,
+        1.3
+      ],
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "O que você responde?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "MOSTRE O QUE",
+      "ESTÁ INCLUSO."
+    ],
+    "sub": "Item por item • garantia por escrito • foto do serviço",
+    "cta": "Marca aquele parceiro que precisa ver"
+  }
+}
