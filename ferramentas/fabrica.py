@@ -11,7 +11,7 @@ Uso:
     python ferramentas/fabrica.py falas <slug>       # lista as falas com o voice_id de cada personagem
 
 Formato do roteiro (resumo; ver videos/03-* para um exemplo completo):
-    "cenas": {"<nome>": {"cenario": "estoque-expedicao", "frente": ["moveis"], "filtro": "noite",
+    "cenas": {"<nome>": {"cenario": "estoque-expedicao", "frente": ["moveis"], "filtro": "noite", "filtro_forca": 115,
                          "camera": [cx, cy, zoom], "atores": {"<slug>": {"x": 800, "pe": 990, "altura": 640}}}}
     "falas": [{"id": "f01", "cena": "<nome>", "personagem": "<slug>", "texto": "[tom] fala",
                "legenda": "texto na tela (opcional)", "camera": [cx, cy, zoom], "acao": "pulo|tremor",
@@ -531,7 +531,7 @@ class Video:
         else:
             img = V.quadro(self.cenas[seg["cena"]], cam, atores, t)
         if c.get("filtro") == "noite":
-            img.alpha_composite(Image.new("RGBA", img.size, (8, 16, 48, 115)))
+            img.alpha_composite(Image.new("RGBA", img.size, (8, 16, 48, c.get("filtro_forca", 115))))
         if self.serie is not None and t < self.segmentos[0]["fim"]:
             colar(img, self.serie, LARG / 2, 220 if c.get("real") else 110, pop(t / 0.3))
         for a, b, spec, im, y in self.cartoes:

@@ -28,7 +28,8 @@
           "pe": 1040,
           "altura": 600
         }
-      }
+      },
+      "filtro_forca": 48
     },
     "suporte": {
       "cenario": "suporte-tecnico",
