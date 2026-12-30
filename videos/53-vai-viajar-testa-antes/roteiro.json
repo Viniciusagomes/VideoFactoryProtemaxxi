@@ -1,0 +1,168 @@
+{
+  "slug": "53-vai-viajar-testa-antes",
+  "titulo": "Vai viajar? Testa as câmeras antes",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "Três testes antes de viajar: abrir uma gravação, ver a imagem à noite e acessar pelo 4G. E não postar a viagem em tempo real.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Vai viajar? Faz esses 3 testes nas câmeras antes",
+    "legenda": "Mala pronta, praia marcada... e a câmera da garagem não estava gravando 🏖️\nO Caio passa 3 testes que, juntos, levam uns 2 minutos: abrir uma gravação de ontem, ver a imagem à noite e acessar pelo 4G, sem o Wi-Fi. E foto da viagem, só na volta!\nVocê já testou as suas? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#ferias #viagem #cameradeseguranca #cftv #seguranca #protemaxxi",
+    "titulo_youtube": "Vai viajar? 3 testes nas câmeras antes de sair #Shorts",
+    "tiktok": "Vai viajar? Testa as câmeras antes, leva 2 minutos 🏖️ #ferias #viagem #seguranca #cftv"
+  },
+  "cenas": {
+    "casa_a": {
+      "cenario": "casa-antonio",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "seu-antonio-cliente": {
+          "x": 1200,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[animado, voz rouca] Mala pronta, Caio! Amanhã eu tô na praia, e as câmeras cuidam da casa!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "VAI VIAJAR?",
+            "TESTA ISSO ANTES"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[brincando] E quando foi a última vez que o senhor abriu uma gravação?"
+    },
+    {
+      "id": "f03",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[sem graça] Abrir? Ué... eu achei que ela gravava sozinha."
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] São três testes, dois minutos. Um: abre uma gravação de ontem e vê se ela toca.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "ANTES DE VIAJAR",
+          "itens": [
+            [
+              "1",
+              "Abrir uma gravação de ontem",
+              "f04"
+            ],
+            [
+              "2",
+              "Ver a imagem de noite",
+              "f05"
+            ],
+            [
+              "3",
+              "Acessar pelo 4G, sem Wi-Fi",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Dois: olha as câmeras de noite, pra ver se não tem teia ou lente suja."
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Três: desliga o Wi-Fi do celular e abre pelo 4G. É assim que vai ser lá na praia."
+    },
+    {
+      "id": "f07",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[espantado] Testei... e a da garagem não estava gravando! Ainda bem que eu vi hoje.",
+      "acao": "tremor",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Câmera Garagem",
+          "sub": "Sem gravação há 12 dias",
+          "icone": "!",
+          "y": 330,
+          "de": 0.4
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[brincando] E foto da viagem, só posta na volta, hein? Ninguém precisa saber que a casa está vazia."
+    },
+    {
+      "id": "f09",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso, animado] E você, já testou as suas? Salva esse vídeo e conta aqui nos comentários!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já testou as suas câmeras?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "TESTA HOJE,",
+      "VIAJA TRANQUILO."
+    ],
+    "sub": "Gravação • noite • acesso no 4G",
+    "cta": "Salva pra usar antes da viagem"
+  }
+}

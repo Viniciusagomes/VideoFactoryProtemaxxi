@@ -1,0 +1,196 @@
+{
+  "slug": "52-faixa-subindo-na-imagem",
+  "titulo": "Tem uma faixa subindo na imagem",
+  "publico": "instalador",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "Faixa rolando na imagem costuma ser loop de terra, não câmera queimada. Testar com bateria e fora do metal, isolar, revisar a fonte e usar isolador de vídeo. Nunca cortar o terra.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Faixa subindo na imagem: a câmera queimou?",
+    "legenda": "O cliente jurou que a câmera tinha queimado 📺\nFaixa rolando na imagem costuma ser loop de terra. O Caio ensina o teste: tira a câmera do metal e liga numa bateria de 12 V. Se a faixa sumir, a câmera está boa. E nunca corte o fio terra pra resolver.\nJá trocou câmera boa por causa disso? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #loopdeterra #aterramento #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Faixa subindo na imagem da câmera? Não troca ainda! #Shorts",
+    "tiktok": "Faixa subindo na imagem? Não troca a câmera ainda! 📺 #cftv #instalador #dicadeinstalador"
+  },
+  "cenas": {
+    "campo_m": {
+      "cenario": "campo-instalador",
+      "camera": [
+        1060,
+        620,
+        1.3
+      ],
+      "atores": {
+        "marcao-instalador": {
+          "x": 1060,
+          "pe": 1010,
+          "altura": 560
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[preocupado] Caio, tem uma faixa subindo na imagem! O cliente jura que a câmera queimou.",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "FAIXA SUBINDO",
+            "NA IMAGEM?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[tranquilo] Não troca essa câmera ainda, Marcão! Faixa rolando assim costuma ser loop de terra.",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "tela_faixa",
+          "y": 430,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] A câmera está aterrada num ponto e o gravador em outro. A diferença entre os dois passa pelo cabo de vídeo.",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "loop_terra",
+          "y": 420,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Faz o teste: tira a câmera do metal e liga numa bateria de doze volts. Sumiu a faixa? A câmera está boa.",
+      "legenda": "Faz o teste: tira a câmera do metal e liga numa bateria de 12 volts. Sumiu a faixa? A câmera está boa.",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Teste da bateria 12 V",
+          "sub": "A faixa sumiu: câmera boa",
+          "icone": "ok",
+          "y": 330,
+          "de": 1.2
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Aí isola a câmera da estrutura, confere a fonte e, se precisar, usa um isolador de vídeo.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "TIRANDO A FAIXA",
+          "itens": [
+            [
+              "1",
+              "Câmera isolada do metal",
+              "f05"
+            ],
+            [
+              "2",
+              "Conferir a fonte",
+              "f05"
+            ],
+            [
+              "3",
+              "Isolador de vídeo",
+              "f05"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f06",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[sério] Só não corta o fio terra pra resolver. Ele é a proteção!",
+      "cartoes": [
+        {
+          "tipo": "selo",
+          "texto": "NÃO CORTE O TERRA",
+          "de": 0.2
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "campo_m",
+      "personagem": "marcao-instalador",
+      "texto": "[aliviado, rindo] Sumiu! E eu já ia vender outra câmera pro homem...",
+      "acao": "pulo",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Câmera 3 sem faixa",
+          "sub": "A mesma câmera de antes",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[curioso, animado] E você, já trocou câmera boa por causa disso? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já trocou câmera boa?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "FAIXA NA IMAGEM",
+      "NEM SEMPRE É A CÂMERA."
+    ],
+    "sub": "Teste com bateria • isole do metal • nunca corte o terra",
+    "cta": "Salva e manda pro parceiro instalador"
+  }
+}

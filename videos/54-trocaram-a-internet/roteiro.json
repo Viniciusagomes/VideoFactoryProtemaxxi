@@ -1,0 +1,214 @@
+{
+  "slug": "54-trocaram-a-internet",
+  "titulo": "Trocaram a internet e as câmeras sumiram",
+  "publico": "instalador",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "Trocar o roteador muda nome e senha do Wi-Fi e a faixa de IP. Repetir nome e senha da rede antiga e conferir o IP do gravador.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Trocaram a internet e as câmeras sumiram",
+    "legenda": "Trocou a internet, sumiram as câmeras 📡\nElas continuam procurando o roteador antigo! O truque: colocar no roteador novo o mesmo nome e a mesma senha da rede antiga. E no gravador com cabo, conferir se o IP ficou na faixa errada.\nJá recebeu essa ligação? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cftv #instalador #wifi #roteador #dicadeinstalador #protemaxxi",
+    "titulo_youtube": "Trocou a internet e as câmeras sumiram? Faz isso #Shorts",
+    "tiktok": "Trocou a internet e as câmeras sumiram? Olha o truque 📡 #cftv #instalador #wifi"
+  },
+  "cenas": {
+    "casa_a": {
+      "cenario": "casa-antonio",
+      "camera": [
+        1200,
+        620,
+        1.3
+      ],
+      "atores": {
+        "seu-antonio-cliente": {
+          "x": 1200,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[nervoso, voz rouca] Caio, vieram trocar a internet... e todas as minhas câmeras sumiram do celular!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "TROCOU A INTERNET,",
+            "AS CÂMERAS SUMIRAM?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[tranquilo] Elas não sumiram, Seu Antônio. Elas ainda estão procurando o roteador antigo!",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "rede_antiga",
+          "y": 430,
+          "de": 0.1,
+          "ate": "f04"
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] A câmera guarda o nome e a senha do Wi-Fi. Mudou o roteador, ela não acha mais nada."
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[animado] O truque: coloca no roteador novo o mesmo nome e a mesma senha do antigo. Quase sempre elas voltam sozinhas.",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "rede_igual",
+          "y": 430,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] E no gravador com cabo, confere o IP. Se era fixo, pode ter ficado na faixa errada.",
+      "cartoes": [
+        {
+          "tipo": "comparativo",
+          "ate": "f06",
+          "ritmo": 0.9,
+          "esq": {
+            "titulo": "ROTEADOR ANTIGO",
+            "cor": "cinza",
+            "itens": [
+              [
+                "ok",
+                "192.168.0.1"
+              ],
+              [
+                "ok",
+                "Gravador: 192.168.0.50"
+              ]
+            ]
+          },
+          "dir": {
+            "titulo": "ROTEADOR NOVO",
+            "cor": "vermelho",
+            "itens": [
+              [
+                "!",
+                "192.168.1.1"
+              ],
+              [
+                "x",
+                "Gravador: 192.168.0.50"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Instalador, anota a rede e o IP de cada cliente. Isso economiza uma visita!",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "ANOTA NA ENTREGA",
+          "itens": [
+            [
+              "1",
+              "Nome e senha do Wi-Fi",
+              "f06"
+            ],
+            [
+              "2",
+              "IP do gravador",
+              "f06"
+            ],
+            [
+              "3",
+              "Modelo do roteador",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "casa_a",
+      "personagem": "seu-antonio-cliente",
+      "texto": "[aliviado, rindo] Voltou tudo! E eu achando que tinham levado as minhas câmeras...",
+      "acao": "pulo",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "4 câmeras online",
+          "sub": "Rede reconhecida",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[rindo, animado] Quem já recebeu essa ligação de cliente? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já recebeu essa ligação?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "REDE NOVA, MESMO",
+      "NOME E MESMA SENHA."
+    ],
+    "sub": "E confira o IP do gravador",
+    "cta": "Salva pra quando o cliente ligar"
+  }
+}

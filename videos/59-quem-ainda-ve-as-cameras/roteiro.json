@@ -1,0 +1,187 @@
+{
+  "slug": "59-quem-ainda-ve-as-cameras",
+  "titulo": "Quem ainda vê as suas câmeras?",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "Conferir a lista de usuários e compartilhamentos do aplicativo e do gravador, remover quem não precisa mais e trocar a senha principal.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "Quem ainda vê as suas câmeras?",
+    "legenda": "A Fernanda abriu a lista de acessos das câmeras... e o ex ainda estava lá 😳\nAntigo instalador, ex-funcionário, ex-namorado: quem recebeu acesso e nunca foi removido pode continuar vendo. O Caio mostra como conferir a lista, remover e trocar a senha.\nQuantas pessoas têm acesso às suas? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#cameradeseguranca #privacidade #seguranca #casa #cftv #protemaxxi",
+    "titulo_youtube": "Quem ainda vê as suas câmeras? Confere essa lista #Shorts",
+    "tiktok": "O ex ainda via as câmeras dela 😳 Confere a sua lista agora #privacidade #seguranca #cftv"
+  },
+  "cenas": {
+    "casa_f": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        582,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[preocupada] Caio, o rapaz que instalou as minhas câmeras faz dois anos... será que ele ainda vê a minha casa?",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "QUEM AINDA VÊ",
+            "AS SUAS CÂMERAS?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[sério] Pode ser que sim, Fernanda. Se ninguém tirou o acesso dele, continua valendo."
+    },
+    {
+      "id": "f03",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Abre o aplicativo e procura a lista de compartilhamento, ou de usuários.",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "usuarios",
+          "y": 430,
+          "de": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[indignada] Gente... o meu ex ainda está aqui!",
+      "acao": "tremor",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "usuarios",
+          "y": 430,
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Remove todo mundo que não precisa mais. E no gravador, apaga os usuários antigos também.",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "usuarios_limpa",
+          "y": 430,
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Depois troca a senha principal. Vai que alguém anotou...",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "FAXINA NOS ACESSOS",
+          "itens": [
+            [
+              "1",
+              "Confere a lista no aplicativo",
+              "f06"
+            ],
+            [
+              "2",
+              "Apaga usuários do gravador",
+              "f06"
+            ],
+            [
+              "3",
+              "Troca a senha principal",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[aliviada] Pronto. Agora, só eu e a minha mãe.",
+      "acao": "pulo",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "2 pessoas com acesso",
+          "sub": "Você e Mãe",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[animado] Abre o seu aplicativo agora e confere! Quantas pessoas têm acesso? Comenta aqui embaixo!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Quantos têm acesso às suas?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CONFERE QUEM",
+      "TEM ACESSO."
+    ],
+    "sub": "Aplicativo • gravador • senha nova",
+    "cta": "Manda pra quem nunca olhou essa lista"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "slug": "57-camera-nao-acha-o-wifi",
+  "titulo": "A câmera nova não acha o meu Wi-Fi",
+  "publico": "cliente",
+  "formato": "Reels vertical 1080x1920, 30 fps, ~45 s",
+  "objetivo": "A maioria das câmeras Wi-Fi só usa a rede de 2,4 GHz, que alcança mais longe. Conectar o celular nela para configurar e separar os nomes no roteador se forem iguais.",
+  "modelo_voz": "eleven_v4",
+  "produto": null,
+  "publicacao": {
+    "titulo": "A câmera não acha o Wi-Fi? Pode ser a rede de 5 GHz",
+    "legenda": "Meia hora brigando com a câmera nova... por causa de um número 📶\nA maioria das câmeras só enxerga a rede de 2,4 GHz, não a de 5. E isso é bom: a 2,4 vai mais longe. Conecta o celular nela, instala a câmera e pronto. Se as duas têm o mesmo nome, separa no roteador.\nJá passou raiva com isso? Comenta aqui embaixo 👇\nMais dicas em cftvclube.com.br",
+    "hashtags": "#wifi #camerawifi #cameradeseguranca #dicas #casainteligente #protemaxxi",
+    "titulo_youtube": "Câmera não conecta no Wi-Fi? 2,4 GHz ou 5 GHz #Shorts",
+    "tiktok": "A câmera não acha o Wi-Fi? Olha esse número 📶 #wifi #camerawifi #dicas"
+  },
+  "cenas": {
+    "casa_f": {
+      "cenario": "casa-fernanda",
+      "camera": [
+        1100,
+        620,
+        1.3
+      ],
+      "atores": {
+        "fernanda-cliente": {
+          "x": 1100,
+          "pe": 1040,
+          "altura": 600
+        }
+      }
+    },
+    "suporte": {
+      "cenario": "suporte-tecnico",
+      "camera": [
+        1180,
+        600,
+        1.3
+      ],
+      "atores": {
+        "caio-suporte": {
+          "x": 1180,
+          "pe": 1060,
+          "altura": 600,
+          "boca": "aberta"
+        }
+      }
+    }
+  },
+  "falas": [
+    {
+      "id": "f01",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[impaciente] Caio, eu tô há meia hora aqui, e a câmera nova não acha o meu Wi-Fi!",
+      "cartoes": [
+        {
+          "tipo": "banner",
+          "linhas": [
+            "A CÂMERA NÃO ACHA",
+            "O SEU WI-FI?"
+          ],
+          "cor": "amarelo",
+          "de": -0.3
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[brincando] Deixa eu adivinhar: você está na rede de cinco giga?",
+      "legenda": "Deixa eu adivinhar: você está na rede de 5 giga?"
+    },
+    {
+      "id": "f03",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[confusa] Tô, na mais rápida! Não é melhor?"
+    },
+    {
+      "id": "f04",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] Pro celular, é. Só que a maioria das câmeras só enxerga a rede de dois ponto quatro.",
+      "legenda": "Pro celular, é. Só que a maioria das câmeras só enxerga a rede de 2.4.",
+      "cartoes": [
+        {
+          "tipo": "custom",
+          "nome": "wifi_bandas",
+          "y": 430,
+          "de": 0.1,
+          "ate": "f06"
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[explicando] E isso é bom: ela vai mais longe e atravessa melhor a parede."
+    },
+    {
+      "id": "f06",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[didático] Conecta o celular na dois ponto quatro e instala a câmera. As duas têm o mesmo nome? Separa no roteador.",
+      "legenda": "Conecta o celular na 2.4 e instala a câmera. As duas têm o mesmo nome? Separa no roteador.",
+      "cartoes": [
+        {
+          "tipo": "lista",
+          "titulo": "CONECTA ASSIM",
+          "itens": [
+            [
+              "1",
+              "Celular na rede 2.4",
+              "f06"
+            ],
+            [
+              "2",
+              "Instala a câmera",
+              "f06"
+            ],
+            [
+              "3",
+              "Mesmo nome? Separa",
+              "f06"
+            ]
+          ],
+          "cor": "verde",
+          "ate": "f07",
+          "de": 0.0
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "cena": "casa_f",
+      "personagem": "fernanda-cliente",
+      "texto": "[aliviada, rindo] Conectou! Meia hora brigando por causa de um número...",
+      "acao": "pulo",
+      "cartoes": [
+        {
+          "tipo": "notificacao",
+          "titulo": "Câmera conectada",
+          "sub": "Rede 2.4 GHz",
+          "icone": "ok",
+          "y": 330,
+          "de": 0.5
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "cena": "suporte",
+      "personagem": "caio-suporte",
+      "texto": "[rindo, animado] Quem mais já passou raiva com isso? Comenta aqui embaixo, e salva pra próxima!",
+      "cartoes": [
+        {
+          "tipo": "comenta",
+          "pergunta": "Já passou raiva com isso?",
+          "y": 330
+        }
+      ]
+    }
+  ],
+  "final": {
+    "linhas": [
+      "CÂMERA WI-FI?",
+      "USA A REDE 2.4."
+    ],
+    "sub": "Vai mais longe • atravessa paredes",
+    "cta": "Salva pra quando comprar a sua"
+  }
+}

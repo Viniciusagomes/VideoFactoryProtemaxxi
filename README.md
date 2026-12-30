@@ -22,6 +22,7 @@ Fábrica de vídeos 2D da Protemaxxi: personagens, roteiros e vozes (ElevenLabs)
 - `assets/marca/` — ícone e logotipo da Protemaxxi usados nos uniformes.
 - `ferramentas/video.py` — motor dos vídeos: rasteriza cenários e personagens no Chrome, anima boca (pelo áudio) e piscadas, move a câmera virtual, desenha legendas e cartões e codifica o MP4.
 - `ferramentas/fabrica.py` — fábrica por roteiro declarativo: a partir do vídeo 03, um vídeo é só o `roteiro.json` (cenas, falas, câmera e cartões) e um `montagem.py` curto. Instruções no topo do arquivo.
+- `ferramentas/cartoes_demo.py` — cartões animados de demonstração (gravador apitando, teste da lanterna, loop de terra, código fixo e rolante, potência do PoE, faixas do Wi-Fi, lista de acessos). O `montagem.py` do vídeo passa os que usa para `produzir`.
 - `ferramentas/curto_real.py` — cenas reais nos Shorts (a partir do 38): foto grande do produto, take pronto ou animação 2D vertical (`longo_anim.py`), com o texto na linguagem verde do carrossel.
 - `ferramentas/longo2d.py` — versão 2D do vídeo longo (padrão dos Shorts): cenário 2D, Vinícius apresentando e o produto recortado de `produtos/<produto>/recortes/`. `--audio <pasta>` gera `corte-2d-vN-final.mp4`.
 - `ferramentas/longo.py` — vídeos longos horizontais (16:9), separado do motor dos Shorts: lê `videos/<slug>/roteiro.json` (clipes por categoria: take de bancada, clipe ChatGPT marcado como simulação, fotos reais e gráfico) e gera o corte-base com espaços marcados (`saida/<slug>/corte-base.mp4`), a `timeline.png` e o `roteiro.md` de leitura. Com `--audio <pasta>` (falas por clipe em `saida/<slug>/<pasta>/<id>.wav|mp3`) mixa a narração e gera o MP4 final 1080p H.264/AAC (`corte-base-vN-final.mp4`).
@@ -88,6 +89,16 @@ Precisa de Google Chrome, Python com `pillow`, `numpy` e `imageio-ffmpeg` (`pip 
 | `47-escuro-so-o-primeiro-metro` | No escuro, só aparece o primeiro metro (cliente) | ~40 s |
 | `48-ler-a-placa-do-carro` | Dá pra ler a placa do carro? (instalador) | ~40 s |
 | `49-camera-2mp-ou-4mp` | Câmera de 2 MP ou de 4 MP: vale pagar mais? (cliente) | ~40 s |
+| `50-gravador-apitando` | O gravador não para de apitar (instalador) | ~45 s |
+| `51-camera-escondida-no-aluguel` | Tem câmera escondida no aluguel de férias? (cliente) | ~45 s |
+| `52-faixa-subindo-na-imagem` | Tem uma faixa subindo na imagem (instalador) | ~45 s |
+| `53-vai-viajar-testa-antes` | Vai viajar? Testa as câmeras antes (cliente) | ~50 s |
+| `54-trocaram-a-internet` | Trocaram a internet e as câmeras sumiram (instalador) | ~46 s |
+| `55-clonaram-o-controle` | Clonaram o controle do meu portão (cliente) | ~40 s |
+| `56-erro-potencia-do-poe` | Erro de instalador #21: potência do switch PoE (instalador) | ~44 s |
+| `57-camera-nao-acha-o-wifi` | A câmera nova não acha o meu Wi-Fi (cliente) | ~42 s |
+| `58-pela-metade-do-preco` | "O outro faz pela metade do preço" (instalador) | ~39 s |
+| `59-quem-ainda-ve-as-cameras` | Quem ainda vê as suas câmeras? (cliente) | ~43 s |
 
 Todo vídeo termina com uma **chamada para interação**: o personagem faz uma pergunta e pede para comentar (cartão `comenta` no roteiro), e o cartão final mostra "Comenta aqui embaixo!" e o site **cftvclube.com.br**.
 
